@@ -204,7 +204,7 @@ const daysLeft = s => Math.round((parse(s) - today()) / 864e5);
 const PLANS = {
   std: { z: '标准工作台', e: 'Standard', m: 799, dz: '个人日常使用', de: 'Everyday individual use', fz: ['含 Claude Pro 订阅', '1 台专用 Mac mini', 'Claude 安装与配置', '远程连接与工作日支持'], fe: ['Claude Pro subscription included', '1 dedicated Mac mini', 'Claude installed and set up', 'Remote access and weekday support'] },
   pro: { z: '高频工作台', e: 'High-use', m: 1699, dz: '个人高频使用', de: 'Heavy individual use', fz: ['含 Claude Max 订阅（Pro 的 5 倍用量）', 'Opus / Sonnet / Haiku 按任务选用', '优先支持'], fe: ['Claude Max included (5x Pro usage)', 'Opus / Sonnet / Haiku by task', 'Priority support'] },
-  max: { z: '重度工作台', e: 'Power', m: 2500, dz: '重度任务与长时间协作', de: 'Long, demanding sessions', fz: ['含 Claude Ultra 订阅（最高个人用量）', '长时间任务运行', '专属顾问'], fe: ['Claude Ultra included (highest individual usage)', 'Long-running tasks', 'Dedicated adviser'] },
+  max: { z: '重度工作台', e: 'Power', m: 2500, dz: '重度任务与长时间协作', de: 'Long, demanding sessions', fz: ['含 Claude Ultra 订阅（Pro 的 20 倍用量）', '长时间任务运行', '专属顾问'], fe: ['Claude Ultra included (20x Pro usage)', 'Long-running tasks', 'Dedicated adviser'] },
   team: { z: '团队工作台', e: 'Team', m: 3500, dz: '团队环境与成员配置', de: 'Team setup and members', fz: ['含 Claude Team 席位', '多成员账号与权限', '团队共享知识库', '月度使用复盘'], fe: ['Claude Team seats included', 'Member accounts and permissions', 'Shared knowledge base', 'Monthly usage review'], from: true },
 };
 const price = (plan, months) => { const base = PLANS[plan].m * months; return months >= 12 ? Math.round(base * .85 * 100) / 100 : base; };
