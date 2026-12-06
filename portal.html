@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订购与服务 · 澄构 CENGKO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%221.5%22 y=%221.5%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%2306121a%22 stroke=%22%23ff8a3d%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M9 10.5h14M9 16h9M9 21.5h14%22 stroke=%22%23ff8a3d%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2223%22 cy=%2216%22 r=%222.1%22 fill=%22%23ff8a3d%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a customer console for renting AI workstations, calm and exact
+   IDEA   the control panel of a hosted machine: status lights, expiry ring, usage meters
+   PICTURE overview: large expiry ring beside the workstation's live status; usage page: 30-day bar chart
+   COLOUR night #09090d ground, panel #16131a, teal #ff8a3d for active, amber #ff5d7a for expiring, red #ff6f59 for overdue
+   TYPE   one family: Inter + Noto Sans SC, same as the homepage
+   LAYOUT sidebar left + content right on laptop; on phone a top bar with a scrolling tab row */
+:root{color-scheme:dark;--bg:#0b0a0d;--bg2:#100e12;--panel:#131116;--line:#26222a;--ink:#f4efe9;--mute:#9b938c;--teal:#ff8a3d;--blue:#5aa9ff;--warm:#ff5d7a;--red:#ff6f59}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans SC","PingFang SC",system-ui,sans-serif;overflow-x:clip}
+html.en .zh,html:not(.en) .en{display:none}
+a{color:inherit}
+.num{font-family:Inter,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100%}
+aside{position:sticky;top:0;height:100vh;padding:20px 14px;border-right:1px solid var(--line);background:#0c0b0f;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;padding:4px 10px 18px}
+.bm{width:30px;height:30px;color:#ff8a3d;flex:none;filter:drop-shadow(0 0 8px #ff8a3d66)}.wm{display:flex;align-items:baseline;gap:8px;line-height:1}.wm b{font-weight:900;font-size:19px;letter-spacing:.08em}.wm small{font:700 11px Inter,sans-serif;letter-spacing:.28em;color:#ff8a3d}
+.logo i{width:28px;height:28px;border:1.5px solid var(--teal);border-radius:7px;display:grid;place-items:center;font-style:normal;color:var(--teal);font:700 13px Inter}
+.nv{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:#d2c6bb;font-size:15px}
+.nv svg{width:18px;height:18px;flex:none}
+.nv:hover{background:#221a1c;color:#fff}
+.nv.on{background:#ff8a3d1a;color:var(--teal)}
+.nv .bd{margin-left:auto;font:700 12px Inter;background:var(--warm);color:#2a0010;border-radius:999px;padding:0 7px}
+aside .foot{margin-top:auto;display:grid;gap:8px;padding:10px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;width:max-content}
+.lang button{min-height:34px;min-width:44px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:inherit;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--teal);color:#1c0a00}
+main{padding:clamp(18px,3vw,36px) clamp(16px,3vw,40px) 60px;max-width:1180px;width:100%}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.topbar h1{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0;letter-spacing:-.01em}
+.topbar .who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;color:#1c0a00;font-weight:900}
+.sample{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--warm);color:var(--warm)}
+.banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:14px;margin-bottom:16px;background:#ff5d7a14;border:1px solid #ff5d7a66;color:#ffd6de}
+.banner b{color:var(--warm)}
+.banner .btn{margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--teal);background:transparent;color:var(--teal);text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--teal);color:#1c0a00}
+.btn.warm{border-color:var(--warm);color:var(--warm)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h2{font-size:18px;margin:0 0 12px}
+.hostHero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.ring{width:170px;height:170px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font:700 44px/1 Inter}
+.ring .c span{font-size:13px;color:var(--mute)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;text-align:right}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:pl 1.6s infinite}
+.dot.off{background:var(--warm);box-shadow:0 0 10px var(--warm)}
+@keyframes pl{50%{opacity:.4}}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.mini{padding:12px;border-radius:12px;background:#111016;border:1px solid var(--line)}
+.mini b{display:block;font:700 22px Inter}
+.mini span{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td.r,th.r{text-align:right}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.st.paid{background:#ff8a3d22;color:var(--teal)}.st.pending{background:#ff5d7a22;color:var(--warm)}.st.void{background:#ff6f5922;color:var(--red)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--panel)}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--teal);color:#1c0a00}
+.seg em{font-style:normal;font-size:12px;margin-left:6px;color:var(--warm)}
+.seg button[aria-pressed=true] em{color:#6a2a00}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.plan{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--panel);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.plan:hover{border-color:#6b3a22}
+.plan[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 0 30px #ff8a3d22}
+.plan b{font-size:17px}
+.plan .p{font:700 26px Inter;margin-top:6px}
+.plan .p small{font-size:13px;color:var(--mute);font-weight:400}
+.plan ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#d4c8bd}
+.checkout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:16px;align-items:start}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:6px;font-size:14px;color:#d4c8bd}
+input,select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #3d3236;background:#0e0c11;color:var(--ink);font:16px Inter,"Noto Sans SC",sans-serif;width:100%}
+.sum{position:sticky;top:20px}
+.sum .line{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;color:#ddd2c8}
+.sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-size:16px;color:#fff}
+.sum .tot b{font:700 26px Inter;color:var(--teal)}
+.note{font-size:13px;color:var(--mute)}
+.hosts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.host header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px}
+.host header b{font:700 18px Inter}
+.bar{height:8px;border-radius:9px;background:#2a2226;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+.bar.w i{background:var(--warm)}
+.code{font:14px Inter,monospace;background:#0e0c11;border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere;margin-top:10px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:200px;padding-top:24px;position:relative}
+.chart .b{flex:1 1 0;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--teal),#a8481a);position:relative;min-height:2px;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.chart .b:hover{background:var(--blue)}
+.chart .b:hover::after{content:attr(data-v);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:12px Inter;background:#000;padding:2px 6px;border-radius:6px;white-space:nowrap;margin-bottom:4px}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:12px;align-items:center;font-size:14px}
+.row .t{height:12px;border-radius:9px;background:#2a2226;overflow:hidden}
+.row .t i{display:block;height:100%;border-radius:9px}
+dialog{border:1px solid var(--line);border-radius:18px;background:#141116;color:var(--ink);padding:0;width:min(460px,92vw)}
+dialog::backdrop{background:#000a}
+dialog .in{padding:22px}
+dialog h3{margin:0 0 6px;font-size:20px}
+.gw{border:1px dashed var(--warm);border-radius:14px;padding:14px;margin:14px 0;text-align:center}
+.gw b{font:700 32px Inter;display:block}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--teal);color:#1c0a00;font-weight:700;padding:12px 18px;border-radius:12px;transition:all .3s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.tabs2{display:flex;gap:6px;margin:6px 0 14px}.tabs2 button{flex:1;min-height:42px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--mute);font:inherit;font-weight:700;cursor:pointer}.tabs2 button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:#ff8a3d12}
+.af{display:grid;gap:12px}.af .codeRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px}.chk input{width:18px;min-height:18px;margin-top:2px}
+.gate{max-width:520px;margin:30px auto;text-align:center;padding:30px}
+.svc{margin-bottom:16px}.svcs{display:grid;gap:0}.sv{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.sv b{font-size:16px}.sv p{margin:4px 0 0;color:var(--mute);font-size:14px}.sv .pr{font-weight:700;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:600px){.sv{grid-template-columns:minmax(0,1fr) auto}.sv>div{grid-column:1/-1}.sv .pr{white-space:normal}}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+@media(max-width:980px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ aside{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;gap:6px;padding:10px 12px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+ .logo{padding:0 6px 0 0;flex:none}.logo .lw{display:none}
+ .nv{flex:none;min-height:40px;padding:0 12px;font-size:14px}
+ .nv svg{display:none}
+ aside .foot{margin:0;padding:0;flex:none;display:flex}
+ aside .foot a{display:none}
+ .grid2,.checkout{grid-template-columns:minmax(0,1fr)}
+ .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sum{position:static}
+}
+@media(max-width:600px){
+ .hostHero{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .plans,.hosts,.form{grid-template-columns:minmax(0,1fr)}
+ .minis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mini b{font-size:18px}
+ .row{grid-template-columns:84px minmax(0,1fr) 64px}
+ .stack thead{display:none}
+ .stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}
+ .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}
+ .stack td::before{content:attr(data-l);color:var(--mute);text-align:left}
+ .topbar .who span.nm{display:none}
+ .seg{display:flex;max-width:100%;overflow-x:auto}.seg button{white-space:nowrap;padding:0 12px;flex:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--grad:linear-gradient(120deg,#ff4d1f 0%,#ff7a2f 40%,#ffa24c 75%,#ffd08a 100%)}
+.btn.pri{background:var(--grad);border-color:transparent;color:#1c0a00}
+.wm b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bm{color:#ff8a3d}
+.dot{background:#3ddc97;box-shadow:0 0 10px #3ddc97}.dot.off{background:var(--warm);box-shadow:0 0 10px var(--warm)}
+.st.paid{background:#3ddc9722;color:#3ddc97}
+.nv.on{background:linear-gradient(90deg,#ff8a3d26,transparent)}
+.chart .b{background:linear-gradient(180deg,#ffb35c,#c2410c)}
+.bar i{background:var(--grad)}
+.plan[aria-pressed=true]{box-shadow:0 0 0 1px #ff8a3d,0 0 34px #ff6a2a33}
+.sum .tot b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lw{font-weight:800;font-size:18px;letter-spacing:.04em;color:#f4efe9}
+body{-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside>
+  <a class="logo" href="index.html" aria-label="澄构 CENGKO"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:26px;height:26px;flex:none"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d1f"/><stop offset="1" stop-color="#ffb35c"/></linearGradient></defs><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="none" stroke="url(#lg)" stroke-width="1.8"/><path d="M9 10.5h14M9 16h9M9 21.5h14" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/><circle cx="23" cy="16" r="2.1" fill="#ffb35c"/></svg><b class="lw">澄构</b></a>
+  <nav id="nav" style="display:contents"></nav>
+  <div class="foot">
+   <div class="lang" role="group" aria-label="Language"><button type="button" id="lzh" aria-pressed="true">中</button><button type="button" id="len" aria-pressed="false">EN</button></div>
+   <a class="nv" href="index.html"><span class="zh">← 返回官网</span><span class="en">← Back to site</span></a>
+  </div>
+ </aside>
+ <main id="main"></main>
+</div>
+
+<dialog id="pay"><div class="in" id="payIn"></div></dialog>
+<dialog id="auth"><div class="in" id="authIn"></div></dialog>
+<dialog id="inv"><div class="in" id="invIn"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const T = (z, e) => `<span class="zh">${z}</span><span class="en">${e}</span>`;
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const RM = n => 'RM' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const addMonths = (d, n) => { const x = new Date(d); x.setMonth(x.getMonth() + n); return x; };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const fdate = s => { const d = parse(s); return T(`${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`, d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })); };
+const daysLeft = s => Math.round((parse(s) - today()) / 864e5);
+
+const PLANS = {
+  std: { z: '标准工作台', e: 'Standard', m: 799, dz: '个人日常使用', de: 'Everyday individual use', fz: ['1 台专用 Mac mini', '远程连接与基础配置', '工作日支持'], fe: ['1 dedicated Mac mini', 'Remote access and setup', 'Weekday support'] },
+  pro: { z: '高频工作台', e: 'High-use', m: 1699, dz: '个人高频使用', de: 'Heavy individual use', fz: ['更高 AI 用量额度', '多模型路由', '优先支持'], fe: ['Higher AI usage allowance', 'Multi-model routing', 'Priority support'] },
+  max: { z: '重度工作台', e: 'Power', m: 2500, dz: '重度任务与长时间协作', de: 'Long, demanding sessions', fz: ['最高 AI 用量额度', '长时间任务运行', '专属顾问'], fe: ['Highest AI allowance', 'Long-running tasks', 'Dedicated adviser'] },
+  team: { z: '团队工作台', e: 'Team', m: 3500, dz: '团队环境与成员配置', de: 'Team setup and members', fz: ['多成员账号与权限', '团队共享知识库', '月度使用复盘'], fe: ['Member accounts and permissions', 'Shared knowledge base', 'Monthly usage review'], from: true },
+};
+const price = (plan, months) => { const base = PLANS[plan].m * months; return months >= 12 ? Math.round(base * .85 * 100) / 100 : base; };
+
+/* demo state */
+const KEY = 'ai-portal-demo-v2';
+const seed = () => {
+  const t = today();
+  return {
+    company: 'Demo Trading Sdn. Bhd.', contact: 'Tan Wei Ming',
+    hosts: [
+      { id: 'KL-MM-0142', plan: 'pro', start: iso(addMonths(t, -11)), expiry: iso(addDays(t, 5)), online: true, storage: 142, storageMax: 512 },
+      { id: 'KL-MM-0187', plan: 'std', start: iso(addMonths(t, -2)), expiry: iso(addDays(t, 48)), online: true, storage: 61, storageMax: 256 },
+    ],
+    orders: [
+      { no: 'AI-' + iso(addMonths(t, -11)).replace(/-/g, '') + '-001', date: iso(addMonths(t, -11)), host: 'KL-MM-0142', plan: 'pro', months: 1, amount: 1699, status: 'paid', kind: 'new' },
+      { no: 'AI-' + iso(addMonths(t, -10)).replace(/-/g, '') + '-014', date: iso(addMonths(t, -10)), host: 'KL-MM-0142', plan: 'pro', months: 6, amount: 10194, status: 'paid', kind: 'renew' },
+      { no: 'AI-' + iso(addMonths(t, -4)).replace(/-/g, '') + '-009', date: iso(addMonths(t, -4)), host: 'KL-MM-0142', plan: 'pro', months: 4, amount: 6796, status: 'paid', kind: 'renew' },
+      { no: 'AI-' + iso(addMonths(t, -2)).replace(/-/g, '') + '-022', date: iso(addMonths(t, -2)), host: 'KL-MM-0187', plan: 'std', months: 3, amount: 2397, status: 'paid', kind: 'new' },
+    ],
+  };
+};
+let S;
+const guest = () => ({ user: null, company: '', contact: '', hosts: [], orders: [] });
+try { S = JSON.parse(localStorage.getItem(KEY)) || guest(); } catch (e) { S = guest(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* usage sample, seeded per host */
+const usage = id => { let s = [...id].reduce((a, c) => a + c.charCodeAt(0), 7); const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const days = Array.from({ length: 30 }, (_, i) => { const d = addDays(today(), i - 29), wk = d.getDay() % 6 === 0; return Math.round((wk ? 1 + r() * 3 : 4 + r() * 6) * 10) / 10; });
+  const light = Math.round(2600 + r() * 900), flag = Math.round(700 + r() * 400), local = Math.round(900 + r() * 500);
+  return { days, light, flag, local, tickets: 1 + Math.round(r() * 3), sessions: Math.round(days.reduce((a, b) => a + b, 0) / 1.6) }; };
+
+const toast = html => { const t = $('toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); };
+
+/* nav */
+const ICON = { services: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>', overview: '<path d="M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z"/>', order: '<path d="M6 6h15l-2 9H8zM6 6 5 3H2M9 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1"/>', hosts: '<rect x="3" y="6" width="18" height="10" rx="3"/><path d="M8 20h8"/>', usage: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', orders: '<path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/>', renew: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>' };
+const PAGES = [['overview', '总览', 'Overview'], ['order', '订购套餐', 'Order a plan'], ['services', '企业服务', 'Business services'], ['hosts', '我的工作台', 'My workstations'], ['usage', '使用情况', 'Usage'], ['orders', '订单与发票', 'Orders & invoices'], ['renew', '续费', 'Renew']];
+const soon = () => S.hosts.filter(h => daysLeft(h.expiry) <= 7);
+const drawNav = cur => { const pend = S.orders.filter(o => o.status === 'pending').length;
+  $('nav').innerHTML = PAGES.map(([id, z, e]) => `<a class="nv${id === cur ? ' on' : ''}" href="#${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${T(z, e)}${id === 'renew' && soon().length ? `<span class="bd">${soon().length}</span>` : ''}${id === 'orders' && pend ? `<span class="bd">${pend}</span>` : ''}</a>`).join(''); };
+
+const top = (z, e) => `<div class="topbar"><h1>${T(z, e)}</h1><span class="sample">${T('演示', 'Demo')}</span><div class="who">${S.user ? `<span class="nm">${esc(S.company)}</span><span class="avatar">${esc((S.company || '?')[0])}</span><button type="button" class="btn sm" id="logout">${T('退出', 'Sign out')}</button>` : `<button type="button" class="btn sm" data-auth="login">${T('登录', 'Sign in')}</button><button type="button" class="btn sm pri" data-auth="register">${T('注册', 'Register')}</button>`}</div></div>`;
+const NEED = ['overview', 'hosts', 'usage', 'orders', 'renew'];
+const gate = (z, e) => top(z, e) + `<div class="card gate"><h2>${T('请先登录', 'Please sign in')}</h2><p class="note">${T('登录后可查看工作台、使用期限、使用情况、订单与发票，以及续费。还没有账号？注册只需一分钟。', 'Sign in to see your workstations, service period, usage, orders and renewals. No account yet? Registering takes a minute.')}</p><div class="acts" style="justify-content:center"><button type="button" class="btn" data-auth="login">${T('登录', 'Sign in')}</button><button type="button" class="btn pri" data-auth="register">${T('注册新账号', 'Create an account')}</button></div><p class="note"><a href="#order">${T('先看看套餐和价格 →', 'Browse plans and prices →')}</a></p></div>`;
+const noHost = () => `<div class="card empty">${T('还没有工作台。', 'No workstations yet.')} <a href="#order">${T('去订购', 'Order one')}</a></div>`;
+const banner = () => soon().map(h => { const d = daysLeft(h.expiry); return `<div class="banner"><span>${T(`工作台 <b class="num">${h.id}</b> ${d < 0 ? '已过期' : `还有 <b class="num">${d}</b> 天到期`}，到期后会暂停远程连接，资料保留 30 天。`, `Workstation <b class="num">${h.id}</b> ${d < 0 ? 'has expired' : `expires in <b class="num">${d}</b> days`}. Remote access pauses after expiry; data is kept for 30 days.`)}</span><a class="btn sm warm" href="#renew" data-host="${h.id}">${T('立即续费', 'Renew now')}</a></div>`; }).join('');
+
+const ring = h => { const total = Math.max(1, (parse(h.expiry) - parse(h.start)) / 864e5), left = Math.max(0, daysLeft(h.expiry)), f = Math.min(1, left / Math.min(total, 31)), C = 2 * Math.PI * 70, col = left <= 7 ? 'var(--warm)' : 'var(--teal)';
+  return `<div class="ring"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="#2a2226" stroke-width="12"/><circle cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - f)}" style="filter:drop-shadow(0 0 8px ${col});transition:stroke-dashoffset 1s"/></svg><div class="c"><b class="num" style="color:${col}">${left}</b><span>${T('天后到期', 'days left')}</span></div></div>`; };
+
+/* pages */
+const V = {};
+V.overview = () => {
+  const h = [...S.hosts].sort((a, b) => daysLeft(a.expiry) - daysLeft(b.expiry))[0], u = h ? usage(h.id) : null;
+  const month = S.hosts.reduce((t, x) => t + usage(x.id).days.reduce((a, b) => a + b, 0), 0);
+  return top('总览', 'Overview') + banner() + `<div class="grid2">
+   <div class="card">${h ? `<h2>${T('最快到期的工作台', 'Next to expire')}</h2><div class="hostHero">${ring(h)}<dl class="kv">
+     <dt>${T('编号', 'ID')}</dt><dd class="num">${h.id}</dd><dt>${T('套餐', 'Plan')}</dt><dd>${T(PLANS[h.plan].z, PLANS[h.plan].e)}</dd>
+     <dt>${T('状态', 'Status')}</dt><dd><span class="dot${h.online ? '' : ' off'}"></span>${h.online ? T('在线', 'Online') : T('配置中', 'Setting up')}</dd>
+     <dt>${T('到期日', 'Expires')}</dt><dd>${fdate(h.expiry)}</dd><dt>${T('机房', 'Location')}</dt><dd>${T('马来西亚', 'Malaysia')}</dd></dl></div>
+     <div class="minis"><div class="mini"><b class="num">${S.hosts.length}</b><span>${T('台工作台', 'workstations')}</span></div><div class="mini"><b class="num">${Math.round(month)}</b><span>${T('近 30 天使用小时', 'hours, last 30 days')}</span></div><div class="mini"><b class="num">${(u.light + u.flag + u.local).toLocaleString('en-US')}</b><span>${T('AI 调用次数', 'AI requests')}</span></div></div>` : `<div class="empty">${T('还没有工作台', 'No workstations yet')}</div>`}
+   </div>
+   <div class="card"><h2>${T('最近订单', 'Recent orders')}</h2><table><tbody>${[...S.orders].reverse().slice(0, 5).map(o => `<tr><td class="num">${o.no}<br><span class="note">${fdate(o.date)}</span></td><td class="r num">${RM(o.amount)}<br>${stTag(o.status)}</td></tr>`).join('')}</tbody></table>
+    <div class="acts" style="justify-content:flex-start"><a class="btn sm pri" href="#order">${T('订购新工作台', 'Order a workstation')}</a><a class="btn sm" href="#orders">${T('全部订单', 'All orders')}</a></div></div>
+  </div>`;
+};
+const stTag = s => s === 'paid' ? `<span class="st paid">${T('已付款', 'Paid')}</span>` : s === 'pending' ? `<span class="st pending">${T('待付款', 'Awaiting payment')}</span>` : `<span class="st void">${T('已取消', 'Cancelled')}</span>`;
+
+let sel = { plan: 'pro', months: 1 };
+const SVC = [
+ ['企业 AI 导入', 'AI adoption', '围绕真实岗位，把一个流程跑通，交付可用工具、员工培训和可验证的成果。', 'Make one real workflow run end to end, with working tools, staff training and verifiable results.', [
+  ['业务诊断', 'Business diagnosis', '梳理流程、资料来源和员工角色，找准第一批场景。', 'Map workflows, data sources and roles; pick the first use cases.', 'RM3,800 起', 'From RM3,800'],
+  ['单流程试点', 'Single-workflow pilot', '报价、比价、客服回复或日报等一个高频任务：模板、规则、配置、验收、两次培训。', 'One frequent task such as quotes, supplier comparison, replies or daily reports: templates, rules, setup, sign-off, two trainings.', 'RM18,000 起', 'From RM18,000'],
+  ['部门导入', 'Department roll-out', '最多三个流程，部门资料、操作规范、权限与管理员培训。', 'Up to three workflows with department knowledge, procedures, permissions and admin training.', 'RM48,000 起', 'From RM48,000'],
+  ['岗位培训', 'Role training', '半天岗位实操，或一天含练习与资料模板。', 'Half-day hands-on, or a full day with exercises and templates.', '半天 RM2,000 起 · 一天 RM3,800 起', 'Half day from RM2,000 · full day from RM3,800'],
+  ['持续优化', 'Ongoing improvement', '模板更新、员工答疑、问题处理和月度效果复盘。', 'Template updates, staff Q&A, issue handling and a monthly review.', 'RM3,800 / 月起', 'From RM3,800 / month']]],
+ ['AI 与算力建设', 'AI systems & compute', '为中大型企业建设可监控、可维护的 AI 系统，按数据、并发、权限和成本选择服务器或云资源。', 'Monitored, maintainable AI systems for larger firms, sized by data, load, permissions and cost.', [
+  ['架构评估', 'Architecture assessment', '评估模型、数据流、使用量、权限要求与算力预算，给出目标架构和预算。', 'Assess models, data flows, usage, permissions and budget; deliver a target architecture.', 'RM18,000 起', 'From RM18,000'],
+  ['验证环境', 'Validation environment', '用真实业务测试：接入一到两个数据源和一个流程，测效果、性能与成本。', 'Test on real work: one or two data sources and one workflow; measure quality, speed and cost.', 'RM68,000 起', 'From RM68,000'],
+  ['生产建设', 'Production build', '权限、日志、备份、监控与业务系统连接，上线培训和交付文档。', 'Permissions, logs, backups, monitoring and system integration, with training and handover docs.', 'RM180,000 起', 'From RM180,000'],
+  ['托管运维', 'Managed operations', '监控、故障响应、容量和成本复盘。', 'Monitoring, incident response, capacity and cost reviews.', 'RM12,000 / 月起', 'From RM12,000 / month'],
+  ['资源采购', 'Procurement', '服务器、GPU、云资源、模型调用及第三方软件许可。', 'Servers, GPUs, cloud, model usage and third-party licences.', '按方案单独列价', 'Quoted per plan']]],
+ ['设备买断', 'Device purchase', '不想租，也可以买下设备，继续由我们托管。', 'Prefer to own? Buy the device and keep it hosted with us.', [
+  ['Mac mini 买断', 'Mac mini purchase', 'M4 或 M6，设备归客户所有，配置和采购价在订单中列明。', 'M4 or M6, owned by you; configuration and cost listed on the order.', '采购成本 × 2', 'Cost × 2'],
+  ['买断后托管', 'Hosting after purchase', '设备继续放在马来西亚机房，由我们维护。专项开发和扩容另报价。', 'Kept in our Malaysia facility and maintained by us. Custom work quoted separately.', 'RM599 / 月', 'RM599 / month']]],
+];
+V.services = () => top('企业服务', 'Business services') + SVC.map(g => `<div class="card svc"><h2>${T(g[0], g[1])}</h2><p class="note" style="margin:0 0 14px">${T(g[2], g[3])}</p><div class="svcs">${g[4].map(x => `<div class="sv"><div><b>${T(x[0], x[1])}</b><p>${T(x[2], x[3])}</p></div><span class="pr">${T(x[4], x[5])}</span><button type="button" class="btn sm" data-ask="${x[0]}">${T('预约咨询', 'Enquire')}</button></div>`).join('')}</div></div>`).join('') + `<p class="note">${T('以上为建议价，最终报价以服务范围及合同为准；AI 模型订阅、税费另计。', 'Indicative prices; final quotes depend on scope and contract. Model subscriptions and tax are extra.')}</p>`;
+V.order = () => top('订购套餐', 'Order a plan') + `
+  <div class="seg" role="group" aria-label="cycle">${[[1, '1 个月', '1 month'], [3, '3 个月', '3 months'], [6, '6 个月', '6 months'], [12, '12 个月', '12 months']].map(([m, z, e]) => `<button type="button" data-months="${m}" aria-pressed="${sel.months === m}">${T(z, e)}${m === 12 ? `<em>${T('省 15%', 'save 15%')}</em>` : ''}</button>`).join('')}</div>
+  <div class="plans">${Object.entries(PLANS).map(([k, p]) => `<button type="button" class="plan" data-plan="${k}" aria-pressed="${sel.plan === k}"><b>${T(p.z, p.e)}</b><span class="note">${T(p.dz, p.de)}</span><span class="p num">${RM(p.m)}${p.from ? T(' 起', '+') : ''}<small>${T(' /月', ' /mo')}</small></span><ul>${p.fz.map((f, i) => `<li>${T(f, p.fe[i])}</li>`).join('')}</ul></button>`).join('')}</div>
+  <div class="checkout"><div class="card"><h2>${T('下单资料', 'Order details')}</h2><form id="of" class="form" autocomplete="on">
+   <label>${T('公司名称', 'Company name')}<input id="oCo" required value="${esc(S.company)}"></label>
+   <label>${T('联系人', 'Contact person')}<input id="oName" required value="${esc(S.contact)}"></label>
+   <label>WhatsApp<input id="oWa" inputmode="tel" required placeholder="+60 12-345 6789" value="${esc(S.user?.wa || '')}"></label>
+   <label>${T('电邮', 'Email')}<input id="oMail" type="email" required placeholder="name@company.com" value="${esc(S.user?.mail || '')}"></label>
+   <label style="grid-column:1/-1">${T('开始日期', 'Start date')}<input id="oStart" type="date" value="${iso(addDays(today(), 1))}" min="${iso(today())}"></label>
+  </form><p class="note" style="margin:12px 0 0">${T('付款成功后，我们的马来西亚团队在 1 个工作日内完成设备配置，并通过 WhatsApp 发送连接方式。', 'After payment, our Malaysia team sets up the machine within one working day and sends access details by WhatsApp.')}</p></div>
+  <div class="card sum" id="sum"></div></div>`;
+const drawSum = () => { const p = PLANS[sel.plan], base = p.m * sel.months, tot = price(sel.plan, sel.months), start = $('oStart')?.value || iso(addDays(today(), 1));
+  $('sum').innerHTML = `<h2>${T('订单摘要', 'Summary')}</h2><div class="line"><span>${T(p.z, p.e)}</span><span class="num">${RM(p.m)} × ${sel.months}</span></div>${tot < base ? `<div class="line"><span>${T('年租优惠 15%', 'Annual discount 15%')}</span><span class="num">−${RM(base - tot)}</span></div>` : ''}<div class="line"><span>${T('使用期限', 'Service period')}</span><span>${fdate(start)} – ${fdate(iso(addMonths(parse(start), sel.months)))}</span></div><div class="line tot"><span>${T('应付', 'Total')}</span><b>${RM(tot)}</b></div><p class="note">${T('价格不含 AI 模型官方订阅、税费与定制开发。', 'Excludes official model subscriptions, tax and custom development.')}</p><button type="button" class="btn pri" style="width:100%" id="goPay">${T('确认下单并付款', 'Place order and pay')}</button>`; };
+
+V.hosts = () => top('我的工作台', 'My workstations') + banner() + (S.hosts.length ? '' : noHost()) + `<div class="hosts">${S.hosts.map(h => { const d = daysLeft(h.expiry), w = d <= 7; return `<div class="card host"><header><div><b>${h.id}</b><div class="note">${T(PLANS[h.plan].z, PLANS[h.plan].e)} · ${T('马来西亚机房', 'Malaysia')}</div></div><span><span class="dot${h.online ? '' : ' off'}"></span>${h.online ? T('在线', 'Online') : T('配置中', 'Setting up')}</span></header>
+  <dl class="kv"><dt>${T('开通', 'Started')}</dt><dd>${fdate(h.start)}</dd><dt>${T('到期', 'Expires')}</dt><dd style="color:${w ? 'var(--warm)' : 'inherit'}">${fdate(h.expiry)} · <span class="num">${d}</span>${T(' 天', 'd')}</dd><dt>${T('存储', 'Storage')}</dt><dd class="num">${h.storage} / ${h.storageMax} GB</dd></dl>
+  <div class="bar${h.storage / h.storageMax > .8 ? ' w' : ''}"><i style="width:${Math.round(h.storage / h.storageMax * 100)}%"></i></div>
+  <div class="code">${T('远程连接：用我们发给你的连接程序登录', 'Remote access: sign in with the connection app we send you')}<br>${T('主机名', 'Host')}: ${h.id.toLowerCase()}.demo</div>
+  <div class="acts"><a class="btn sm" href="#usage" data-host="${h.id}">${T('使用情况', 'Usage')}</a><a class="btn sm ${w ? 'pri' : ''}" href="#renew" data-host="${h.id}">${T('续费', 'Renew')}</a></div></div>`; }).join('')}</div>`;
+
+let uHost = null;
+V.usage = () => { if (!S.hosts.length) return top('使用情况', 'Usage') + noHost(); const h = S.hosts.find(x => x.id === uHost) || S.hosts[0]; uHost = h.id; const u = usage(h.id), mx = Math.max(...u.days), tot = u.light + u.flag + u.local, sum30 = u.days.reduce((a, b) => a + b, 0);
+  const M = [['#ff8a3d', '轻量模型', 'Light models', u.light], ['#ff5d7a', '旗舰模型', 'Flagship models', u.flag], ['#5aa9ff', '本地模型', 'Local model', u.local]];
+  return top('使用情况', 'Usage') + `<div class="seg" role="group" style="margin-bottom:14px">${S.hosts.map(x => `<button type="button" data-uhost="${x.id}" aria-pressed="${x.id === h.id}" class="num">${x.id}</button>`).join('')}</div>
+  <div class="card"><h2>${T(`近 30 天每天使用小时 · 合计 ${Math.round(sum30)} 小时`, `Hours used per day, last 30 days · ${Math.round(sum30)} h total`)}</h2><div class="chart" id="chart">${u.days.map((v, i) => `<div class="b" data-v="${v}h" style="height:0" data-h="${v / mx * 100}"></div>`).join('')}</div><div class="axis"><span>${fdate(iso(addDays(today(), -29)))}</span><span>${fdate(iso(today()))}</span></div></div>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h2>${T(`AI 调用 · 本月 ${tot.toLocaleString('en-US')} 次`, `AI requests · ${tot.toLocaleString('en-US')} this month`)}</h2><div class="rows">${M.map(m => `<div class="row"><span>${T(m[1], m[2])}</span><div class="t"><i style="width:${m[3] / tot * 100}%;background:${m[0]}"></i></div><span class="num" style="text-align:right">${m[3].toLocaleString('en-US')}</span></div>`).join('')}</div><p class="note" style="margin:12px 0 0">${T('简单任务自动交给轻量模型，所以大部分调用成本很低。', 'Simple tasks go to light models automatically, so most requests cost little.')}</p></div>
+  <div class="card"><h2>${T('其他', 'Other')}</h2><dl class="kv"><dt>${T('远程连接次数', 'Remote sessions')}</dt><dd class="num">${u.sessions}</dd><dt>${T('存储空间', 'Storage')}</dt><dd class="num">${h.storage} / ${h.storageMax} GB</dd><dt>${T('本月支持工单', 'Support tickets')}</dt><dd class="num">${u.tickets}</dd><dt>${T('到期日', 'Expires')}</dt><dd>${fdate(h.expiry)}</dd></dl><div class="bar"><i style="width:${Math.round(h.storage / h.storageMax * 100)}%"></i></div></div></div>`; };
+
+V.orders = () => top('订单与发票', 'Orders & invoices') + `<div class="card"><table class="stack"><thead><tr><th>${T('订单号', 'Order no.')}</th><th>${T('日期', 'Date')}</th><th>${T('内容', 'Item')}</th><th class="r">${T('金额', 'Amount')}</th><th>${T('状态', 'Status')}</th><th></th></tr></thead><tbody>${[...S.orders].reverse().map(o => `<tr>
+  <td class="num" data-l="${L('订单号', 'Order no.')}">${o.no}</td><td data-l="${L('日期', 'Date')}">${fdate(o.date)}</td><td data-l="${L('内容', 'Item')}">${T(PLANS[o.plan].z, PLANS[o.plan].e)} · ${o.months}${T(' 个月', ' mo')} · ${o.kind === 'renew' ? T('续费', 'Renewal') : T('新开', 'New')} <span class="num note">${o.host}</span></td>
+  <td class="r num" data-l="${L('金额', 'Amount')}">${RM(o.amount)}</td><td data-l="${L('状态', 'Status')}">${stTag(o.status)}</td>
+  <td class="r">${o.status === 'pending' ? `<button type="button" class="btn sm pri" data-repay="${o.no}">${T('继续付款', 'Pay now')}</button>` : o.status === 'paid' ? `<button type="button" class="btn sm" data-inv="${o.no}">${T('查看发票', 'Invoice')}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+const L = (z, e) => document.documentElement.classList.contains('en') ? e : z;
+
+let rHost = null, rMonths = 1;
+V.renew = () => { if (!S.hosts.length) return top('续费', 'Renew') + noHost(); const h = S.hosts.find(x => x.id === rHost) || [...S.hosts].sort((a, b) => daysLeft(a.expiry) - daysLeft(b.expiry))[0]; rHost = h.id;
+  const from = daysLeft(h.expiry) < 0 ? today() : parse(h.expiry), to = addMonths(from, rMonths), tot = price(h.plan, rMonths);
+  return top('续费', 'Renew') + banner() + `<div class="grid2"><div class="card"><h2>${T('选择工作台', 'Choose workstation')}</h2><div class="seg" role="group">${S.hosts.map(x => `<button type="button" class="num" data-rhost="${x.id}" aria-pressed="${x.id === h.id}">${x.id}</button>`).join('')}</div>
+  <h2 style="margin-top:20px">${T('续多久', 'Renew for')}</h2><div class="seg" role="group">${[1, 3, 6, 12].map(m => `<button type="button" data-rmonths="${m}" aria-pressed="${m === rMonths}">${m}${T(' 个月', ' mo')}${m === 12 ? `<em>${T('省 15%', '−15%')}</em>` : ''}</button>`).join('')}</div>
+  <div class="hostHero" style="margin-top:20px">${ring(h)}<dl class="kv"><dt>${T('现在到期', 'Now expires')}</dt><dd>${fdate(h.expiry)}</dd><dt>${T('续费后到期', 'After renewal')}</dt><dd style="color:var(--teal);font-weight:700">${fdate(iso(to))}</dd><dt>${T('套餐', 'Plan')}</dt><dd>${T(PLANS[h.plan].z, PLANS[h.plan].e)}</dd></dl></div></div>
+  <div class="card sum"><h2>${T('续费摘要', 'Renewal summary')}</h2><div class="line"><span class="num">${h.id}</span><span class="num">${RM(PLANS[h.plan].m)} × ${rMonths}</span></div>${rMonths >= 12 ? `<div class="line"><span>${T('年租优惠 15%', 'Annual discount 15%')}</span><span class="num">−${RM(PLANS[h.plan].m * 12 - tot)}</span></div>` : ''}<div class="line tot"><span>${T('应付', 'Total')}</span><b>${RM(tot)}</b></div><button type="button" class="btn pri" style="width:100%;margin-top:10px" id="goRenew">${T('确认续费并付款', 'Renew and pay')}</button><p class="note">${T('续费从原到期日接着算，不会浪费剩余天数。', 'Renewal starts from the current expiry date, so no days are lost.')}</p></div></div>`; };
+
+/* payment (demo gateway) */
+let pending = null;
+const openPay = o => { pending = o;
+  $('payIn').innerHTML = `<h3>${T('付款', 'Payment')}</h3><p class="note">${T(`订单 ${o.no}`, `Order ${o.no}`)}</p><div class="gw"><span class="note">${T('应付金额', 'Amount due')}</span><b>${RM(o.amount)}</b><span class="sample">${T('演示：不会收款', 'Demo: no charge')}</span></div><p class="note">${T('正式上线后，这里会跳转到付款平台的官方页面，用 DuitNow、FPX 网银或银行卡付款；卡号不会经过本网站。', 'When live, this opens the payment provider\'s own page for DuitNow, FPX or card. Card numbers never pass through this site.')}</p><div class="acts"><button type="button" class="btn" value="cancel" id="payLater">${T('稍后付款', 'Pay later')}</button><button type="button" class="btn pri" id="payOk">${T('模拟付款成功', 'Simulate success')}</button></div>`;
+  $('pay').showModal(); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a'); if (!b) return;
+  if (b.id === 'payLater') { $('pay').close(); toast(T('订单已保存为待付款', 'Order saved as awaiting payment')); go('orders'); return; }
+  if (b.id === 'payOk') { const o = pending; o.status = 'paid';
+    if (o.kind === 'renew') { const h = S.hosts.find(x => x.id === o.host), from = daysLeft(h.expiry) < 0 ? today() : parse(h.expiry); h.expiry = iso(addMonths(from, o.months)); }
+    else { S.hosts.push({ id: o.host, plan: o.plan, start: o.start, expiry: iso(addMonths(parse(o.start), o.months)), online: false, storage: 0, storageMax: o.plan === 'std' ? 256 : 512 }); }
+    save(); $('pay').close(); toast(T('付款成功，已更新使用期限', 'Paid. Service period updated')); go(o.kind === 'renew' ? 'hosts' : 'overview'); return; }
+  if (b.dataset.repay) { openPay(S.orders.find(o => o.no === b.dataset.repay)); return; }
+  if (b.dataset.inv) { invoice(S.orders.find(o => o.no === b.dataset.inv)); return; }
+  if (b.id === 'invClose') { $('inv').close(); return; }
+  if (b.dataset.months) { sel.months = +b.dataset.months; render(); return; }
+  if (b.dataset.plan) { sel.plan = b.dataset.plan; render(); return; }
+  if (b.dataset.uhost) { uHost = b.dataset.uhost; render(); return; }
+  if (b.dataset.rhost) { rHost = b.dataset.rhost; render(); return; }
+  if (b.dataset.rmonths) { rMonths = +b.dataset.rmonths; render(); return; }
+  if (b.tagName === 'A' && b.dataset.host) { rHost = uHost = b.dataset.host; }
+  if (b.id === 'goPay') { const f = $('of'); if (!f.reportValidity()) return;
+    if (!S.user) { after = 'pay'; openAuth('register', { co: $('oCo').value.trim(), name: $('oName').value.trim(), wa: $('oWa').value.trim(), mail: $('oMail').value.trim() }); toast(T('付款前请先注册或登录', 'Please register or sign in before paying')); return; } S.company = $('oCo').value.trim(); S.contact = $('oName').value.trim();
+    const n = S.orders.length + 1, id = 'KL-MM-0' + (200 + n), d = today();
+    const o = { no: `AI-${iso(d).replace(/-/g, '')}-${String(30 + n).padStart(3, '0')}`, date: iso(d), host: id, plan: sel.plan, months: sel.months, amount: price(sel.plan, sel.months), status: 'pending', kind: 'new', start: $('oStart').value || iso(addDays(d, 1)) };
+    S.orders.push(o); save(); openPay(o); return; }
+  if (b.id === 'goRenew') { const h = S.hosts.find(x => x.id === rHost), n = S.orders.length + 1, d = today();
+    const o = { no: `AI-${iso(d).replace(/-/g, '')}-${String(30 + n).padStart(3, '0')}`, date: iso(d), host: h.id, plan: h.plan, months: rMonths, amount: price(h.plan, rMonths), status: 'pending', kind: 'renew' };
+    S.orders.push(o); save(); openPay(o); return; }
+  if (b.id === 'reset') { S = guest(); save(); toast(T('已清空演示数据', 'Demo data cleared')); go('order'); return; }
+  if (b.id === 'logout') { S = guest(); save(); toast(T('已退出', 'Signed out')); go('order'); return; }
+  if (b.dataset.ask) { if (!S.user) { after = null; openAuth('register'); toast(T('预约前请先注册或登录', 'Please register or sign in first')); return; } toast(T(`已收到「${b.dataset.ask}」咨询，我们会在 1 个工作日内通过 WhatsApp 联系你（演示）`, 'Enquiry received. We will contact you by WhatsApp within one working day (demo)')); return; }
+  if (b.dataset.auth) { after = null; openAuth(b.dataset.auth); return; }
+  if (b.dataset.atab) { openAuth(b.dataset.atab, readAuth()); return; }
+  if (b.id === 'sendCode') { const f = $('af'); if (!f.reportValidity()) return; $('codeBox').hidden = false; $('aCode').required = true; $('aCode').focus(); b.textContent = L('重新发送', 'Resend'); $('codeHint').innerHTML = T('演示验证码：<b class="num">123456</b>（正式版会发到 WhatsApp 或电邮）', 'Demo code: <b class="num">123456</b> (the live version sends it by WhatsApp or email)'); return; }
+  if (b.id === 'authCancel') { $('auth').close(); return; }
+});
+document.addEventListener('input', e => { if (e.target.id === 'oStart') drawSum(); });
+/* auth (demo): register or sign in with a one-time code */
+let after = null;
+const readAuth = () => ({ co: $('aCo')?.value || '', name: $('aName')?.value || '', wa: $('aWa')?.value || '', mail: $('aMail')?.value || '', id: $('aId')?.value || '' });
+const openAuth = (mode, v = {}) => { const reg = mode === 'register';
+  $('authIn').innerHTML = `<h3>${reg ? T('注册账号', 'Create an account') : T('登录', 'Sign in')}</h3><div class="tabs2"><button type="button" data-atab="login" aria-pressed="${!reg}">${T('登录', 'Sign in')}</button><button type="button" data-atab="register" aria-pressed="${reg}">${T('注册', 'Register')}</button></div>
+  <form id="af" class="af" data-mode="${mode}">${reg ? `
+   <label>${T('公司名称', 'Company name')}<input id="aCo" required autocomplete="organization" value="${esc(v.co)}"></label>
+   <label>${T('联系人', 'Contact person')}<input id="aName" required autocomplete="name" value="${esc(v.name)}"></label>
+   <label>WhatsApp<input id="aWa" required inputmode="tel" autocomplete="tel" placeholder="+60 12-345 6789" value="${esc(v.wa)}"></label>
+   <label>${T('电邮', 'Email')}<input id="aMail" type="email" required autocomplete="email" placeholder="name@company.com" value="${esc(v.mail)}"></label>
+   <label class="chk"><input type="checkbox" id="aAgree" required><span>${T('我同意服务条款与隐私政策（PDPA）', 'I agree to the terms of service and privacy policy (PDPA)')}</span></label>` : `
+   <label>${T('WhatsApp 号码或电邮', 'WhatsApp number or email')}<input id="aId" required autocomplete="username" placeholder="+60 12-345 6789 / name@company.com" value="${esc(v.id || v.mail || v.wa)}"></label>`}
+   <div class="codeRow" id="codeBox" hidden><label>${T('验证码', 'Verification code')}<input id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></label><button type="submit" class="btn pri">${reg ? T('注册并登录', 'Register') : T('登录', 'Sign in')}</button></div>
+   <p class="note" id="codeHint" style="margin:0">${T('不用设密码：我们发一次性验证码给你。', 'No password needed: we send you a one-time code.')}</p>
+   <div class="acts"><button type="button" class="btn" id="authCancel">${T('取消', 'Cancel')}</button><button type="button" class="btn pri" id="sendCode">${T('发送验证码', 'Send code')}</button></div>
+  </form>`;
+  if (!$('auth').open) $('auth').showModal(); };
+document.addEventListener('submit', e => { if (e.target.id !== 'af') return; e.preventDefault();
+  if ($('aCode').value.trim() !== '123456') { $('codeHint').innerHTML = `<span style="color:var(--red)">${T('验证码不对，演示请输入 123456', 'Wrong code. For the demo, enter 123456')}</span>`; return; }
+  const reg = e.target.dataset.mode === 'register';
+  if (reg) { S = { ...guest(), user: { wa: $('aWa').value.trim(), mail: $('aMail').value.trim() }, company: $('aCo').value.trim(), contact: $('aName').value.trim() }; }
+  else { const id = $('aId').value.trim(); S = { ...seed(), user: { wa: id.includes('@') ? '' : id, mail: id.includes('@') ? id : '' } }; }
+  save(); $('auth').close(); toast(reg ? T('注册成功，已登录', 'Registered and signed in') : T('已登录（演示账户）', 'Signed in (demo account)'));
+  if (after === 'pay') { after = null; go('order'); setTimeout(() => $('goPay')?.click(), 50); } else go(reg ? 'order' : 'overview'); });
+const invoice = o => { $('invIn').innerHTML = `<h3>${T('发票', 'Invoice')} <span class="num">${o.no}</span></h3><span class="sample">${T('示例', 'Sample')}</span><dl class="kv" style="margin-top:14px"><dt>${T('开票方', 'Issued by')}</dt><dd>澄构 CENGKO</dd><dt>${T('客户', 'Bill to')}</dt><dd>${esc(S.company)}</dd><dt>${T('日期', 'Date')}</dt><dd>${fdate(o.date)}</dd><dt>${T('内容', 'Item')}</dt><dd>${T(PLANS[o.plan].z, PLANS[o.plan].e)} × ${o.months}${T(' 个月', ' mo')}</dd><dt>${T('工作台', 'Workstation')}</dt><dd class="num">${o.host}</dd><dt>${T('金额', 'Amount')}</dt><dd class="num" style="font-weight:700;color:var(--teal)">${RM(o.amount)}</dd><dt>${T('状态', 'Status')}</dt><dd>${stTag(o.status)}</dd></dl><p class="note" style="margin-top:12px">${T('正式版会附公司注册资料与税务编号，并可下载 PDF。', 'The live version adds company registration and tax details, with PDF download.')}</p><div class="acts"><button type="button" class="btn pri" id="invClose">${T('关闭', 'Close')}</button></div>`; $('inv').showModal(); };
+
+/* router */
+const go = id => { if (location.hash !== '#' + id) location.hash = id; else render(); };
+const render = () => { const id = PAGES.some(p => p[0] === location.hash.slice(1)) ? location.hash.slice(1) : (S.user ? 'overview' : 'order'); const pg = PAGES.find(p => p[0] === id);
+  drawNav(id); $('main').innerHTML = (!S.user && NEED.includes(id) ? gate(pg[1], pg[2]) : V[id]()) + `<p class="note" style="margin-top:28px">${T('这是订购与服务的样板：登录和付款都是演示，不会收款。', 'Prototype of ordering and service: demo sign-in and payments, no charges.')} <button type="button" class="btn sm" id="reset" style="margin-left:8px">${T('清空演示数据', 'Clear demo data')}</button></p>`;
+  if (id === 'order') drawSum();
+  if (id === 'usage') requestAnimationFrame(() => document.querySelectorAll('#chart .b').forEach(b => b.style.height = b.dataset.h + '%'));
+  window.scrollTo(0, 0); };
+addEventListener('hashchange', render);
+
+/* language */
+const setLang = en => { document.documentElement.classList.toggle('en', en); document.documentElement.lang = en ? 'en' : 'zh-CN'; $('lzh').setAttribute('aria-pressed', !en); $('len').setAttribute('aria-pressed', en); try { localStorage.setItem('ai-atlas-lang', en ? 'en' : 'zh'); } catch (e) {} if (location.hash === '#orders') render(); };
+$('lzh').addEventListener('click', () => setLang(false)); $('len').addEventListener('click', () => setLang(true));
+try { if (localStorage.getItem('ai-atlas-lang') === 'en') setLang(true); } catch (e) {}
+render();
+}
+</script>
+</body>
+</html>

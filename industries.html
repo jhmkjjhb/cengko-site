@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 突围 · 十大行业 · 澄构 CENGKO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%221.5%22 y=%221.5%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%2306121a%22 stroke=%22%23ff8a3d%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M9 10.5h14M9 16h9M9 21.5h14%22 stroke=%22%23ff8a3d%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2223%22 cy=%2216%22 r=%222.1%22 fill=%22%23ff8a3d%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion + briefing: a strategy atlas a business owner reads with a consultant
+   IDEA   a ten-chapter industry atlas; each chapter is one colour plate with a live "old process vs AI process" race
+   PICTURE hero: a ten-segment industry wheel feeding an AI core; per chapter: animated icon + two-lane process race
+   COLOUR night ground #070b12; each chapter owns one hue (orange, rose, gold, yellow, green, cyan, violet, coral, indigo, mint)
+   TYPE   one family: Inter + Noto Sans SC, same as the homepage
+   LAYOUT hero: title left + wheel right, stacks on phone; chapters: finding + race on top, use cases + roles + path below */
+:root{color-scheme:dark;--bg:#0b0a0d;--ink:#f4efe9;--mute:#9b938c;--line:#26222a;--panel:#131116;--c:#5aa9ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Noto Sans SC","PingFang SC",system-ui,sans-serif;overflow-x:clip}
+html.en .zh,html:not(.en) .en{display:none}
+a{color:inherit}
+.num{font-family:Inter,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,100px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:12px max(5vw,16px);background:#070b12e0;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .brand{font-weight:900;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.bm{width:30px;height:30px;color:#ff8a3d;flex:none;filter:drop-shadow(0 0 8px #ff8a3d66)}.wm{display:flex;align-items:baseline;gap:8px;line-height:1}.wm b{font-weight:900;font-size:19px;letter-spacing:.08em}.wm small{font:700 11px Inter,sans-serif;letter-spacing:.28em;color:#ff8a3d}
+
+nav .toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav .toc a{flex:none;text-decoration:none;font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+nav .toc a:hover{color:#fff;border-color:currentColor}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lang button{min-height:34px;min-width:44px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:inherit;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:linear-gradient(120deg,#ff4d1f 0%,#ff7a2f 40%,#ffa24c 75%,#ffd08a 100%);color:#1c0a00}
+button:focus-visible,a:focus-visible{outline:2px solid #5aa9ff;outline-offset:2px}
+h1{font-size:clamp(38px,5.6vw,68px);line-height:1.05;letter-spacing:-.02em;font-weight:900;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:900;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;line-height:1.3}
+p{margin:0 0 12px}
+.lead{font-size:clamp(16px,1.35vw,19px);color:#c9d4e0;max-width:38em}
+.mute{color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+/* hero */
+.hero{background:radial-gradient(90% 80% at 75% 30%,#13213a,var(--bg) 65%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.wheel{position:relative;aspect-ratio:1;max-width:560px;width:100%;justify-self:center}
+.wheel svg{width:100%;height:100%;overflow:visible}
+.wheel a{cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.stat{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.stat b{display:block;font:700 clamp(24px,2.6vw,32px)/1.1 Inter;color:#fff}
+.stat span{font-size:14px;color:#c9d4e0}
+.stat a{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+/* why + framework */
+.why{background:#0a101b;border-block:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.card{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.card .big{font:700 clamp(30px,3.4vw,44px)/1 Inter;margin-bottom:8px}
+.bar{height:10px;border-radius:9px;background:#1a2433;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.seen .bar i{width:var(--w)}
+.steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px;counter-reset:s}
+.s5{position:relative;padding:18px 16px;border-radius:16px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.s5::before{counter-increment:s;content:counter(s);font:700 40px/1 Inter;color:#ffffff14;position:absolute;right:12px;top:8px}
+.s5 b{display:block;font-size:17px;margin-bottom:6px}
+.s5 p{font-size:14px;color:#c0ccd9;margin:0}
+.s5 .glow{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#5aa9ff,#39e6b0);transition:width .6s}
+.s5.on .glow{width:100%}
+/* industry chapter */
+.ind{position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,#070b12) 0%,color-mix(in srgb,var(--c) 6%,#070b12) 55%,#070b12 100%);border-top:1px solid color-mix(in srgb,var(--c) 40%,transparent);overflow:hidden}
+.ind .no{font:700 15px Inter;color:var(--c)}
+.ind h2 .tag{display:block;font-size:.5em;color:var(--c);margin-top:8px;font-weight:700}
+.top{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:start}
+.icon{width:120px;height:120px;margin-bottom:12px}
+.icon svg{width:100%;height:100%;overflow:visible}
+.finding{font-size:clamp(17px,1.5vw,20px);color:#fff;font-weight:500}
+.deep{margin-top:22px;border-top:1px solid var(--line);padding-top:6px}.deep summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;color:var(--c)}.deep summary::-webkit-details-marker{display:none}.deep summary::after{content:"+";font-size:20px;line-height:1;transition:transform .2s}.deep[open] summary::after{transform:rotate(45deg)}
+.pains{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.pains li{padding:10px 12px 10px 36px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff12;position:relative;font-size:15px;color:#d2dbe6}
+.pains li::before{content:"✕";position:absolute;left:13px;top:10px;color:#ff7b7b;font-weight:700}
+.race{border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:18px;background:#070b12cc;padding:18px}
+.race header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.race header b{font-size:16px}
+.lane{margin-bottom:14px}
+.lane .lh{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-bottom:6px}
+.lane .lh b{color:#fff;font-weight:700}
+.track{display:flex;gap:6px;position:relative}
+.stp{flex:1 1 0;padding:9px 8px;border-radius:10px;border:1px solid var(--line);background:#0e1624;font-size:13px;line-height:1.35;color:#9aa8ba;transition:all .35s;text-align:center}
+.stp small{display:block;font:500 12px Inter;margin-top:3px;color:#6f7d90}
+.stp.on{color:#fff;border-color:#8f9bb0;background:#1a2536}
+.stp.done{color:#c8d2de}
+.ai .stp.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,#0e1624);box-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent);color:#fff}
+.ai .stp.done{border-color:color-mix(in srgb,var(--c) 50%,var(--line))}
+.ai .stp.human{border-style:dashed}
+.meter{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;margin-top:4px}
+.meter div{height:8px;border-radius:9px;background:#1a2433;overflow:hidden}
+.meter i{display:block;height:100%;width:0;transition:width .3s linear;border-radius:9px}
+.meter.t i{background:#7b8799}.meter.a i{background:var(--c);box-shadow:0 0 10px var(--c)}
+.race .res{margin-top:10px;font-size:14px;color:#fff;min-height:1.6em}
+.race .res b{color:var(--c)}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.use{padding:16px;border-radius:14px;background:#0b111c;border:1px solid var(--line);border-top:3px solid var(--c)}
+.use p{font-size:14px;color:#c0ccd9;margin:0}
+.use .v{display:block;margin-top:8px;font-size:13px;color:var(--c);font-weight:700}
+.bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:12px;margin-top:12px}
+.box{padding:16px;border-radius:14px;background:#0b111c;border:1px solid var(--line)}
+.box h3{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:#c9d4e0}
+.chips.down span{text-decoration:line-through;text-decoration-color:#ff7b7b88;color:#94a2b4}
+.chips.up span{border-color:color-mix(in srgb,var(--c) 50%,var(--line));color:#fff}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.path li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;font-size:14px;color:#c9d4e0}
+.path li b{color:var(--c);font:700 13px Inter;white-space:nowrap}
+.ev{margin-top:12px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,#0b111c);border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));font-size:15px;color:#e6edf5}
+.ev a{font-size:13px;color:var(--mute);margin-left:6px}
+/* roadmap */
+.road{background:#0a101b;border-top:1px solid var(--line)}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px;padding-top:40px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:14px;height:3px;background:linear-gradient(90deg,#ff7a1a,#ff3d7f,#8b5cf6,#22c3e6,#39e6b0);opacity:.35;border-radius:3px}
+.tl .fill{position:absolute;left:0;top:14px;height:3px;width:0;background:linear-gradient(90deg,#ff7a1a,#ff3d7f,#8b5cf6,#22c3e6,#39e6b0);border-radius:3px;transition:width 2.4s ease;box-shadow:0 0 14px #8b5cf6}
+.seen .tl .fill{width:100%}
+.ph{position:relative;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.ph::before{content:"";position:absolute;top:-33px;left:18px;width:16px;height:16px;border-radius:50%;background:var(--pc);box-shadow:0 0 14px var(--pc)}
+.ph .yr{font:700 14px Inter;color:var(--pc)}
+.ph ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:#c9d4e0}
+.ph ul li{margin-bottom:4px}
+.ph .kpi{margin-top:10px;font-size:13px;padding:8px 10px;border-radius:10px;background:#ffffff08;color:#fff}
+.people{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:24px}
+.src{font-size:14px;color:var(--mute);columns:2;column-gap:28px}
+.src li{margin-bottom:6px;break-inside:avoid}
+footer{padding:28px max(5vw,16px) 44px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+
+/* models */
+.models{background:linear-gradient(180deg,#0e1320,#0a0f1a);border-top:1px solid #2a3650;--c:#cfd8e6}
+.router{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:26px}
+.rt{position:relative;height:340px;border:1px solid #2a3650;border-radius:18px;background:#070b12;overflow:hidden}
+.rt .task{position:absolute;left:14px;padding:6px 12px;border-radius:999px;font-size:13px;background:#1a2433;color:#fff;white-space:nowrap;transition:left 1.4s cubic-bezier(.5,0,.2,1),top 1.4s cubic-bezier(.5,0,.2,1),opacity .4s}
+.rt .mdl{position:absolute;right:14px;width:42%;padding:12px 14px;border-radius:14px;border:1px solid;font-size:14px;background:#0d1420}
+.rt .mdl b{display:block;font-size:15px}
+.rt .mdl span{font-size:12px;color:var(--mute)}
+.rt .hub{position:absolute;left:46%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font:700 14px Inter;background:radial-gradient(#5aa9ff55,#0d1420 70%);border:1px solid #5aa9ff;text-align:center;line-height:1.2}
+.scroll{overflow-x:auto;margin-top:18px;border:1px solid #2a3650;border-radius:16px}
+table.cmp{width:100%;border-collapse:collapse;min-width:860px;font-size:14px}
+.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid #1e2a3a;text-align:left;vertical-align:top}
+.cmp th{background:#111a29;color:#c9d4e0;font-weight:700;white-space:nowrap}
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+.cmp td:first-child i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.cmp tr:last-child td{border-bottom:0}
+.cmp .ours td{background:#5aa9ff14}
+.tier{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.why6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.why6 .card{border-top:3px solid #5aa9ff}
+@media(max-width:980px){.router,.why6{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rt .mdl{width:48%;padding:10px}.rt .hub{left:28%;width:60px;height:60px}}
+/* icon motions */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes drive{0%{transform:translateX(-14px)}50%{transform:translateX(14px)}100%{transform:translateX(-14px)}}
+@keyframes beat{0%,100%{stroke-dashoffset:120}60%{stroke-dashoffset:0}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:1}100%{transform:translateY(-18px);opacity:0}}
+.sp{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
+.sp.r{animation-direction:reverse;animation-duration:5s}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.drv{animation:drive 3s ease-in-out infinite}
+.beat{stroke-dasharray:120;animation:beat 2s ease-in-out infinite}
+.pl{animation:pulse 1.6s ease-in-out infinite}
+.ri{animation:rise 2.6s ease-out infinite}
+.ri2{animation:rise 2.6s 1.3s ease-out infinite}
+@media(max-width:980px){
+ .hero .wrap,.top,.people{grid-template-columns:minmax(0,1fr)}
+ .uses,.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps5{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bottom,.tl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .tl::before,.tl .fill,.ph::before{display:none}
+ .tl{padding-top:0}
+ .wheel{max-width:440px}
+}
+@media(max-width:600px){
+ nav .brand{flex:none}nav .brand .lw{display:none}
+ .uses,.cols,.steps5,.bottom,.tl,.stats{grid-template-columns:minmax(0,1fr)}
+ .track{flex-direction:column}
+ .stp{text-align:left;display:flex;justify-content:space-between;gap:8px}
+ .stp small{margin:0;white-space:nowrap}
+ .src{columns:1}
+ .icon{width:88px;height:88px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--grad:linear-gradient(120deg,#ff4d1f 0%,#ff7a2f 40%,#ffa24c 75%,#ffd08a 100%)}
+.wm b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bm{color:#ff8a3d}
+.lw{font-weight:800;font-size:18px;letter-spacing:.04em;color:#f4efe9}
+body{-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<nav>
+ <a class="brand" href="index.html" aria-label="澄构 CENGKO"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:26px;height:26px;flex:none"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d1f"/><stop offset="1" stop-color="#ffb35c"/></linearGradient></defs><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="none" stroke="url(#lg)" stroke-width="1.8"/><path d="M9 10.5h14M9 16h9M9 21.5h14" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/><circle cx="23" cy="16" r="2.1" fill="#ffb35c"/></svg><b class="lw">澄构</b></a>
+ <div class="toc" id="toc"></div>
+ <div class="lang" role="group" aria-label="Language"><button type="button" id="lzh" aria-pressed="true">中</button><button type="button" id="len" aria-pressed="false">EN</button></div>
+</nav>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <h1><span class="zh">AI 突围：十个行业的新质生产力地图</span><span class="en">Breaking through with AI: a productivity atlas of ten industries</span></h1>
+   <p class="lead"><span class="zh">AI 已经不缺工具，缺的是把它放进流程、算清账、管得住的方法。本页逐个拆解十个行业：传统怎么做、AI 怎么做、省下多少人和时间、哪些岗位会变，以及未来 5 到 10 年的必经之路。所有数据都附出处。</span><span class="en">Tools are no longer the bottleneck. What companies lack is a way to put AI into real workflows, measure it and govern it. This page takes ten industries one by one: how work is done today, how AI does it, what it saves in people and time, which roles change, and the path for the next 5 to 10 years. Every figure is sourced.</span></p>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div class="wheel"><svg id="wheel" viewBox="-300 -300 600 600" role="img" aria-label="十个行业环绕 AI 核心"></svg></div>
+ </div>
+</header>
+
+<section class="why band" id="why">
+ <div class="wrap">
+  <h2><span class="zh">为什么是现在：用 AI 的公司很多，赚到钱的很少</span><span class="en">Why now: most companies use AI, few profit from it</span></h2>
+  <p class="lead"><span class="zh">AI 变得又便宜又普及，但真正拉开差距的，是少数把工作流程整个重做的企业。</span><span class="en">AI has become cheap and common. The gap is opened by the few firms that redesign whole workflows around it.</span></p>
+  <div class="cols" id="whyCols"></div>
+  <h2 style="margin-top:56px"><span class="zh">突围五步：从"用工具"到"新质生产力"</span><span class="en">Five steps from "using tools" to new productive capacity</span></h2>
+  <div class="steps5" id="five"></div>
+ </div>
+</section>
+
+<main id="inds"></main>
+
+<section class="models band" id="models">
+ <div class="wrap">
+  <h2><span class="zh">全球主流 AI 模型怎么选：没有一个模型适合所有工作</span><span class="en">Choosing among the world's AI models: no single model fits every job</span></h2>
+  <p class="lead"><span class="zh">最强的模型最贵，最便宜的模型够用但不够深，开源模型可以放在自己机器上。企业真正要的，是按任务把每件工作交给最合适的模型，同时管住数据和成本。</span><span class="en">The strongest models cost most, the cheapest are good enough but shallower, and open models can run on your own hardware. What a company needs is to send each task to the right model while controlling data and cost.</span></p>
+  <div class="router">
+   <div>
+    <h3><span class="zh">模型路由：每件事交给最合适的模型</span><span class="en">Model routing: each task to the right model</span></h3>
+    <p class="mute"><span class="zh">简单、量大的工作用轻量模型，复杂判断用旗舰模型，含客户隐私或成本价的资料留在本地模型处理。示意动画。</span><span class="en">High-volume simple work goes to light models, hard reasoning to flagships, and private data such as customer details or costs stays on a local model. Illustrative animation.</span></p>
+    <p class="mute"><span class="zh">同等水平的 AI 使用成本两年降了 280 倍，越往后，"选对模型"比"买最贵的"更省钱。</span><span class="en">The cost of equivalent AI fell 280-fold in two years; choosing well now saves more than buying the most expensive.</span> <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" target="_blank" rel="noopener">[5]</a></p>
+   </div>
+   <div class="rt" id="rt" aria-label="任务被分配到不同模型的示意动画"></div>
+  </div>
+  <div class="scroll"><table class="cmp" id="cmp"></table></div>
+  <p class="small" style="margin-top:8px"><span class="zh">按模型家族比较，不列具体版本号：各家几乎每月发布新版本、调整价格，实际选型以当时官方信息为准。价格档为相对档次。</span><span class="en">Compared by model family, not version: vendors ship and reprice almost monthly, so confirm on official pages when choosing. Price tiers are relative.</span></p>
+  <h2 style="margin-top:56px"><span class="zh">同样是用 AI，四种用法的差别</span><span class="en">Four ways to use AI, compared</span></h2>
+  <div class="scroll"><table class="cmp" id="ways"></table></div>
+  <h2 style="margin-top:56px"><span class="zh">为什么用我们</span><span class="en">Why work with us</span></h2>
+  <div class="why6" id="why6"></div>
+ </div>
+</section>
+
+<section class="road band" id="road">
+ <div class="wrap">
+  <h2><span class="zh">未来 5–10 年：每家企业都要走的四个阶段</span><span class="en">The next 5–10 years: four stages every company passes through</span></h2>
+  <p class="lead"><span class="zh">下面是我们根据上述研究和行业进展做的判断，不是预言。每个阶段的门槛都比技术本身更难：数据、流程、人和治理。</span><span class="en">This is our judgement from the research above and current industry progress, not a prophecy. Each stage's hurdle is harder than the technology itself: data, process, people and governance.</span></p>
+  <div class="tl" id="tl"><div class="fill"></div></div>
+  <h2 style="margin-top:60px"><span class="zh">关于"减少人员"：要说实话</span><span class="en">On "fewer people": the honest version</span></h2>
+  <div class="people" id="people"></div>
+ </div>
+</section>
+
+<section class="band" style="background:radial-gradient(90% 120% at 100% 0%,#3b1a0a,#09090d);border-top:1px solid var(--line)">
+ <div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center">
+  <div style="max-width:40em"><h2><span class="zh">从适合你业务的第一步开始</span><span class="en">Start with the first step that fits your business</span></h2><p class="lead" style="margin:0"><span class="zh">个人或团队可先选择托管主机；已有明确流程可启动 AI 试点；中大型企业可先做架构与算力评估。</span><span class="en">Individuals and teams can start with a hosted workstation; firms with a clear workflow can run an AI pilot; larger companies can begin with an architecture and compute assessment.</span></p></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="index.html#host" style="display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:linear-gradient(120deg,#ff4d1f 0%,#ff7a2f 40%,#ffa24c 75%,#ffd08a 100%);color:#1c0a00;font-weight:700;text-decoration:none"><span class="zh">查看主机资费</span><span class="en">See workstation plans</span></a><a href="index.html#adopt" style="display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid #ff8a3d;color:#ff8a3d;font-weight:700;text-decoration:none"><span class="zh">企业导入服务</span><span class="en">AI adoption services</span></a></div>
+ </div>
+</section>
+<section class="band" id="sources">
+ <div class="wrap">
+  <h2><span class="zh">资料来源</span><span class="en">Sources</span></h2>
+  <p class="small"><span class="zh">各项数字均出自下列研究或企业公开披露；流程赛跑里的耗时是按中小企业常见做法估算的示意，不是实测。</span><span class="en">Figures come from the studies and company disclosures below. Step times in the process races are illustrative estimates for typical SMEs, not measurements.</span></p>
+  <ol class="src" id="src"></ol>
+ </div>
+</section>
+<footer><span class="zh">澄构 CENGKO · 马来西亚运营维护 · 本页为行业研究与咨询参考，不构成投资建议。</span><span class="en">CENGKO · operated in Malaysia · industry research for consulting reference, not investment advice.</span></footer>
+
+<script>
+{
+const T = (z, e) => `<span class="zh">${z}</span><span class="en">${e}</span>`;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+
+const SRC = {
+  mck23: ['McKinsey, The economic potential of generative AI (2023)', 'https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier'],
+  mck25: ['McKinsey, The state of AI in 2025', 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025'],
+  mck26: ['McKinsey, The state of AI in 2026', 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai'],
+  wef: ['World Economic Forum, Future of Jobs Report 2025', 'https://www.weforum.org/publications/the-future-of-jobs-report-2025'],
+  hai: ['Stanford HAI, AI Index Report 2025', 'https://hai.stanford.edu/ai-index/2025-ai-index-report'],
+  my: ['AI Malaysia, National AI Action Plan 2026–2030 fact sheet', 'https://ai.gov.my/faq/national-ai-action-plan-2026-2030-fact-sheet/'],
+  pdm: ['Körber, citing McKinsey on predictive maintenance', 'https://www.koerber.com/en/insights-and-events/ai-predictive-maintenance-in-manufacturing'],
+  retail: ['McKinsey, LLM to ROI: How to scale gen AI in retail', 'https://www.mckinsey.com/industries/retail/our-insights/llm-to-roi-how-to-scale-gen-ai-in-retail'],
+  klarna: ['Klarna press release (2024)', 'https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/'],
+  cons: ['McKinsey, Reinventing construction through a productivity revolution', 'https://www.mckinsey.com/capabilities/operations/our-insights/reinventing-construction-through-a-productivity-revolution'],
+  ups: ['UPS ORION case study (company-reported)', 'https://aiforsupplychain.org/case-studies/ups-cuts-100-million-miles-annually-and-saves-300-400m-with-orion-ai-route-optimization'],
+  coin: ['ABA Journal on JPMorgan COiN (via Bloomberg)', 'https://www.abajournal.com/news/article/jpmorgan_chase_uses_tech_to_save_360000_hours_of_annual_work_by_lawyers_and'],
+  scribe: ['AMA on Kaiser Permanente ambient AI scribes', 'https://ama-assn.org/practice-management/digital-health/ai-scribes-save-15000-hours-and-restore-human-side-medicine'],
+  burn: ['JAMA Network Open (2025), ambient scribes and burnout', 'https://pubmed.ncbi.nlm.nih.gov/41037268/'],
+  wb: ['World Bank, From Chalkboards to Chatbots (2025)', 'https://blogs.worldbank.org/en/education/From-chalkboards-to-chatbots-Transforming-learning-in-Nigeria'],
+  nber: ['Brynjolfsson, Li & Raymond, Generative AI at Work (NBER / QJE)', 'https://www.nber.org/papers/w31161'],
+  gh: ['Peng et al., The Impact of AI on Developer Productivity (arXiv)', 'https://arxiv.org/abs/2302.06590'],
+};
+const srcKeys = Object.keys(SRC);
+const cite = k => `<a href="${SRC[k][1]}" target="_blank" rel="noopener">[${srcKeys.indexOf(k) + 1}]</a>`;
+$('src').innerHTML = srcKeys.map(k => `<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a></li>`).join('');
+
+/* hero stats */
+const STATS = [
+  ['$2.6–4.4T', '生成式 AI 每年可为全球经济增加的价值', 'Annual value generative AI could add to the global economy', 'mck23'],
+  ['280×', 'GPT-3.5 水平的 AI 使用成本，两年内下降的倍数', 'Fall in the cost of GPT-3.5-level AI in about two years', 'hai'],
+  ['37%', '认为 AI 已改善公司利润（EBIT）的受访企业比例', 'Share of firms saying AI has lifted their EBIT', 'mck26'],
+  ['300,000+', '马来西亚目标：2030 年前由 AI 带来的新增工作岗位', "Malaysia's target for new AI-related jobs by 2030", 'my'],
+];
+$('stats').innerHTML = STATS.map(([v, z, e, k]) => `<div class="stat"><b>${v}</b><span>${T(z, e)}</span>${cite(k)}</div>`).join('');
+
+/* why cards */
+const WHY = [
+  ['88%', 75, '#5aa9ff', '企业已在至少一个部门经常用 AI（2025）。', 'of organisations use AI regularly in at least one function (2025).', 'mck25'],
+  ['40%', 40, '#ff7a1a', '在至少一个部门规模化使用 AI 智能体的企业（2026，一年前为 27%）。', 'are scaling AI agents in at least one function (2026, up from 27% a year earlier).', 'mck26'],
+  ['6%', 6, '#39e6b0', '"高绩效"企业：AI 贡献 5% 以上利润。它们重做工作流程的可能性约是其他企业的 3 倍。', 'are "high performers" with 5%+ of EBIT from AI. They are about 3× as likely to redesign workflows.', 'mck25'],
+];
+$('whyCols').innerHTML = WHY.map(([v, w, c, z, e, k]) => `<div class="card"><div class="big" style="color:${c}">${v}</div><div class="bar"><i style="--w:${w}%;background:${c}"></i></div><p>${T(z, e)} ${cite(k)}</p></div>`).join('') +
+  `<div class="card" style="grid-column:1/-1"><p style="margin:0">${T('世界经济论坛预计到 2030 年：全球新增 1.7 亿个岗位、淘汰 9,200 万个，劳动者 39% 的核心技能会改变。马来西亚《AI Nation 2030》计划每年由 AI 带来 0.8–1.2 个百分点的额外 GDP 增长（约 RM130–200 亿）。', 'The WEF expects 170 million jobs created and 92 million displaced by 2030, with 39% of core skills changing. Malaysia\'s AI Nation 2030 targets 0.8–1.2 points of extra GDP growth a year from AI (about RM13–20 billion).')} ${cite('wef')} ${cite('my')}</p></div>`;
+
+const FIVE = [
+  ['选对场景', 'Pick the right work', '高频、规则清楚、有历史资料的工作先上：报价、客服、对账、排程。', 'Start with frequent, rule-based work that has history: quotes, support, reconciliation, scheduling.'],
+  ['数据成资产', 'Turn data into assets', '把价目表、合同、工艺、聊天记录整理成 AI 读得懂的知识库。', 'Organise price lists, contracts, methods and chats into a knowledge base AI can read.'],
+  ['重写流程', 'Rewrite the process', '不是在旧流程上加工具，而是按"AI 先做、人审核"重排每一步。', 'Do not bolt tools onto old steps; reorder each step as "AI drafts, people approve".'],
+  ['AI 开发 AI', 'Let AI build the tools', '用 AI 编程智能体自己做内部系统，原来要买的软件改成自建。', 'Use AI coding agents to build internal systems instead of buying software.'],
+  ['治理与度量', 'Govern and measure', '权限、日志、人工审核点和每月效果复盘，遵守个人资料保护法（PDPA）。', 'Permissions, logs, human checkpoints and monthly reviews, in line with PDPA.'],
+];
+$('five').innerHTML = FIVE.map(([a, b, c, d]) => `<div class="s5"><b>${T(a, b)}</b><p>${T(c, d)}</p><span class="glow"></span></div>`).join('');
+
+/* ten industries */
+const I = [
+ {id:'mfg', c:'#ff7a1a', z:'制造业', e:'Manufacturing', tz:'从"人看机器"到"机器看自己"', te:'From people watching machines to machines watching themselves',
+  fz:'制造业最大的浪费藏在停机、废品和排产里。AI 让设备自己报警、质检不再靠肉眼、生产计划每小时重排。', fe:'Manufacturing waste hides in downtime, scrap and scheduling. AI lets equipment warn of failure, replaces eyeball inspection and replans production hourly.',
+  pains:[['设备坏了才修，一停线就是几小时','Fix after failure; one stoppage costs hours'],['质检靠人眼，疲劳时漏检','Inspection by eye misses defects when tired'],['排产靠班组长经验，插单就乱','Scheduling relies on supervisors; rush orders cause chaos']],
+  trad:[['巡检记录',60],['故障停机',240],['人工排查',120],['抽检出货',90]], ai:[['传感器监测',5],['AI 预测故障',2],['计划内维修',60],['视觉全检',10],['人工复核',15,1]],
+  uses:[['预测性维护','Predictive maintenance','振动、温度、电流数据训练模型，提前几天预警。','Vibration, heat and current data predict failures days ahead.','停机最多减少 50%','Up to 50% less downtime'],
+   ['AI 视觉质检','AI visual inspection','相机加模型逐件检测，标出缺陷位置给人复核。','Cameras and models check every part and flag defects for review.','全检替代抽检','Full checks replace sampling'],
+   ['智能排产','AI scheduling','按订单、物料、产能自动排产，插单时几分钟重排。','Schedules from orders, materials and capacity; replans in minutes.','交期更准','More reliable lead times'],
+   ['工艺参数优化','Process tuning','分析历史良率，推荐温度、压力等最佳参数。','Learns from yield history to recommend settings.','良率提升','Higher yield'],
+   ['生成式设计','Generative design','AI 按受力和成本生成多种零件方案供工程师挑选。','AI proposes part designs by load and cost for engineers to choose.','研发周期缩短','Shorter design cycles'],
+   ['工厂知识助手','Plant knowledge assistant','老师傅的经验和作业指导书变成随问随答的助手。','Veteran know-how and work instructions become an on-demand assistant.','新人上手快','Faster onboarding']],
+  down:[['抽检员','Sampling inspectors'],['手工排产员','Manual schedulers'],['数据录入','Data entry']], up:[['设备数据工程师','Equipment data engineer'],['AI 质检训练师','Vision QA trainer'],['产线优化师','Line optimiser']],
+  path:[['1–2 年','Yr 1–2','关键设备加传感器，上视觉质检试点','Sensors on key machines; vision QA pilot'],['3–5 年','Yr 3–5','全厂数据打通，AI 排产与维护闭环','Plant-wide data; closed-loop AI scheduling and maintenance'],['5–10 年','Yr 5–10','少人化"灯塔工厂"，机器人加 AI 自主运行','Lights-out style lines run by robots and AI']],
+  ev:['麦肯锡研究显示：预测性维护可减少最多 50% 的设备停机，维护成本降低 10–40%。','McKinsey research: predictive maintenance can cut downtime by up to 50% and maintenance costs by 10–40%.','pdm'],
+  icon:`<circle class="sp" cx="60" cy="60" r="34" fill="none" stroke="var(--c)" stroke-width="10" stroke-dasharray="12 9"/><circle cx="60" cy="60" r="16" fill="var(--c)" opacity=".85"/><circle class="sp r" cx="98" cy="96" r="16" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="7 6"/>`},
+ {id:'retail', c:'#ff3d7f', z:'零售与电商', e:'Retail & e-commerce', tz:'每个顾客一个专属导购', te:'A personal shopper for every customer',
+  fz:'零售的利润在"卖对货、备对量、回得快"。AI 把商品文案、客服、补货和定价变成全天候自动运转。', fe:'Retail profit comes from the right product, the right stock and fast answers. AI runs listings, service, replenishment and pricing around the clock.',
+  pains:[['上新要拍图写文案，一款几小时','Each new listing takes hours of photos and copy'],['客服高峰回复慢，丢单','Slow replies at peak lose orders'],['凭感觉补货，不是断货就是压货','Gut-feel restocking: stock-outs or overstock']],
+  trad:[['拍图修图',120],['写多语文案',90],['上架定价',30],['人工客服',600]], ai:[['AI 生成图文',10],['多语自动上架',5],['AI 客服 24h',30],['人工处理复杂单',60,1]],
+  uses:[['AI 客服与导购','AI service and sales','按订单与库存实时回答，复杂问题转人工。','Answers from live orders and stock; complex cases go to staff.','回复从分钟到秒','Replies in seconds'],
+   ['商品内容生成','Listing generation','自动生成中英马来文标题、卖点、主图和短视频。','Writes titles, selling points, images and clips in several languages.','上新提速','Faster launches'],
+   ['需求预测补货','Demand forecasting','按季节、节日、促销和天气预测销量，自动下补货单。','Forecasts by season, festival, promotion and weather; drafts POs.','少断货少压货','Fewer stock-outs'],
+   ['动态定价','Dynamic pricing','监测竞品和库存，在设定规则内自动调价。','Tracks rivals and stock; adjusts prices within set rules.','毛利更稳','Steadier margin'],
+   ['个性化推荐','Personalisation','按浏览与购买记录推荐商品和优惠。','Recommends products and offers from behaviour.','客单价提升','Bigger baskets'],
+   ['直播与内容运营','Live commerce ops','AI 写脚本、剪辑、生成数字人讲解。','Scripts, edits and avatar presenters for live and short video.','内容产量倍增','Multiplied content output']],
+  down:[['基础客服','Tier-1 support'],['文案美工','Copy and retouching'],['手工报表','Manual reporting']], up:[['AI 运营','AI commerce operator'],['数据分析','Data analyst'],['内容策划','Content strategist']],
+  path:[['1–2 年','Yr 1–2','AI 客服与商品内容上线','AI service and listings live'],['3–5 年','Yr 3–5','预测补货、定价、营销自动化','Automated forecasting, pricing and marketing'],['5–10 年','Yr 5–10','AI 代理替顾客比价下单，品牌要对 AI 可见','AI agents shop for customers; brands must be visible to AI']],
+  ev:['Klarna 的 AI 客服上线首月承担了约 700 名全职客服的工作量，解决时间从 11 分钟降到 2 分钟以内；后来公司又加回人工选项，说明复杂问题仍要人。麦肯锡估计生成式 AI 可为零售与消费品带来最多 6,600 亿美元价值。','Klarna\'s AI assistant did the work of about 700 full-time agents in its first month, cutting resolution from 11 to under 2 minutes; it later added a human option back, a reminder that hard cases need people. McKinsey sizes gen AI value in retail and consumer goods at up to $660 billion.','klarna', 'retail'],
+  icon:`<g class="bob"><path d="M22 34h12l12 46h44l10-32H40" fill="none" stroke="var(--c)" stroke-width="7" stroke-linejoin="round"/><circle cx="52" cy="96" r="7" fill="#fff"/><circle cx="84" cy="96" r="7" fill="#fff"/></g><circle class="pl" cx="98" cy="26" r="8" fill="var(--c)"/>`},
+ {id:'home', c:'#e8b54a', z:'家居装修与建筑', e:'Home renovation & construction', tz:'报价、图纸、工地全线上化', te:'Quotes, drawings and sites, all online',
+  fz:'建筑业是数字化最慢的行业之一。AI 能把量房、出图、报价、排工期和工地巡检连成一条线，减少返工和扯皮。', fe:'Construction is among the least digitised industries. AI links measuring, design, quoting, scheduling and site checks into one flow, cutting rework and disputes.',
+  pains:[['报价靠手算，一份要半天且常漏项','Hand-made quotes take half a day and miss items'],['设计改稿反复，客户等得久','Design revisions loop; clients wait'],['工地进度靠电话，问题发现晚','Site progress by phone; problems found late']],
+  trad:[['量房记录',120],['手绘出图',480],['手算报价',240],['电话跟工地',180]], ai:[['照片识别尺寸',20],['AI 出方案图',30],['自动报价核对',10],['工地照片巡检',15],['设计师审核',60,1]],
+  uses:[['AI 自动报价','Automated quoting','按房型、面积和选材自动算量出单，规则核对漏项。','Calculates from layout, area and materials; rules catch missing items.','报价从半天到分钟','Quotes in minutes'],
+   ['生成式设计','Generative design','输入户型与风格，几分钟出多套平面与效果图。','Floor plans and renders from layout and style in minutes.','提案更快','Faster proposals'],
+   ['工期与材料排程','Scheduling','倒推工期、材料下单日和师傅档期，冲突自动提醒。','Back-schedules trades and orders; flags clashes.','少等工少返工','Less idle time'],
+   ['工地 AI 巡检','AI site inspection','对施工照片自动识别进度和常见质量问题。','Reads site photos for progress and common defects.','问题早发现','Earlier issue detection'],
+   ['BIM 与碰撞检查','BIM clash detection','模型自动找出水电与结构冲突。','Finds MEP and structural clashes automatically.','减少拆改','Less rework'],
+   ['客户沟通助手','Client assistant','用客户的语言回答进度、付款与保修问题。','Answers progress, payment and warranty in the client\'s language.','信任更高','Higher trust']],
+  down:[['手工算量','Manual estimators'],['绘图员','Drafters'],['跟单文员','Coordinators']], up:[['AI 设计师','AI-assisted designer'],['数字化项目经理','Digital PM'],['BIM 工程师','BIM engineer']],
+  path:[['1–2 年','Yr 1–2','标准化价目表加 AI 报价与签约','Standard price book, AI quotes and e-contracts'],['3–5 年','Yr 3–5','设计、采购、工地数据一体化','Design, purchasing and site data unified'],['5–10 年','Yr 5–10','装配式加机器人施工，AI 统筹全项目','Prefab and robotic work coordinated by AI']],
+  ev:['麦肯锡研究：过去二十年全球建筑业劳动生产率年均只增长约 1%，远低于整体经济。差距越大，AI 带来的提升空间越大。','McKinsey: construction labour productivity grew only about 1% a year over two decades, far below the wider economy. The bigger the gap, the larger the room for AI.','cons'],
+  icon:`<path d="M20 100V58l40-32 40 32v42z" fill="none" stroke="var(--c)" stroke-width="7" stroke-linejoin="round"/><rect x="48" y="70" width="24" height="30" fill="var(--c)" opacity=".8"/><path class="beat" d="M10 112h100" stroke="#fff" stroke-width="4"/>`},
+ {id:'logi', c:'#ffd400', z:'物流与供应链', e:'Logistics & supply chain', tz:'每一公里都算过', te:'Every kilometre computed',
+  fz:'物流成本由路线、装载和库存决定。AI 每天重算路线、预测到货、自动处理单据，让同样的车队多送一成以上。', fe:'Logistics cost depends on routes, loads and stock. AI recomputes routes daily, predicts arrivals and processes documents automatically.',
+  pains:[['路线靠司机经验，绕路空驶','Routes by driver habit; detours and empty runs'],['单据、报关手工录入','Manual documents and customs entry'],['到货时间说不准','Unreliable arrival times']],
+  trad:[['人工排线',90],['纸单录入',60],['电话追踪',120],['异常处理',90]], ai:[['AI 路径优化',3],['单据识别录入',5],['实时到货预测',1],['调度员处理例外',30,1]],
+  uses:[['路径优化','Route optimisation','按订单、路况与时窗每天重算路线。','Recomputes routes daily by orders, traffic and time windows.','里程与油耗下降','Less mileage and fuel'],
+   ['仓储机器人与拣货','Warehouse robotics','AI 指挥拣货路径与机器人协同。','Directs pick paths and robots.','拣货效率提升','Faster picking'],
+   ['单据与报关自动化','Document automation','识别发票、提单、报关单并自动核对。','Reads invoices, bills of lading and customs forms.','录入几乎归零','Near-zero data entry'],
+   ['到货预测','ETA prediction','结合船期、天气、港口拥堵预测到货。','Predicts ETA from schedules, weather and congestion.','客户少追问','Fewer chase calls'],
+   ['需求与库存协同','Inventory planning','按需求预测安排多仓库存与调拨。','Balances stock across warehouses.','资金占用降低','Less tied-up cash'],
+   ['司机与客户助手','Driver & client bots','自动通知改约、签收和异常。','Automates rescheduling, proof of delivery and alerts.','客服量下降','Lower call volume']],
+  down:[['单证录入','Document clerks'],['人工排线','Manual dispatchers'],['电话客服','Call agents']], up:[['供应链分析师','Supply-chain analyst'],['自动化仓运维','Automation technician'],['异常调度','Exception manager']],
+  path:[['1–2 年','Yr 1–2','路径优化与单据自动化','Route optimisation, document automation'],['3–5 年','Yr 3–5','控制塔：全链路实时可视','Control tower with real-time visibility'],['5–10 年','Yr 5–10','自动驾驶干线与无人仓','Autonomous trucking and robotic warehouses']],
+  ev:['UPS 的 ORION 路线优化系统每年减少约 1 亿英里行驶、节省约 1,000 万加仑燃油（公司披露）。','UPS\'s ORION routing system cuts about 100 million miles and 10 million gallons of fuel a year (company-reported).','ups'],
+  icon:`<g class="drv"><rect x="14" y="44" width="58" height="38" rx="4" fill="var(--c)"/><path d="M72 56h20l12 14v12H72z" fill="#fff"/><circle cx="34" cy="88" r="9" fill="#070b12" stroke="#fff" stroke-width="4"/><circle cx="88" cy="88" r="9" fill="#070b12" stroke="#fff" stroke-width="4"/></g><path d="M4 104h112" stroke="var(--c)" stroke-width="3" stroke-dasharray="8 8" class="pl"/>`},
+ {id:'fin', c:'#2fbf71', z:'金融与保险', e:'Finance & insurance', tz:'审单、风控、理赔秒级完成', te:'Reviews, risk and claims in seconds',
+  fz:'金融保险是文件最多、规则最严的行业。AI 擅长读合同、核单据、找异常，把人从重复审阅中解放出来做判断。', fe:'Finance and insurance run on documents and strict rules. AI reads contracts, checks paperwork and spots anomalies, freeing people for judgement.',
+  pains:[['合同与贷款文件靠人逐页看','Contracts and loan files reviewed page by page'],['理赔材料来回补件','Claims bounce back for missing papers'],['反洗钱误报多，人工复核量大','Many false AML alerts to review']],
+  trad:[['收件补件',240],['人工审阅',480],['风控核查',180],['审批出结果',120]], ai:[['AI 读取材料',5],['条款与风险标注',3],['自动核查评分',2],['专员审批',60,1]],
+  uses:[['合同与文件审阅','Document review','提取关键条款、比对模板，标出风险点。','Extracts clauses, compares templates, flags risk.','审阅工时大降','Far fewer review hours'],
+   ['智能理赔','Claims automation','识别单据与照片，简单案件自动赔付。','Reads documents and photos; pays simple claims automatically.','赔付更快','Faster payouts'],
+   ['反欺诈与反洗钱','Fraud & AML','模型识别异常交易并减少误报。','Detects anomalies and cuts false positives.','复核量下降','Less manual review'],
+   ['信贷评估','Credit scoring','结合更多数据评估中小企业信用。','Scores SMEs from richer data.','放款更快','Faster lending'],
+   ['理财与客服助手','Advisory & service','按规定话术回答产品与账户问题。','Answers product and account questions within rules.','服务全天候','24/7 service'],
+   ['财务对账与报表','Reconciliation','自动对银行流水、生成月报与审计底稿。','Matches bank lines and drafts reports and audit files.','月结提速','Faster month-end']],
+  down:[['单据审核','Document checkers'],['对账员','Reconciliation clerks'],['初级客服','Tier-1 service']], up:[['模型风险管理','Model risk manager'],['合规科技','RegTech specialist'],['客户经理','Relationship manager']],
+  path:[['1–2 年','Yr 1–2','文件审阅与对账自动化','Document review and reconciliation automated'],['3–5 年','Yr 3–5','理赔、授信由 AI 初审、人终审','AI first review on claims and credit, human final'],['5–10 年','Yr 5–10','嵌入式金融，AI 实时定价风险','Embedded finance with real-time AI risk pricing']],
+  ev:['摩根大通的 COiN 系统几秒内审阅商业贷款协议，替代了律师和信贷员每年约 36 万小时的工作。','JPMorgan\'s COiN reviews commercial loan agreements in seconds, replacing about 360,000 hours of lawyer and loan-officer work a year.','coin'],
+  icon:`<circle cx="60" cy="60" r="38" fill="none" stroke="var(--c)" stroke-width="7"/><text x="60" y="74" text-anchor="middle" font-size="40" font-weight="700" fill="var(--c)" font-family=Inter>RM</text><circle class="sp" cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 10"/>`},
+ {id:'med', c:'#22c3e6', z:'医疗健康', e:'Healthcare', tz:'把时间还给医生和病人', te:'Giving time back to doctors and patients',
+  fz:'医护人员把大量时间花在写病历和行政事务上。AI 先接管文书和分诊，再辅助读片与诊断，最终目标是让医生多看人、少看屏幕。', fe:'Clinicians spend large parts of the day on notes and admin. AI takes documentation and triage first, then supports imaging and diagnosis.',
+  pains:[['写病历占用大量看诊时间','Notes eat into consultation time'],['预约、分诊、保险手续繁琐','Booking, triage and insurance are tedious'],['影像科积压，报告慢','Imaging backlogs delay reports']],
+  trad:[['挂号分诊',30],['问诊',15],['手写病历',12],['保险与转诊文书',20]], ai:[['AI 预问诊分诊',5],['问诊（AI 记录）',15],['AI 生成病历草稿',1],['医生核对签名',3,1]],
+  uses:[['环境语音病历','Ambient scribe','录音转成结构化病历草稿，医生核对后签名。','Turns conversation into a draft note for the doctor to sign.','文书时间与倦怠下降','Less note time and burnout'],
+   ['智能分诊与预约','Triage & booking','按症状引导挂号，减少无效就诊。','Guides patients to the right care.','候诊更短','Shorter waits'],
+   ['影像辅助判读','Imaging support','标出可疑病灶，优先排队急症。','Flags suspicious findings and urgent cases.','报告更快','Faster reports'],
+   ['慢病随访','Chronic care follow-up','自动提醒用药、复诊，异常转人工。','Reminds medication and visits; escalates anomalies.','依从性提升','Better adherence'],
+   ['保险理赔与编码','Coding & claims','自动生成诊断编码和保险材料。','Drafts codes and insurance claims.','拒付减少','Fewer denials'],
+   ['药物与临床研究','Drug & trial research','AI 辅助筛选分子与招募受试者。','Helps screen molecules and recruit trial patients.','研发提速','Faster R&D']],
+  down:[['病历录入','Transcription'],['前台文书','Front-desk admin'],['编码员','Coders']], up:[['临床信息专员','Clinical informatics'],['AI 质控','AI safety reviewer'],['远程护理','Virtual care nurse']],
+  path:[['1–2 年','Yr 1–2','AI 病历与预约分诊','AI notes, triage and booking'],['3–5 年','Yr 3–5','影像与检验辅助决策常规化','Routine decision support for imaging and labs'],['5–10 年','Yr 5–10','个性化预防医疗与居家监测','Personalised prevention and home monitoring']],
+  ev:['Kaiser Permanente 一年内用 AI 环境病历为医生节省约 15,700 小时文书时间；另一项研究中，使用 30 天后医生倦怠比例从 51.9% 降到 38.8%。每份病历节省的时间不大，价值主要在医生状态和看诊专注度。','Kaiser Permanente\'s ambient scribes saved doctors about 15,700 documentation hours in a year; in another study burnout fell from 51.9% to 38.8% after 30 days. Savings per note are modest; the value is in clinician wellbeing and focus.','scribe','burn'],
+  icon:`<rect x="16" y="22" width="88" height="76" rx="14" fill="none" stroke="var(--c)" stroke-width="6"/><path class="beat" d="M22 64h20l8-20 12 36 10-26 6 10h20" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`},
+ {id:'edu', c:'#8b5cf6', z:'教育与培训', e:'Education & training', tz:'人人都有一对一的老师', te:'A one-to-one tutor for everyone',
+  fz:'教育的瓶颈是老师的时间。AI 承担出题、批改、答疑，老师专注引导与关怀；企业培训同样可以按岗位个性化。', fe:"Education's bottleneck is teacher time. AI handles practice, marking and Q&A so teachers can guide; corporate training can be personalised by role.",
+  pains:[['备课、出题、批改占满晚上','Prep and marking fill teachers\' evenings'],['一个班进度难照顾到每个人','One pace cannot fit every learner'],['企业培训一次性，学完就忘','One-off corporate training is soon forgotten']],
+  trad:[['备课出卷',180],['统一授课',45],['人工批改',120],['课后答疑',60]], ai:[['AI 生成教案题库',15],['授课+AI 分层练习',45],['AI 批改反馈',5],['老师重点辅导',30,1]],
+  uses:[['AI 家教','AI tutor','按学生水平讲解和追问，引导思考而非给答案。','Explains at the learner\'s level and asks guiding questions.','学习效果提升','Better learning gains'],
+   ['自动出题与批改','Practice & marking','生成分层练习并即时批改作文与习题。','Generates levelled practice and marks instantly.','老师省时','Teacher time saved'],
+   ['学情分析','Learning analytics','找出每个学生的薄弱点并推送练习。','Finds weak spots and assigns practice.','因材施教','Personalised teaching'],
+   ['语言陪练','Language practice','中英马来语口语对话陪练与纠音。','Conversation and pronunciation practice in several languages.','开口更多','More speaking time'],
+   ['企业岗位培训','Role-based training','把公司 SOP 变成情景练习和考核。','Turns SOPs into scenarios and checks.','上岗更快','Faster ramp-up'],
+   ['行政与招生','Admin & admissions','自动回答家长咨询、排课和通知。','Answers parents, schedules classes, sends notices.','行政减负','Lighter admin']],
+  down:[['助教批改','Marking assistants'],['教务文员','Admin clerks']], up:[['学习设计师','Learning designer'],['AI 教学教练','AI teaching coach'],['数据化教研','Learning data analyst']],
+  path:[['1–2 年','Yr 1–2','AI 备课、批改、答疑','AI prep, marking and Q&A'],['3–5 年','Yr 3–5','每个学生的个性化学习路径','A personal path for every learner'],['5–10 年','Yr 5–10','能力认证取代学历单一评价','Skills credentials alongside degrees']],
+  ev:['世界银行在尼日利亚的随机对照试验：学生在老师指导下用 AI 学英语 6 周，提升幅度相当于常规教学 1.5–2 年。','A World Bank randomised trial in Nigeria: six weeks of teacher-guided AI tutoring in English produced gains equal to 1.5–2 years of regular schooling.','wb'],
+  icon:`<path d="M60 30 104 48 60 66 16 48z" fill="var(--c)"/><path d="M32 56v22c0 8 56 8 56 0V56" fill="none" stroke="#fff" stroke-width="5"/><circle class="ri" cx="60" cy="24" r="5" fill="#fff"/><circle class="ri2" cx="78" cy="24" r="4" fill="var(--c)"/>`},
+ {id:'hosp', c:'#ff5a4e', z:'餐饮、酒店与旅游', e:'Food, hotels & tourism', tz:'前台交给 AI，人情味留给客人', te:'AI at the counter, people for the hospitality',
+  fz:'服务业人手紧、流失高。AI 接管订位、问答、排班和采购，新员工也能马上服务好客人。', fe:'Hospitality is short-staffed with high turnover. AI takes bookings, questions, rosters and purchasing so even new staff serve well.',
+  pains:[['订位与咨询电话、信息回不过来','Too many booking calls and messages'],['备料靠估，浪费大','Guesswork prep leads to waste'],['员工流失，培训跟不上','High turnover outpaces training']],
+  trad:[['电话订位',60],['手工排班',90],['凭经验备料',60],['月底盘点',240]], ai:[['AI 订位问答',5],['AI 排班',10],['销量预测备料',10],['自动库存提醒',5],['店长确认',20,1]],
+  uses:[['多语订位与问答','Multilingual booking','WhatsApp 与电话自动接单、改单、回答菜单。','Takes and changes bookings, answers menu questions.','漏单减少','Fewer missed bookings'],
+   ['收益与定价管理','Revenue management','按需求、节假日与竞品自动调整房价和套餐。','Adjusts rates and packages by demand and competitors.','收益更高','Higher yield'],
+   ['销量预测与备料','Demand-based prep','预测每天每道菜销量，减少浪费。','Forecasts dish sales to cut waste.','食材浪费下降','Less food waste'],
+   ['智能排班','Smart rostering','按客流预测排班，控制人工成本。','Rosters to forecast footfall.','人工成本可控','Controlled labour cost'],
+   ['点评与口碑管理','Review management','汇总点评、草拟回复、发现问题菜品。','Summarises reviews, drafts replies, spots problem dishes.','评分提升','Better ratings'],
+   ['员工即问即答','Staff copilot','新人随时问 SOP、过敏原和服务话术。','New staff ask about SOPs, allergens and scripts.','新人上手快','Faster onboarding']],
+  down:[['订位接线','Reservation agents'],['手工排班','Manual rostering'],['夜审文员','Night audit clerks']], up:[['收益经理','Revenue manager'],['体验设计','Guest experience lead'],['数字营销','Digital marketer']],
+  path:[['1–2 年','Yr 1–2','AI 订位客服与点评管理','AI booking, service and reviews'],['3–5 年','Yr 3–5','预测备料、排班、定价联动','Linked forecasting, rostering and pricing'],['5–10 年','Yr 5–10','AI 旅行代理直接为客人订行程','AI travel agents book trips for guests']],
+  ev:['一项涉及约 5,000 名客服的研究：用上生成式 AI 助手后，每小时解决问题数平均提升 14%，新手和低技能员工提升 34%，客户情绪和员工留任也改善，正适合人员流动大的服务业。','A study of about 5,000 service agents: a gen AI assistant raised issues resolved per hour by 14% on average and 34% for novices, while improving customer sentiment and retention, which suits high-turnover hospitality.','nber'],
+  icon:`<path d="M24 64h64v8c0 18-14 28-32 28S24 90 24 72z" fill="var(--c)"/><path d="M88 70h8c8 0 8 16 0 16h-8" fill="none" stroke="var(--c)" stroke-width="6"/><path class="ri" d="M44 50c-6-8 6-12 0-20" fill="none" stroke="#fff" stroke-width="4"/><path class="ri2" d="M62 50c-6-8 6-12 0-20" fill="none" stroke="#fff" stroke-width="4"/>`},
+ {id:'pro', c:'#6c8cff', z:'专业服务（法律、会计、咨询）', e:'Professional services', tz:'按小时收费的模式正在改变', te:'The billable hour is changing',
+  fz:'律师、会计、顾问的大部分时间花在检索、起草和核对上，正是 AI 最强的部分。未来按成果收费，人专注判断与客户关系。', fe:"Lawyers, accountants and consultants spend most hours on research, drafting and checking, exactly where AI is strongest. Pricing will move to outcomes.",
+  pains:[['检索判例与法规耗时','Legal and regulatory research is slow'],['起草与核对大量重复文件','Drafting and checking repetitive documents'],['月结与报税高峰人手不够','Month-end and tax peaks overwhelm staff']],
+  trad:[['资料检索',240],['初稿起草',360],['交叉核对',180],['合伙人审阅',120]], ai:[['AI 检索带出处',10],['AI 起草',20],['AI 交叉核对',10],['专业人员审定',90,1]],
+  uses:[['法规与判例检索','Legal research','带出处地检索并总结要点。','Searches with citations and summarises.','检索从天到分钟','Days to minutes'],
+   ['合同起草与审阅','Contract drafting','按模板起草、标出偏离条款。','Drafts from templates and flags deviations.','起草提速','Faster drafting'],
+   ['记账与报税','Bookkeeping & tax','识别单据、自动分类、生成报表与税表草稿。','Reads receipts, classifies, drafts statements and returns.','高峰不加人','Peaks without extra hires'],
+   ['审计抽样到全量','Full-population audit','对全部交易做异常检测，而非抽样。','Tests every transaction for anomalies.','审计更全','Wider coverage'],
+   ['尽职调查','Due diligence','批量阅读数据室文件并生成问题清单。','Reads data rooms and lists issues.','周期缩短','Shorter cycles'],
+   ['知识沉淀','Firm knowledge base','把过往项目变成可检索的方法库。','Makes past work searchable.','新人更快产出','Juniors productive sooner']],
+  down:[['初级律师检索','Junior research'],['记账员','Bookkeepers'],['文件整理','Paralegal admin']], up:[['法律工程师','Legal engineer'],['AI 审计师','AI-enabled auditor'],['行业顾问','Sector specialist']],
+  path:[['1–2 年','Yr 1–2','AI 检索、起草、记账','AI research, drafting and bookkeeping'],['3–5 年','Yr 3–5','按成果定价的标准化服务产品','Productised, outcome-priced services'],['5–10 年','Yr 5–10','小团队加 AI 承接大所业务','Small teams with AI serve large clients']],
+  ev:['麦肯锡估计：生成式 AI 与其他技术结合，理论上可自动化占员工 60–70% 时间的工作活动，知识密集型岗位受影响最大。','McKinsey estimates that gen AI with other technologies could automate activities taking 60–70% of employees\' time, with knowledge work most affected.','mck23'],
+  icon:`<path d="M30 18h44l18 18v66H30z" fill="none" stroke="var(--c)" stroke-width="6" stroke-linejoin="round"/><path d="M42 56h36M42 70h36M42 84h22" stroke="#fff" stroke-width="5" class="pl"/><circle class="sp" cx="86" cy="90" r="14" fill="none" stroke="var(--c)" stroke-width="5" stroke-dasharray="6 5"/>`},
+ {id:'soft', c:'#39e6b0', z:'软件与 AI 开发', e:'Software & AI development', tz:'AI 主导 AI 开发', te:'AI building AI',
+  fz:'软件是 AI 改变最快的行业：AI 编程智能体能读需求、写代码、测试、修 bug。企业开始自己用 AI 做内部系统，而不是买软件。', fe:'Software is changing fastest: AI coding agents read requirements, write code, test and fix bugs. Companies now build internal systems with AI instead of buying them.',
+  pains:[['需求到上线要几周','Weeks from requirement to release'],['外包与软件订阅费用高','Costly outsourcing and subscriptions'],['测试和文档总是不够','Testing and docs never keep up']],
+  trad:[['需求文档',240],['编码',1440],['测试修复',480],['部署文档',180]], ai:[['AI 整理需求',20],['AI 智能体编码',90],['AI 自动测试',20],['工程师审查合并',60,1]],
+  uses:[['AI 编程智能体','AI coding agents','按需求自动写代码、开分支、提交审查。','Writes code from requirements and opens reviews.','交付提速数倍','Several times faster'],
+   ['自动测试','Automated testing','生成测试用例并在每次修改后自动运行。','Writes and runs tests on every change.','质量更稳','Steadier quality'],
+   ['遗留系统改造','Legacy modernisation','读懂旧代码并迁移到新架构。','Understands old code and migrates it.','改造成本降低','Cheaper modernisation'],
+   ['内部工具自建','Build, don\'t buy','业务人员描述需求，AI 生成内部小系统。','Staff describe needs; AI builds internal tools.','软件订阅减少','Fewer subscriptions'],
+   ['AI 应用开发','AI app development','把企业知识库、流程接上大模型做成产品。','Connects company knowledge and workflows to models.','新产品新收入','New products'],
+   ['运维与安全','Ops & security','自动看日志、定位故障、提示安全漏洞。','Reads logs, finds faults, flags vulnerabilities.','故障恢复更快','Faster recovery']],
+  down:[['初级编码','Routine coding'],['手工测试','Manual QA'],['文档撰写','Doc writing']], up:[['AI 架构师','AI architect'],['产品工程师','Product engineer'],['AI 安全与评测','AI safety & evals']],
+  path:[['1–2 年','Yr 1–2','AI 编程助手全员使用','AI coding assistants for every engineer'],['3–5 年','Yr 3–5','智能体完成大部分编码，人做设计与审查','Agents write most code; people design and review'],['5–10 年','Yr 5–10','业务人员直接"说出"软件','Business staff describe software into existence']],
+  ev:['对照实验中，用 AI 编程助手的开发者完成同一任务快 55.8%。麦肯锡 2026 调查：32% 的企业已决定不买某些软件，因为可以用 AI 编程智能体自己做。','In a controlled experiment, developers with an AI assistant finished the same task 55.8% faster. McKinsey 2026: 32% of firms decided against buying some software because they could build it with agentic coding tools.','gh','mck26'],
+  icon:`<path d="M42 34 16 60l26 26M78 34l26 26-26 26" fill="none" stroke="var(--c)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect class="pl" x="54" y="52" width="12" height="18" fill="#fff"/>`},
+];
+
+const EN_STEP = {'巡检记录':'Inspection logs','故障停机':'Breakdown stop','人工排查':'Manual diagnosis','抽检出货':'Sample check & ship','传感器监测':'Sensor monitoring','AI 预测故障':'AI failure prediction','计划内维修':'Planned repair','视觉全检':'Full vision check','人工复核':'Human review',
+'拍图修图':'Photos & retouch','写多语文案':'Multilingual copy','上架定价':'Listing & pricing','人工客服':'Manual support','AI 生成图文':'AI images & copy','多语自动上架':'Auto multilingual listing','AI 客服 24h':'24h AI support','人工处理复杂单':'Staff handle complex cases',
+'量房记录':'Site measuring','手绘出图':'Hand drafting','手算报价':'Manual quote','电话跟工地':'Site phone calls','照片识别尺寸':'Measure from photos','AI 出方案图':'AI design options','自动报价核对':'Auto quote & check','工地照片巡检':'Photo site checks','设计师审核':'Designer review',
+'人工排线':'Manual routing','纸单录入':'Paper data entry','电话追踪':'Phone tracking','异常处理':'Exception handling','AI 路径优化':'AI routing','单据识别录入':'Document capture','实时到货预测':'Live ETA','调度员处理例外':'Dispatcher handles exceptions',
+'收件补件':'Collect documents','人工审阅':'Manual review','风控核查':'Risk checks','审批出结果':'Approval','AI 读取材料':'AI reads files','条款与风险标注':'Clause & risk tags','自动核查评分':'Auto checks & score','专员审批':'Officer approval',
+'挂号分诊':'Registration & triage','问诊':'Consultation','手写病历':'Writing notes','保险与转诊文书':'Insurance & referral forms','AI 预问诊分诊':'AI pre-triage','问诊（AI 记录）':'Consultation (AI listens)','AI 生成病历草稿':'AI drafts note','医生核对签名':'Doctor checks & signs',
+'备课出卷':'Prep & tests','统一授课':'One-pace lesson','人工批改':'Manual marking','课后答疑':'After-class Q&A','AI 生成教案题库':'AI lessons & question bank','授课+AI 分层练习':'Lesson + AI levelled practice','AI 批改反馈':'AI marking','老师重点辅导':'Teacher coaching',
+'电话订位':'Phone bookings','手工排班':'Manual roster','凭经验备料':'Guesswork prep','月底盘点':'Month-end stocktake','AI 订位问答':'AI bookings & Q&A','AI 排班':'AI roster','销量预测备料':'Forecast-based prep','自动库存提醒':'Auto stock alerts','店长确认':'Manager approval',
+'资料检索':'Research','初稿起草':'First draft','交叉核对':'Cross-checking','合伙人审阅':'Partner review','AI 检索带出处':'AI research with citations','AI 起草':'AI drafting','AI 交叉核对':'AI cross-check','专业人员审定':'Professional sign-off',
+'需求文档':'Requirements doc','编码':'Coding','测试修复':'Test & fix','部署文档':'Deploy & docs','AI 整理需求':'AI shapes requirements','AI 智能体编码':'Agent coding','AI 自动测试':'AI testing','工程师审查合并':'Engineer review & merge'};
+const aiLabel = z => T(z, EN_STEP[z] || z);
+const fmt = m => m >= 60 ? (m / 60 % 1 ? (m / 60).toFixed(1) : m / 60) + T(' 小时', ' h') : m + T(' 分钟', ' min');
+const sum = a => a.reduce((t, s) => t + s[1], 0);
+
+$('toc').innerHTML = I.map((d, i) => `<a href="#${d.id}" style="color:${d.c}">${T(d.z.replace(/（.*）/, ''), d.e)}</a>`).join('') + `<a href="#models">${T('模型对比', 'Models')}</a><a href="#road">${T('5–10 年路线', 'Roadmap')}</a>`;
+
+$('inds').innerHTML = I.map((d, i) => {
+  const tt = sum(d.trad), at = sum(d.ai), cut = Math.round((1 - at / tt) * 100);
+  const lane = (cls, arr) => `<div class="track">${arr.map(s => `<div class="stp${s[2] ? ' human' : ''}">${aiLabel(s[0])}<small class="num">${fmt(s[1])}</small></div>`).join('')}</div>`;
+  return `<section class="ind band" id="${d.id}" style="--c:${d.c}"><div class="wrap">
+  <div class="top">
+   <div>
+    <div class="icon"><svg viewBox="0 0 120 120" aria-hidden="true">${d.icon}</svg></div>
+    <div class="no">${String(i + 1).padStart(2, '0')} / 10</div>
+    <h2>${T(d.z, d.e)}<span class="tag">${T(d.tz, d.te)}</span></h2>
+    <p class="finding">${T(d.fz, d.fe)}</p>
+   </div>
+   <div class="race" data-i="${i}">
+    <header><b>${T('同一项工作：传统流程 vs AI 流程', 'The same job: traditional vs AI workflow')}</b><span class="small">${T('耗时为示意估算', 'Times are illustrative')}</span></header>
+    <div class="lane trad"><div class="lh"><b>${T('传统', 'Traditional')}</b><span class="num">${fmt(tt)}</span></div>${lane('t', d.trad)}</div>
+    <div class="lane ai"><div class="lh"><b style="color:var(--c)">${T('AI 主导 + 人工审核', 'AI-led + human review')}</b><span class="num">${fmt(at)}</span></div>${lane('a', d.ai)}</div>
+    <div class="meter t"><span>${T('传统', 'Trad.')}</span><div><i></i></div><span class="num">${fmt(tt)}</span></div>
+    <div class="meter a"><span>AI</span><div><i></i></div><span class="num">${fmt(at)}</span></div>
+    <div class="res">${T(`流程耗时约减少 <b class="num">${cut}%</b>；虚线框是保留的人工审核点。`, `Process time down about <b class="num">${cut}%</b>; dashed boxes are the human checkpoints kept.`)}</div>
+   </div>
+  </div>
+  <details class="deep"><summary>${T('展开详细分析：痛点、6 个应用场景、岗位变化、转型路径与案例', 'Full analysis: pain points, 6 use cases, role changes, path and evidence')}</summary>
+  <ul class="pains">${d.pains.map(p => `<li>${T(p[0], p[1])}</li>`).join('')}</ul>
+  <div class="uses">${d.uses.map(u => `<div class="use"><h3>${T(u[0], u[1])}</h3><p>${T(u[2], u[3])}</p><span class="v">${T(u[4], u[5])}</span></div>`).join('')}</div>
+  <div class="bottom">
+   <div class="box"><h3>${T('减少的重复岗位', 'Roles that shrink')}</h3><div class="chips down">${d.down.map(r => `<span>${T(r[0], r[1])}</span>`).join('')}</div></div>
+   <div class="box"><h3>${T('新增的岗位', 'Roles that grow')}</h3><div class="chips up">${d.up.map(r => `<span>${T(r[0], r[1])}</span>`).join('')}</div></div>
+   <div class="box"><h3>${T('转型路径', 'Transformation path')}</h3><ul class="path">${d.path.map(p => `<li><b>${T(p[0], p[1])}</b><span>${T(p[2], p[3])}</span></li>`).join('')}</ul></div>
+  </div>
+  <div class="ev">${T('<b>真实案例：</b>', '<b>Evidence: </b>')}${T(d.ev[0], d.ev[1])}${d.ev.slice(2).map(cite).join('')}</div>
+  </details>
+ </div></section>`;
+}).join('');
+
+
+/* wheel */
+{
+  const R1 = 250, R0 = 150, n = I.length, a = 2 * Math.PI / n;
+  const pt = (r, t) => [r * Math.sin(t), -r * Math.cos(t)];
+  let s = '<defs><radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#9fc3ff"/><stop offset="1" stop-color="#5aa9ff" stop-opacity="0"/></radialGradient></defs>';
+  s += '<g class="sp" style="animation-duration:90s">';
+  I.forEach((d, i) => {
+    const t0 = i * a + .02, t1 = (i + 1) * a - .02, [x0, y0] = pt(R1, t0), [x1, y1] = pt(R1, t1), [x2, y2] = pt(R0, t1), [x3, y3] = pt(R0, t0);
+    const [lx, ly] = pt((R0 + R1) / 2, (i + .5) * a);
+    s += `<a href="#${d.id}"><path d="M${x0} ${y0}A${R1} ${R1} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${R0} ${R0} 0 0 0 ${x3} ${y3}Z" fill="${d.c}" opacity=".9"/><text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#070b12" font-family=Inter>${String(i + 1).padStart(2, '0')}</text></a>`;
+  });
+  s += '</g>';
+  I.forEach((d, i) => { const [x, y] = pt(R0 - 6, (i + .5) * a); s += `<line x1="${x}" y1="${y}" x2="0" y2="0" stroke="${d.c}" stroke-opacity=".25" stroke-width="2"/><circle r="5" fill="${d.c}">${still ? '' : `<animateMotion dur="${2 + i % 4 * .5}s" repeatCount="indefinite" path="M${x} ${y}L0 0"/>`}</circle>`; });
+  s += `<circle r="110" fill="url(#core)" opacity=".55"/><circle r="72" fill="#0d1420" stroke="#5aa9ff" stroke-width="2"/><text y="-6" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family=Inter>AI</text><text y="26" text-anchor="middle" font-size="15" fill="#93a1b3">CORE</text>`;
+  $('wheel').innerHTML = s;
+}
+
+/* timeline + people */
+const TL = [
+  ['#ff7a1a', '2026–2027', '工具普及期', 'Tools everywhere', [['员工个人用 AI 写作、检索、做表', 'Staff use AI for writing, search and spreadsheets'], ['整理价目表、SOP、合同等核心资料', 'Clean up price books, SOPs and contracts'], ['选 1–2 个流程做试点', 'Pilot one or two workflows']], '单项任务提速 20–50%', 'Single tasks 20–50% faster'],
+  ['#ff3d7f', '2027–2029', '流程重构期', 'Workflow redesign', [['AI 智能体跑通整条流程，人只审核', 'Agents run whole workflows; people approve'], ['岗位重新设计：一人管多个智能体', 'Roles redesigned: one person supervises several agents'], ['自然减员不补员，人效明显上升', 'Attrition without backfill; output per head rises']], '同样人手，产出明显提高', 'Same headcount, clearly higher output'],
+  ['#8b5cf6', '2029–2032', 'AI 原生运营', 'AI-native operations', [['跨部门智能体协同：销售→采购→生产→财务', 'Agents coordinate sales, purchasing, production, finance'], ['AI 编程智能体自建大部分内部系统', 'AI coding agents build most internal systems'], ['数据和知识成为核心资产', 'Data and know-how become core assets']], '小团队做大生意', 'Small teams, big business'],
+  ['#39e6b0', '2032–2036', '自主化企业', 'Autonomous enterprise', [['日常运营由 AI 自主执行，人定目标、管风险', 'AI runs daily operations; people set goals and manage risk'], ['机器人与实体 AI 进入工厂、仓库、工地', 'Robots and physical AI in factories, warehouses, sites'], ['商业竞争变成"AI 系统"的竞争', 'Competition becomes a contest of AI systems']], '人负责方向、信任与创造', 'People own direction, trust and creativity'],
+];
+$('tl').insertAdjacentHTML('beforeend', TL.map(([c, y, z, e, li, kz, ke]) => `<div class="ph" style="--pc:${c}"><div class="yr">${y}</div><h3>${T(z, e)}</h3><ul>${li.map(l => `<li>${T(l[0], l[1])}</li>`).join('')}</ul><div class="kpi">${T(kz, ke)}</div></div>`).join(''));
+$('people').innerHTML = [
+  ['AI 减少的是"每份产出需要的人"', 'AI reduces people needed per unit of output', '世界经济论坛预计到 2030 年约 22% 的岗位会被打乱：淘汰 9,200 万、新增 1.7 亿。对企业来说，最现实的做法是：业务增长时不同比例加人，自然流失不补位，把人转到审核、客户和改进工作上。', 'The WEF expects about 22% of jobs to be disrupted by 2030: 92 million displaced, 170 million created. For a company, the practical route is to grow without hiring in proportion, not backfill attrition, and move people into review, customer and improvement work.', 'wef'],
+  ['全部交给 AI 会出问题', 'Handing everything to AI backfires', 'Klarna 的 AI 客服大幅减少了人工，但之后又加回人工选项。经验是：简单、标准的工作交给 AI，复杂、情绪、责任重的工作留给人，并且每个流程都设人工审核点。', 'Klarna\'s AI assistant cut staffing sharply, then added a human option back. The lesson: give simple, standard work to AI, keep complex, emotional and high-stakes work with people, and put a human checkpoint in every workflow.', 'klarna'],
+  ['新手受益最大', 'Novices gain the most', '研究显示 AI 让新手和低技能员工的效率提升 34%，远高于老员工。这意味着培训周期变短、招人门槛降低，老员工的经验通过 AI 传给新人。', 'Research shows AI lifts novice and lower-skilled workers by 34%, far more than veterans. Training gets shorter, hiring gets easier and veteran know-how spreads to newcomers through AI.', 'nber'],
+  ['差距来自流程，不是工具', 'The gap comes from process, not tools', '近九成企业在用 AI，但只有约 6% 的企业从中获得显著利润。它们的共同点是重新设计工作流程、规模化更快、投入更多。', 'Nearly nine in ten companies use AI, but only about 6% gain significant profit from it. They redesign workflows, scale faster and invest more.', 'mck25'],
+].map(([a, b, c, d, k]) => `<div class="card"><h3>${T(a, b)}</h3><p style="margin:0;color:#c9d4e0">${T(c, d)} ${cite(k)}</p></div>`).join('');
+
+
+
+/* models section */
+const MODELS = [
+ ['#d97757','Claude','Anthropic · 美国','Anthropic · US','长文档阅读、写作、编程与 AI 智能体，答案稳、安全规范严','Long documents, writing, coding and agents; steady answers and strict safety','高 / 中 / 低 三档','High / mid / low tiers','否','No','合同、报价核对、编程、多步骤自动化','Contracts, quote checks, coding, multi-step automation'],
+ ['#10a37f','GPT','OpenAI · 美国','OpenAI · US','通用能力强，图像、语音、工具生态最丰富','Strong all-rounder with the richest image, voice and tool ecosystem','高 / 中 / 低 三档','High / mid / low tiers','否','No','客服、营销内容、语音、日常办公','Support, marketing content, voice, daily office work'],
+ ['#4285f4','Gemini','Google · 美国','Google · US','多模态与超长上下文，深度接入 Google 办公套件','Multimodal with very long context; deep Google Workspace integration','高 / 中 / 低 三档','High / mid / low tiers','否','No','看图看视频、大量资料总结、Google 用户','Images and video, large-scale summaries, Google shops'],
+ ['#4d6bfe','DeepSeek','深度求索 · 中国','DeepSeek · China','价格极低、推理与编程强，部分版本开源','Very low price, strong reasoning and code, open-weight versions','很低','Very low','可（开源版）','Yes (open weights)','大批量文本处理、成本敏感任务','High-volume text, cost-sensitive work'],
+ ['#615ced','Qwen','阿里巴巴 · 中国','Alibaba · China','中文与亚洲多语言好，开源型号齐全','Strong Chinese and Asian languages; full range of open models','低','Low','可（开源版）','Yes (open weights)','中文客服、本地私有部署','Chinese service, private on-premise use'],
+ ['#0866ff','Llama','Meta · 美国','Meta · US','开源可商用，生态大，适合自己改造','Open weights, large ecosystem, easy to customise','自备算力','Own hardware','可','Yes','内部知识库、离线或私有环境','Internal knowledge bases, offline or private setups'],
+ ['#fa520f','Mistral','Mistral AI · 法国','Mistral AI · France','欧洲合规取向，轻量开源模型效率高','EU compliance focus; efficient small open models','低 / 中','Low / mid','可（部分）','Partly','对数据主权敏感的企业','Firms sensitive to data sovereignty'],
+ ['#8e8e8e','Grok','xAI · 美国','xAI · US','接入 X 平台实时信息','Real-time information from the X platform','中 / 高','Mid / high','否','No','舆情、热点追踪','Social listening and trends'],
+];
+const tierColor = z => /很低|低/.test(z) && !/中/.test(z) ? '#39e6b0' : /自备/.test(z) ? '#93a1b3' : /高/.test(z) ? '#ff9f6b' : '#ffd400';
+$('cmp').innerHTML = `<thead><tr><th>${T('模型家族', 'Family')}</th><th>${T('厂商', 'Vendor')}</th><th>${T('擅长', 'Strengths')}</th><th>${T('价格档', 'Price tier')}</th><th>${T('能否私有部署', 'Private deploy')}</th><th>${T('适合的工作', 'Best for')}</th></tr></thead><tbody>` +
+ MODELS.map(m => `<tr><td><i style="background:${m[0]}"></i>${m[1]}</td><td>${T(m[2], m[3])}</td><td>${T(m[4], m[5])}</td><td><span class="tier" style="background:${tierColor(m[6])}22;color:${tierColor(m[6])}">${T(m[6], m[7])}</span></td><td>${T(m[8], m[9])}</td><td>${T(m[10], m[11])}</td></tr>`).join('') + '</tbody>';
+const WAYS = [
+ ['员工各自买个人订阅', 'Staff buy personal plans', '最低，个人月费', 'Lowest, personal monthly fee', '分散在个人账号，离职带走', 'Scattered in personal accounts; leaves with staff', '不能，靠复制粘贴', 'No, copy and paste', '只能用一家模型', 'One vendor only', '员工自己', 'Each employee'],
+ ['公司直接接 API 自己开发', 'Build on APIs in-house', '按用量，需开发人员', 'Usage-based plus developers', '可控，需自己设计', 'Controllable if you design it', '可以，要写程序', 'Yes, with programming', '可以多家，自己维护', 'Several, self-maintained', '公司 IT 团队', 'Your IT team'],
+ ['买服务器部署开源模型', 'Self-host open models', '硬件投入大', 'Large hardware outlay', '数据完全留在内部', 'Data stays fully inside', '可以，要写程序', 'Yes, with programming', '只有开源模型', 'Open models only', '公司 IT 团队', 'Your IT team'],
+ ['我们的托管主机 + 导入服务', 'Our hosted workstation + adoption service', '固定月费，可年租或买断', 'Fixed monthly, annual or buyout', '专用设备、分权限、留日志', 'Dedicated device, permissions, logs', '我们梳理流程、配置并培训', 'We map, configure and train', '按任务选用多家与本地模型', 'Multiple vendors plus local models by task', '马来西亚团队', 'Our Malaysia team'],
+];
+$('ways').innerHTML = `<thead><tr><th>${T('用法', 'Approach')}</th><th>${T('成本', 'Cost')}</th><th>${T('公司数据与权限', 'Company data & access')}</th><th>${T('接入业务流程', 'Built into workflows')}</th><th>${T('可用模型', 'Models')}</th><th>${T('谁来维护', 'Who maintains it')}</th></tr></thead><tbody>` +
+ WAYS.map((w, i) => `<tr${i === 3 ? ' class="ours"' : ''}>${[0, 2, 4, 6, 8, 10].map(k => `<td>${T(w[k], w[k + 1])}</td>`).join('')}</tr>`).join('') + '</tbody>';
+const WHY6 = [
+ ['不绑定一家模型', 'No lock-in to one vendor', '按任务、成本和使用资格选模型，模型更新换代时随时切换。', 'We pick models by task, cost and eligibility, and switch as new ones arrive.'],
+ ['专用设备，资料不乱放', 'A dedicated machine for your data', '每家企业一台专用 Mac mini 工作台，账号、权限、日志统一管理。', 'One dedicated Mac mini workstation per company, with accounts, permissions and logs in one place.'],
+ ['从流程出发，不只是给工具', 'Process first, not just tools', '先做业务诊断，再做试点和验收，交付能用的流程和模板。', 'We diagnose first, then pilot and sign off, delivering workflows and templates that run.'],
+ ['本地团队，中英马来沟通', 'A local team', '马来西亚团队配置、维护和培训，出问题有人上门或远程处理。', 'Our Malaysia team configures, maintains and trains, and responds on site or remotely.'],
+ ['关键结果有人审核', 'People sign off key results', '每个流程设人工审核点，符合个人资料保护法（PDPA）的要求。', 'Every workflow has human checkpoints, in line with PDPA.'],
+ ['从一台到一套，逐步扩大', 'Start with one, grow to many', '先从一台主机开始，再导入部门流程，最后建设自己的 AI 系统与算力。', 'Start with one workstation, add department workflows, then build your own AI systems and compute.'],
+];
+$('why6').innerHTML = WHY6.map(w => `<div class="card"><h3>${T(w[0], w[1])}</h3><p style="margin:0;color:#c9d4e0">${T(w[2], w[3])}</p></div>`).join('');
+/* routing animation */
+{
+  const rt = $('rt'), M3 = [['#39e6b0', '轻量模型', 'Light model', '快、便宜', 'Fast, cheap', 14], ['#ff9f6b', '旗舰模型', 'Flagship model', '复杂推理', 'Hard reasoning', 132], ['#5aa9ff', '本地模型', 'Local model', '资料不出公司', 'Data stays in-house', 250]];
+  const TASKS = [['回复客服', 'Reply to customer', 0], ['翻译商品文案', 'Translate listings', 0], ['审合同条款', 'Review contract', 1], ['写程序', 'Write code', 1], ['看客户资料', 'Read client records', 2], ['核对成本价', 'Check cost prices', 2]];
+  rt.innerHTML = `<div class="hub">AI<br><small style="font-weight:400;font-size:11px">${T('路由', 'router')}</small></div>` + M3.map(m => `<div class="mdl" style="top:${m[5]}px;border-color:${m[0]}"><b style="color:${m[0]}">${T(m[1], m[2])}</b><span>${T(m[3], m[4])}</span></div>`).join('');
+  let k = 0;
+  const fire = () => {
+    const t = TASKS[k++ % TASKS.length], el = document.createElement('div');
+    el.className = 'task'; el.innerHTML = T(t[0], t[1]); el.style.top = '150px'; el.style.left = '-160px'; rt.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.style.left = '14px'; }));
+    setTimeout(() => { el.style.left = '34%'; }, 900);
+    setTimeout(() => { el.style.left = '52%'; el.style.top = (M3[t[2]][5] + 14) + 'px'; el.style.background = M3[t[2]][0]; el.style.color = '#070b12'; }, 2000);
+    setTimeout(() => { el.style.opacity = '0'; }, 3500);
+    setTimeout(() => el.remove(), 4000);
+  };
+  if (still) { TASKS.slice(0, 3).forEach((t, i) => { const el = document.createElement('div'); el.className = 'task'; el.innerHTML = T(t[0], t[1]); el.style.left = '14px'; el.style.top = (40 + i * 110) + 'px'; rt.appendChild(el); }); }
+  else { let rtOn = false; const rtIO = new IntersectionObserver(es => { rtOn = es[0].isIntersecting; }); rtIO.observe(rt); setInterval(() => { if (rtOn) fire(); }, 1300); }
+}
+
+/* language */
+const setLang = en => { document.documentElement.classList.toggle('en', en); document.documentElement.lang = en ? 'en' : 'zh-CN'; $('lzh').setAttribute('aria-pressed', !en); $('len').setAttribute('aria-pressed', en); try { localStorage.setItem('ai-atlas-lang', en ? 'en' : 'zh'); } catch (e) {} };
+$('lzh').addEventListener('click', () => setLang(false)); $('len').addEventListener('click', () => setLang(true));
+try { if (localStorage.getItem('ai-atlas-lang') === 'en') setLang(true); } catch (e) {}
+
+/* reveal: bars, timeline */
+const revealIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); revealIO.unobserve(e.target); } }), { threshold: .2 });
+[$('why'), $('road')].forEach(el => revealIO.observe(el));
+if (still) [$('why'), $('road')].forEach(el => el.classList.add('seen'));
+
+/* five steps light in turn */
+const fiveEls = [...document.querySelectorAll('.s5')]; let fi = 0;
+const lightFive = () => { fiveEls.forEach((el, k) => el.classList.toggle('on', k <= fi % 6 && fi % 6 < 5)); fi++; };
+if (still) fiveEls.forEach(el => el.classList.add('on')); else setInterval(lightFive, 900);
+
+/* process races */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const races = [...document.querySelectorAll('.race')];
+const runRace = async el => {
+  if (el.dataset.run) return; el.dataset.run = 1;
+  const d = I[+el.dataset.i], ratio = sum(d.ai) / sum(d.trad);
+  const ts = [...el.querySelectorAll('.trad .stp')], as = [...el.querySelectorAll('.ai .stp')];
+  const mt = el.querySelector('.meter.t i'), ma = el.querySelector('.meter.a i');
+  const paint = (list, k) => list.forEach((s, j) => { s.classList.toggle('on', j === k); s.classList.toggle('done', j < k); });
+  if (still) { paint(ts, ts.length); paint(as, as.length); mt.style.width = '100%'; ma.style.width = ratio * 100 + '%'; return; }
+  for (;;) {
+    const TS = 1100, AS = 450, end = ts.length * TS, t0 = performance.now();
+    while (true) {
+      const t = performance.now() - t0, kt = Math.min(ts.length, Math.floor(t / TS)), ka = Math.min(as.length, Math.floor(t / AS));
+      paint(ts, kt); paint(as, ka);
+      mt.style.width = Math.min(100, t / end * 100) + '%';
+      ma.style.width = Math.min(ratio * 100, t / (as.length * AS) * ratio * 100) + '%';
+      if (t > end) break; await sleep(60);
+    }
+    await sleep(2600);
+    if (!el.isConnected) return;
+  }
+};
+const raceIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) runRace(e.target); }), { threshold: .3 });
+races.forEach(r => raceIO.observe(r));
+}
+</script>
+</body>
+</html>
