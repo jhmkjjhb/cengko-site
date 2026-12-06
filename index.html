@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>澄构 CENGKO</title>
+<meta name="description" content="澄构 CENGKO：专属 AI 主机，接入企业业务流程。AI 做事，人做决定。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%221.5%22 y=%221.5%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%230b0a0d%22 stroke=%22%23ff7a2f%22 stroke-width=%221.8%22/%3E%3Cpath d=%22M9 10.5h14M9 16h9M9 21.5h14%22 stroke=%22%23ff7a2f%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2223%22 cy=%2216%22 r=%222.1%22 fill=%22%23ffb35c%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: the website of an AI company, calm and certain, built to age well
+   IDEA   the product itself at work: a live AI workspace taking a real task from inbox to human sign-off
+   PICTURE a full-width workspace window under the title: queue, AI steps with model routing, the result being written, approval
+   COLOUR graphite #0b0a0d ground, warm ink #f4efe9, one orange gradient #ff4d1f→#ffb35c for action and AI, green only for approved
+   TYPE   one family: Inter for Latin and figures with Noto Sans SC for Chinese, contrast by weight only
+   LAYOUT laptop: short title row across the top, the workspace beneath at full content width; phone: title, workspace as one column */
+:root{color-scheme:dark;--bg:#0b0a0d;--ink:#f4efe9;--mute:#9b938c;--line:#26222a;--panel:#131116;--panel2:#1a171d;--or:#ff7a2f;--grad:linear-gradient(110deg,#ff4d1f,#ff7a2f 45%,#ffb35c);--ok:#47d18c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans SC","PingFang SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.04em}
+.logo svg{width:26px;height:26px}
+.soon{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#ffcf9e;border:1px solid #ff7a2f55;background:#ff7a2f12;border-radius:999px;padding:6px 14px;white-space:nowrap}.soon.big{font-size:15px;padding:10px 18px}
+.site-foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:24px}
+.links{display:flex;gap:26px;margin-left:auto;font-size:15px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--line);white-space:nowrap}
+.btn:hover{border-color:#4a3f45}
+.btn.pri{background:var(--grad);border:0;color:#1a0800}
+.hero{padding-top:clamp(40px,7vw,88px);padding-bottom:clamp(40px,6vw,80px);position:relative}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:620px;background:radial-gradient(50% 60% at 70% 0%,#ff6a2a22,transparent 70%);pointer-events:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;position:relative}
+h1{font-size:clamp(40px,6.2vw,84px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);margin:18px 0 0;max-width:34em}
+.side{display:grid;gap:14px;justify-items:end;text-align:right}
+.side .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.from{color:var(--mute);font-size:14px}
+.from b{color:var(--ink);font-weight:600}
+/* workspace */
+.ws{margin-top:clamp(28px,4vw,48px);border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden;box-shadow:0 40px 120px -40px #ff5a1f33;position:relative}
+.bar{display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--panel2);color:var(--ink)}
+.live{margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 10px var(--or);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.05fr) minmax(0,1.15fr);min-height:430px}
+.col{padding:20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.col:last-child{border-right:0}
+.col h3{margin:0;font-size:13px;font-weight:500;color:var(--mute)}
+.msg{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;opacity:0;transform:translateY(8px);transition:.5s}
+.msg.on{opacity:1;transform:none}
+.msg small{display:block;color:var(--mute);font-size:12px;margin-bottom:4px}
+.step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:10px 12px;border-radius:12px;border:1px solid transparent;color:var(--mute);transition:.4s}
+.step .ic{width:22px;height:22px;border-radius:50%;border:1.5px solid #3a3238;display:grid;place-items:center;font-size:12px}
+.step.run{border-color:#ff7a2f55;background:#ff7a2f0f;color:var(--ink)}
+.step.run .ic{border-color:var(--or);border-top-color:transparent;animation:spin .8s linear infinite}
+.step.done{color:var(--ink)}
+.step.done .ic{background:var(--grad);border:0;color:#1a0800}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.step.run .chip,.step.done .chip{border-color:#ff7a2f66;color:#ffb35c}
+.route{margin-top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.route div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--mute);transition:.4s}
+.route div b{display:block;color:var(--ink);font-size:13px;font-weight:600}
+.route div.hot{border-color:var(--or);background:#ff7a2f14;color:#ffcf9e}
+.doc{flex:1;background:#f4efe9;color:#1b1714;border-radius:14px;padding:18px 18px 14px;font-size:14px;position:relative;display:flex;flex-direction:column;gap:6px}
+.doc .h{font-weight:700;font-size:15px;margin-bottom:6px}
+.doc .ln{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #d9cfc4;padding:5px 0;opacity:0;transition:opacity .3s}
+.doc .ln.on{opacity:1}
+.doc .ln span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.doc .tot{margin-top:auto;display:flex;justify-content:space-between;font-weight:800;font-size:16px;opacity:0;transition:.3s}
+.doc .tot.on{opacity:1}
+.stamp{position:absolute;right:14px;top:14px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#eee4d9;color:#7a6a5c;transition:.4s}
+.stamp.ok{background:var(--ok);color:#06210f}
+.cursor{display:inline-block;width:7px;height:15px;background:var(--or);vertical-align:-2px;margin-left:2px;animation:pulse .9s infinite}
+.foot{display:flex;gap:24px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.foot b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+.foot span:last-child{margin-left:auto}
+@media(max-width:900px){.links{display:none}.top{grid-template-columns:minmax(0,1fr)}.side{justify-items:start;text-align:left}.side .acts{justify-content:flex-start}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col.q{display:none}}
+@media(max-width:600px){nav .navcta{display:none}.cols{grid-template-columns:minmax(0,1fr)}.col{border-right:0;border-bottom:1px solid var(--line)}.route{grid-template-columns:repeat(3,minmax(0,1fr))}.foot span:last-child{margin-left:0}.doc{min-height:260px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d1f"/><stop offset="1" stop-color="#ffb35c"/></linearGradient></defs><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="none" stroke="url(#g)" stroke-width="1.8"/><path d="M9 10.5h14M9 16h9M9 21.5h14" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round"/><circle cx="23" cy="16" r="2.1" fill="#ffb35c"/></svg>澄构</a>
+ <span class="soon" style="margin-left:auto">即将上线</span>
+</div></nav>
+
+<section class="hero"><div class="wrap">
+ <div class="top">
+  <div><h1>让 AI 为你的<br>团队工作</h1><p class="lead">专属 AI 主机，接入你的业务流程。AI 做事，人做决定。</p></div>
+  <div class="side"><span class="soon big">网站建设中 · 即将上线</span><span class="from">马来西亚团队运营维护</span></div>
+ </div>
+
+ <div class="ws" aria-label="AI 工作台示意动画">
+  <div class="bar"><div class="tabs" id="tabs"></div><span class="live"><i></i>运行中</span></div>
+  <div class="cols">
+   <div class="col q"><h3>收到</h3><div id="inbox" style="display:grid;gap:10px"></div></div>
+   <div class="col"><h3>AI 执行</h3><div id="steps" style="display:grid;gap:6px"></div>
+    <div class="route" id="route"><div data-m="0"><b>轻量模型</b>快、便宜</div><div data-m="1"><b>旗舰模型</b>复杂判断</div><div data-m="2"><b>本地模型</b>资料不出公司</div></div></div>
+   <div class="col"><h3>结果</h3><div class="doc" id="doc"></div></div>
+  </div>
+  <div class="foot"><span>今日完成 <b id="cnt">128</b> 件</span><span>等待人工审核 <b id="rev">3</b> 件</span><span>示意动画，非真实数据</span></div>
+ </div>
+</div></section>
+<footer class="site-foot"><div class="wrap">© 2026 澄构 CENGKO · 马来西亚</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TASKS = [
+ { tab: '销售 · 报价', who: '主管审核', inbox: [['WhatsApp · 陈先生', '厨房橱柜 12 尺，石英石台面，想要奶油风，大概多少钱？'], ['附件', '厨房平面图.jpg']],
+   steps: [['读懂需求与图纸', 0], ['匹配价目表与折扣规则', 2], ['写报价单', 1], ['交给销售主管审核', -1]],
+   title: '报价单 · 陈先生', lines: [['地柜 12 尺 · 多层板', 'RM 6,000'], ['吊柜 12 尺', 'RM 4,800'], ['石英石台面 12 尺', 'RM 2,160'], ['奶油风门板升级', 'RM 1,200']], total: ['合计', 'RM 14,160'] },
+ { tab: '客服 · 回复', who: '客服确认', inbox: [['邮件 · 4 条新咨询', '交期 2 条、保修 1 条、价格 1 条'], ['WhatsApp · Aisyah', 'Bila boleh hantar?']],
+   steps: [['按问题分类', 0], ['查公司资料库', 2], ['起草回复（中 / 英 / 马来文）', 1], ['交给客服确认发送', -1]],
+   title: '回复草稿 · 4 条', lines: [['交期 · 2 条', '已引用最新排期'], ['保修 · 1 条', '已引用保修条款'], ['马来文 · 1 条', '已翻译'], ['价格 · 1 条', '转人工']], total: ['可发送', '3 / 4'] },
+ { tab: '财务 · 对账', who: '财务确认', inbox: [['Excel · 银行流水', '11 月 · 312 行'], ['系统 · 收款记录', '305 笔']],
+   steps: [['读取银行流水', 0], ['逐笔匹配收款与发票', 2], ['找出差异并写说明', 1], ['交给财务确认', -1]],
+   title: '对账结果 · 11 月', lines: [['已自动匹配', '309 笔'], ['金额不一致', '2 笔'], ['系统漏记', '1 笔'], ['重复入账', '0 笔']], total: ['待人工处理', '3 笔'] },
+];
+let cur = 0, timers = [], cnt = 128, on = true;
+const later = (f, t) => timers.push(setTimeout(f, t));
+const tabs = () => { $('tabs').innerHTML = TASKS.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${i === cur}">${t.tab}</button>`).join(''); };
+const route = m => document.querySelectorAll('#route div').forEach(d => d.classList.toggle('hot', +d.dataset.m === m));
+const play = i => {
+  timers.forEach(clearTimeout); timers = []; cur = i; tabs(); route(-1);
+  const t = TASKS[i];
+  $('inbox').innerHTML = t.inbox.map(m => `<div class="msg"><small>${m[0]}</small>${m[1]}</div>`).join('');
+  $('steps').innerHTML = t.steps.map(s => `<div class="step"><span class="ic"></span><span>${s[0]}</span><span class="chip">${s[1] < 0 ? '人工' : ['轻量', '旗舰', '本地'][s[1]]}</span></div>`).join('');
+  $('doc').innerHTML = `<span class="stamp" id="stamp">草稿</span><div class="h">${t.title}</div>` + t.lines.map(l => `<div class="ln"><span>${l[0]}</span><span>${l[1]}</span></div>`).join('') + `<div class="tot"><span>${t.total[0]}</span><span>${t.total[1]}</span></div>`;
+  const msgs = [...document.querySelectorAll('.msg')], steps = [...document.querySelectorAll('.step')], lns = [...document.querySelectorAll('.doc .ln')];
+  if (still) { msgs.forEach(m => m.classList.add('on')); steps.forEach(s => { s.classList.add('done'); s.querySelector('.ic').textContent = '✓'; }); lns.forEach(l => l.classList.add('on')); document.querySelector('.tot').classList.add('on'); return; }
+  let at = 200;
+  msgs.forEach(m => { later(() => m.classList.add('on'), at); at += 500; });
+  steps.forEach((s, k) => {
+    later(() => { s.classList.add('run'); route(t.steps[k][1]); }, at);
+    at += k === 2 ? 2400 : 1200;
+    later(() => { s.classList.remove('run'); if (k < 3) { s.classList.add('done'); s.querySelector('.ic').textContent = '✓'; } }, at);
+    if (k === 2) lns.forEach((l, j) => later(() => l.classList.add('on'), at - 2200 + j * 450));
+    if (k === 2) later(() => document.querySelector('.tot').classList.add('on'), at - 200);
+  });
+  later(() => { route(-1); $('stamp').textContent = '等待' + t.who; $('rev').textContent = 4; }, at);
+  at += 1600;
+  later(() => { const s = steps[3]; s.classList.add('done'); s.querySelector('.ic').textContent = '✓'; $('stamp').textContent = '已批准'; $('stamp').classList.add('ok'); $('cnt').textContent = ++cnt; $('rev').textContent = 3; }, at);
+  later(() => { if (on) play((cur + 1) % TASKS.length); }, at + 2600);
+};
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) play(+b.dataset.i); });
+const io = new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !on) { on = true; play(cur); } on = v; });
+io.observe(document.querySelector('.ws'));
+play(0);
+}
+</script>
+</body>
+</html>
