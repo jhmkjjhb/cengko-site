@@ -462,5 +462,48 @@ render();
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } });
 })();
 </script>
+<!-- promo toast: every message is a true offer or fact from the price list; no invented customers or orders -->
+<style>
+.ptoast{position:fixed;left:20px;bottom:20px;z-index:40;display:flex;gap:12px;align-items:flex-start;max-width:360px;padding:14px 40px 14px 16px;border-radius:16px;background:#fff;border:1px solid #e3e7ec;box-shadow:0 18px 50px -18px rgba(5,24,46,.35);color:#05182e;text-decoration:none;font:14px/1.45 Inter,"Noto Sans SC",sans-serif;transform:translateY(16px);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+.ptoast.on{opacity:1;transform:none;pointer-events:auto}
+.ptoast .ic{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #eb6418;display:grid;place-items:center;color:#eb6418;font-weight:800;font-size:14px;margin-top:1px}
+.ptoast b{display:block;font-weight:700;font-size:15px}
+.ptoast small{display:block;color:#5a6678;font-size:13px;margin-top:3px}
+.ptoast .x{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:none;color:#9aa5b4;font-size:18px;cursor:pointer;border-radius:8px}
+.ptoast .x:hover{background:#f2f4f7;color:#05182e}
+.ptoast{left:auto;right:20px}
+@media(max-width:600px){.ptoast{left:10px;right:10px;bottom:10px;max-width:none;padding:11px 38px 11px 12px}.ptoast b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.ptoast{transition:none}}
+</style>
+<div class="ptoast" id="ptoast" role="status" aria-live="polite"><span class="ic" aria-hidden="true">✓</span><a id="ptLink" href="/portal#order" style="color:inherit;text-decoration:none"><b id="ptTitle"></b><small id="ptSub"></small></a><button type="button" class="x" id="ptX" aria-label="关闭">×</button></div>
+<script>
+(() => {
+  const KEY = 'cengko-promo', st = JSON.parse(sessionStorage.getItem(KEY) || '{"n":0,"off":false}');
+  if (st.off) return;
+  const MSG = [
+    ['12 个月 88 折', '标准工作台月均 RM703 · 一次付清', '12 months at 12% off', 'Standard from RM703/month · paid up front'],
+    ['含 Claude Pro 订阅', '专属 Claude 主机每月 RM799 起', 'Claude Pro included', 'Dedicated Claude host from RM799/month'],
+    ['6 个月 95 折', '高频工作台月均 RM1,614 · 含 Claude Max', '6 months at 5% off', 'High-use from RM1,614/month · Claude Max included'],
+    ['配置排队中', '付款后约 1–7 天完成配置，电邮发送连接方式', 'Setup is queued', 'Ready about 1–7 days after payment; access sent by email'],
+    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · RM2,500/月', 'Power plan includes Claude Ultra', '20x Pro usage · RM2,500/month'],
+    ['只需电邮即可下单', '不用填电话，验证码发到你的电邮', 'Order with just an email', 'No phone needed; the code goes to your inbox'],
+  ];
+  const el = document.getElementById('ptoast'), rnd = (a, b) => a + Math.random() * (b - a);
+  let order = MSG.map((_, i) => i).sort(() => Math.random() - .5), k = 0, hideT, nextT;
+  const show = () => {
+    if (st.off || st.n >= 4 || document.querySelector('dialog[open]')) { if (!st.off && st.n < 4) nextT = setTimeout(show, 20000); return; }
+    const m = MSG[order[k++ % order.length]], en = document.documentElement.classList.contains('en');
+    document.getElementById('ptTitle').textContent = en ? m[2] : m[0];
+    document.getElementById('ptSub').textContent = en ? m[3] : m[1];
+    el.classList.add('on'); st.n++; sessionStorage.setItem(KEY, JSON.stringify(st));
+    hideT = setTimeout(() => el.classList.remove('on'), 6000);
+    if (st.n < 4) nextT = setTimeout(show, rnd(40000, 90000));
+  };
+  document.getElementById('ptX').addEventListener('click', () => { st.off = true; sessionStorage.setItem(KEY, JSON.stringify(st)); el.classList.remove('on'); clearTimeout(hideT); clearTimeout(nextT); });
+  el.addEventListener('mouseenter', () => clearTimeout(hideT));
+  el.addEventListener('mouseleave', () => { hideT = setTimeout(() => el.classList.remove('on'), 2500); });
+  nextT = setTimeout(show, rnd(15000, 25000));
+})();
+</script>
 </body>
 </html>
