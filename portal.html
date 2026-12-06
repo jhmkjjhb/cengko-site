@@ -168,6 +168,9 @@ dialog h3{margin:0 0 6px;font-size:20px}
 .sum .tot b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lg-img{height:44px;width:auto;margin:0 -8px 0 -12px}
 body{-webkit-font-smoothing:antialiased}
+/* background: white fading to warm orange at the bottom, faint grid near the bottom */
+body{background:radial-gradient(45% 40% at 15% 100%,#eb64181f,transparent 70%) fixed,radial-gradient(45% 45% at 92% 100%,#ffb35c26,transparent 70%) fixed,linear-gradient(180deg,#f8f9fb 0%,#fff 40%,#fff4ec 85%,#ffe6d3 100%) fixed}
+aside{background:#ffffffd9}
 </style>
 </head>
 <body>
@@ -416,6 +419,40 @@ $('lzh').addEventListener('click', () => setLang(false)); $('len').addEventListe
 try { if (localStorage.getItem('ai-atlas-lang') === 'en') setLang(true); } catch (e) {}
 render();
 }
+</script>
+<!-- colour field: an irregular, shape-shifting orange blob follows the mouse (desktop) or the finger (phone) and tints whatever it passes over -->
+<style>
+.cblob{position:fixed;inset:0;pointer-events:none;z-index:5;mix-blend-mode:multiply;--h:0deg}
+.cblob i{position:absolute;left:0;top:0;opacity:0;transition:opacity .5s;will-change:transform;filter:blur(26px) hue-rotate(var(--h));animation:cmorph 6s ease-in-out infinite alternate}
+.cblob i:nth-child(1){width:360px;height:300px;margin:-150px 0 0 -180px;background:radial-gradient(circle at 42% 40%,#ffb070,#eb6418 58%,transparent 72%)}
+.cblob i:nth-child(2){width:230px;height:260px;margin:-130px 0 0 -115px;background:radial-gradient(circle at 50% 50%,#ffd08a,#ff9a3c 55%,transparent 72%);animation-duration:4.6s;animation-direction:alternate-reverse}
+.cblob i:nth-child(3){width:280px;height:200px;margin:-100px 0 0 -140px;background:radial-gradient(circle at 50% 50%,#ff8a6a,#f0522a 55%,transparent 72%);animation-duration:7.4s}
+.cblob.on i:nth-child(1){opacity:.26}.cblob.on i:nth-child(2){opacity:.24}.cblob.on i:nth-child(3){opacity:.16}
+@keyframes cmorph{0%{border-radius:42% 58% 63% 37%/45% 38% 62% 55%}33%{border-radius:63% 37% 41% 59%/58% 62% 38% 42%}66%{border-radius:37% 63% 56% 44%/36% 49% 51% 64%}100%{border-radius:55% 45% 33% 67%/62% 34% 66% 38%}}
+@media (prefers-reduced-motion:reduce){.cblob{display:none}}
+</style>
+<div class="cblob" id="cblob" aria-hidden="true"><i></i><i></i><i></i></div>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.getElementById('cblob'), B = [...box.children], K = [.2, .11, .065];
+  let mx = innerWidth / 2, my = innerHeight / 2, P = B.map(() => [mx, my]), raf = 0, t = 0;
+  const tick = () => {
+    t += .016;
+    B.forEach((b, i) => { const p = P[i], dx = mx - p[0], dy = my - p[1]; p[0] += dx * K[i]; p[1] += dy * K[i];
+      const w = 1 + Math.sin(t * 1.3 + i * 2) * .12, s = (innerWidth < 700 ? .6 : 1) * Math.min(1.35, 1 + Math.hypot(dx, dy) / 900);
+      b.style.transform = `translate(${p[0]}px,${p[1]}px) rotate(${(t * 18 + i * 120) % 360}deg) scale(${w * s},${(2 - w) * s})`; });
+    box.style.setProperty('--h', `${(mx / innerWidth - .5) * 50 + (my / innerHeight - .5) * 20}deg`);
+    raf = requestAnimationFrame(tick);
+  };
+  let off = 0;
+  const go = (x, y, touch) => { mx = x; my = y; box.classList.add('on'); clearTimeout(off); if (touch) off = setTimeout(() => box.classList.remove('on'), 1400); if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') go(e.clientX, e.clientY); }, { passive: true });
+  ['touchstart', 'touchmove'].forEach(ev => addEventListener(ev, e => { const p = e.touches[0]; if (p) go(p.clientX, p.clientY, true); }, { passive: true }));
+  document.addEventListener('pointerleave', () => box.classList.remove('on'));
+  addEventListener('blur', () => box.classList.remove('on'));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } });
+})();
 </script>
 </body>
 </html>

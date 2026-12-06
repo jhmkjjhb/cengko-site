@@ -147,6 +147,24 @@ footer .fl{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
 @media(max-width:900px){.links{display:none}nav .btn{margin-left:auto}.top,.head,.close{grid-template-columns:minmax(0,1fr)}.side{justify-items:start;text-align:left}.side .acts{justify-content:flex-start}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col.q{display:none}.net,.pipe{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr) 90px minmax(0,1.2fr)}.hub{width:84px;height:84px;font-size:13px}.grow{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.lane{height:160px}}
 @media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}.col{border-right:0;border-bottom:1px solid var(--line)}.wsfoot span:last-child{margin-left:0}.doc{min-height:260px}.facts{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr);min-height:0}.queue{grid-auto-flow:column;overflow:hidden}.hub{justify-self:center}.models{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:210px}.lane .node{width:96px;height:84px;font-size:13px}.lane .node small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* BACKGROUND  white ground; every screen ends in a soft orange glow along its bottom edge, alternating sides,
+   over a faint engineering grid that fades up from the bottom (tech); the glows are loose and painterly (art);
+   the closing screen melts fully into warm orange and the footer continues it */
+body{background:#fff}
+.hero,.band{position:relative;isolation:isolate}
+.hero::after,.band::after{content:"";position:absolute;inset:auto 0 0;height:min(78%,560px);z-index:-1;pointer-events:none;
+ background:radial-gradient(48% 75% at var(--gx,18%) 108%,#eb641826,transparent 70%),radial-gradient(38% 60% at calc(100% - var(--gx,18%) + 6%) 112%,#ffb35c24,transparent 72%),radial-gradient(70% 40% at 50% 120%,#ffd7b81f,transparent 70%)}
+section.band:nth-of-type(even){--gx:82%}
+.band::before{content:"";position:absolute;inset:auto 0 0;height:340px;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(#05182e0b 1px,transparent 1px),linear-gradient(90deg,#05182e0b 1px,transparent 1px);background-size:44px 44px;
+ -webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+.hero::after{height:70%;background:radial-gradient(42% 70% at 12% 110%,#eb64182b,transparent 70%),radial-gradient(45% 70% at 92% 105%,#ffb35c2e,transparent 70%),linear-gradient(180deg,transparent 40%,#fff4ec)}
+.band.end{border-top:0;background:linear-gradient(180deg,#fff 0%,#fff5ee 38%,#ffe2cc 78%,#ffd2b0 100%)}
+.band.end::after{height:100%;background:radial-gradient(40% 70% at 15% 100%,#eb64184d,transparent 70%),radial-gradient(45% 80% at 88% 100%,#ff8a3d40,transparent 70%),repeating-radial-gradient(circle at 50% 160%,transparent 0 46px,#eb641812 46px 47px)}
+.band.end::before{display:none}
+footer{background:#ffd2b0;border-top:0;color:#5b3a24}
+footer a:hover{color:#05182e}
+.btn:not(.pri){background:#fff}
 </style>
 </head>
 <body>
@@ -211,7 +229,7 @@ footer .fl{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
  <div class="reel"><div class="track" id="reel"></div></div>
 </section>
 
-<section class="band"><div class="wrap close">
+<section class="band end"><div class="wrap close">
  <div><h2>从一台主机开始</h2><p class="lead">先让一个岗位用起来，看到效果再扩大。</p><div class="contact"><a href="tel:+8615006555991">+86 150 0655 5991</a><a href="mailto:327751535@qq.com">327751535@qq.com</a><a href="mailto:yuqingqing432@gmail.com">yuqingqing432@gmail.com</a></div></div>
  <div class="acts"><a class="btn pri" href="/portal">订购与服务</a><a class="btn" href="/industries">看行业方案</a></div>
 </div></section>
@@ -350,6 +368,40 @@ const card = d => `<a class="ind" href="/industries#${d[0]}" style="--c:${d[1]}"
 $('reel').innerHTML = I.map(card).join('') + I.map(card).join('').replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
 }
 }
+</script>
+<!-- colour field: an irregular, shape-shifting orange blob follows the mouse (desktop) or the finger (phone) and tints whatever it passes over -->
+<style>
+.cblob{position:fixed;inset:0;pointer-events:none;z-index:5;mix-blend-mode:multiply;--h:0deg}
+.cblob i{position:absolute;left:0;top:0;opacity:0;transition:opacity .5s;will-change:transform;filter:blur(26px) hue-rotate(var(--h));animation:cmorph 6s ease-in-out infinite alternate}
+.cblob i:nth-child(1){width:360px;height:300px;margin:-150px 0 0 -180px;background:radial-gradient(circle at 42% 40%,#ffb070,#eb6418 58%,transparent 72%)}
+.cblob i:nth-child(2){width:230px;height:260px;margin:-130px 0 0 -115px;background:radial-gradient(circle at 50% 50%,#ffd08a,#ff9a3c 55%,transparent 72%);animation-duration:4.6s;animation-direction:alternate-reverse}
+.cblob i:nth-child(3){width:280px;height:200px;margin:-100px 0 0 -140px;background:radial-gradient(circle at 50% 50%,#ff8a6a,#f0522a 55%,transparent 72%);animation-duration:7.4s}
+.cblob.on i:nth-child(1){opacity:.26}.cblob.on i:nth-child(2){opacity:.24}.cblob.on i:nth-child(3){opacity:.16}
+@keyframes cmorph{0%{border-radius:42% 58% 63% 37%/45% 38% 62% 55%}33%{border-radius:63% 37% 41% 59%/58% 62% 38% 42%}66%{border-radius:37% 63% 56% 44%/36% 49% 51% 64%}100%{border-radius:55% 45% 33% 67%/62% 34% 66% 38%}}
+@media (prefers-reduced-motion:reduce){.cblob{display:none}}
+</style>
+<div class="cblob" id="cblob" aria-hidden="true"><i></i><i></i><i></i></div>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.getElementById('cblob'), B = [...box.children], K = [.2, .11, .065];
+  let mx = innerWidth / 2, my = innerHeight / 2, P = B.map(() => [mx, my]), raf = 0, t = 0;
+  const tick = () => {
+    t += .016;
+    B.forEach((b, i) => { const p = P[i], dx = mx - p[0], dy = my - p[1]; p[0] += dx * K[i]; p[1] += dy * K[i];
+      const w = 1 + Math.sin(t * 1.3 + i * 2) * .12, s = (innerWidth < 700 ? .6 : 1) * Math.min(1.35, 1 + Math.hypot(dx, dy) / 900);
+      b.style.transform = `translate(${p[0]}px,${p[1]}px) rotate(${(t * 18 + i * 120) % 360}deg) scale(${w * s},${(2 - w) * s})`; });
+    box.style.setProperty('--h', `${(mx / innerWidth - .5) * 50 + (my / innerHeight - .5) * 20}deg`);
+    raf = requestAnimationFrame(tick);
+  };
+  let off = 0;
+  const go = (x, y, touch) => { mx = x; my = y; box.classList.add('on'); clearTimeout(off); if (touch) off = setTimeout(() => box.classList.remove('on'), 1400); if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') go(e.clientX, e.clientY); }, { passive: true });
+  ['touchstart', 'touchmove'].forEach(ev => addEventListener(ev, e => { const p = e.touches[0]; if (p) go(p.clientX, p.clientY, true); }, { passive: true }));
+  document.addEventListener('pointerleave', () => box.classList.remove('on'));
+  addEventListener('blur', () => box.classList.remove('on'));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } });
+})();
 </script>
 </body>
 </html>
