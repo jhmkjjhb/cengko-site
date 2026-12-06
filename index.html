@@ -132,11 +132,11 @@ h2{font-size:clamp(30px,4.2vw,56px);line-height:1.06;letter-spacing:-.03em;font-
 .track{display:flex;gap:12px;width:max-content;animation:reel 48s linear infinite}
 .reel:hover .track{animation-play-state:paused}
 @keyframes reel{to{transform:translateX(-50%)}}
-.ind{width:250px;border-radius:18px;padding:20px;background:var(--panel);border:1px solid var(--line);display:grid;gap:10px;transition:border-color .2s}
-.ind:hover{border-color:var(--c)}
+.ind{width:250px;border-radius:18px;padding:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 30%,var(--panel)),color-mix(in srgb,var(--c) 8%,var(--panel)) 70%);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);display:grid;gap:10px;transition:border-color .2s,transform .2s}
+.ind:hover{border-color:var(--c);transform:translateY(-2px)}
 .ind i{width:36px;height:5px;border-radius:5px;background:var(--c);box-shadow:0 0 14px var(--c)}
-.ind b{font-size:18px}
-.ind span{color:var(--mute);font-size:14px}
+.ind b{font-size:18px;color:color-mix(in srgb,var(--c) 35%,#fff)}
+.ind span{color:color-mix(in srgb,var(--c) 25%,#cfc6be);font-size:14px}
 /* close */
 .close{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:28px}
@@ -157,7 +157,7 @@ footer .fl{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
 <header class="hero" id="top"><div class="wrap">
  <div class="top">
   <div><h1>你的专属<br>Claude AI 主机</h1><p class="lead">我们为你搭建一台专属主机，装好 Claude，接入你的业务流程。AI 做事，人做决定。</p></div>
-  <div class="side"><div class="acts"><a class="btn pri" href="portal.html">订购与服务</a><a class="btn" href="#flow">看它怎么工作</a></div><span class="from">专属 Claude 主机 <b>每月 RM799 起</b></span></div>
+  <div class="side"><div class="acts"><a class="btn pri" href="portal.html">订购与服务</a><a class="btn" href="#flow">看它怎么工作</a></div><span class="from">专属 Claude 主机 <b>每月 RM799 起</b>，含 Claude 订阅</span></div>
  </div>
  <div class="ws" aria-label="AI 工作台示意动画">
   <div class="bar"><div class="tabs" id="tabs"></div><span class="live"><i></i>运行中</span></div>
