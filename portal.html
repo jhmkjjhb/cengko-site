@@ -87,6 +87,8 @@ td.r,th.r{text-align:right}
 .plan[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 0 30px #eb641822}
 .plan b{font-size:17px}
 .plan .p{font:700 26px Inter;margin-top:6px}
+.plan .avg{display:block;font-size:13px;color:var(--teal);font-weight:600;margin-top:2px}.plan .avg s{color:var(--mute);font-weight:400}.queue{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#fff3e8;border:1px solid #f6c9a5;color:#a8430c;font-size:13px;font-weight:600}
+.rules{margin-top:16px}.rules ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--mute);display:grid;gap:4px}
 .plan .p small{font-size:13px;color:var(--mute);font-weight:400}
 .plan ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#3c4a5e}
 .checkout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:16px;align-items:start}
@@ -212,7 +214,15 @@ const PLANS = {
   max: { z: '重度工作台', e: 'Power', m: 2500, dz: '重度任务与长时间协作', de: 'Long, demanding sessions', fz: ['含 Claude Ultra 订阅（Pro 的 20 倍用量）', '长时间任务运行', '专属顾问'], fe: ['Claude Ultra included (20x Pro usage)', 'Long-running tasks', 'Dedicated adviser'] },
   team: { z: '团队工作台', e: 'Team', m: 3500, dz: '团队环境与成员配置', de: 'Team setup and members', fz: ['含 Claude Team 席位', '多成员账号与权限', '团队共享知识库', '月度使用复盘'], fe: ['Claude Team seats included', 'Member accounts and permissions', 'Shared knowledge base', 'Monthly usage review'], from: true },
 };
-const price = (plan, months) => { const base = PLANS[plan].m * months; return months >= 12 ? Math.round(base * .85 * 100) / 100 : base; };
+const DISC = { 1: [1, '', ''], 6: [.95, '95 折', '5% off'], 12: [.88, '88 折', '12% off'] };
+const CYCLES = [1, 6, 12];
+const price = (plan, months) => { const base = PLANS[plan].m * months, d = DISC[months]; return d ? Math.round(base * d[0]) : base; };
+const discLine = (months, saved) => DISC[months] && DISC[months][1] ? `<div class="line"><span>${T(`${months} 个月优惠（${DISC[months][1]}）`, `${months}-month discount (${DISC[months][2]})`)}</span><span class="num">−${RM(saved)}</span></div>` : '';
+const RULES = () => `<div class="card rules"><h2>${T('购买规则', 'Purchase terms')}</h2><ul>
+ <li>${T('6 个月享 95 折，12 个月享 88 折，需一次性付清全款，不可拆分。', '6 months at 5% off and 12 months at 12% off, paid in full up front; not split into instalments.')}</li>
+ <li>${T('中途退订时，已用月份按月付原价折算，差额从退款中扣除。', 'If cancelled early, months used are charged at the monthly price and deducted from the refund.')}</li>
+ <li>${T('专属顾问等权益随整包生效，拆月不享受。', 'Package benefits such as the dedicated adviser apply to the full term only.')}</li>
+ <li>${T('价格按公开行情与成本核算制定，可能调整，以下单时页面标价为准。', 'Prices follow market rates and costs and may change; the price shown when you order applies.')}</li></ul></div>`;
 
 /* demo state */
 const KEY = 'ai-portal-demo-v2';
@@ -299,18 +309,17 @@ const SVC = [
 ];
 V.services = () => top('企业服务', 'Business services') + SVC.map(g => `<div class="card svc"><h2>${T(g[0], g[1])}</h2><p class="note" style="margin:0 0 14px">${T(g[2], g[3])}</p><div class="svcs">${g[4].map(x => `<div class="sv"><div><b>${T(x[0], x[1])}</b><p>${T(x[2], x[3])}</p></div><span class="pr">${T(x[4], x[5])}</span><button type="button" class="btn sm" data-ask="${x[0]}">${T('预约咨询', 'Enquire')}</button></div>`).join('')}</div></div>`).join('') + `<p class="note">${T('以上为建议价，最终报价以服务范围及合同为准；Claude 订阅按所选套餐、税费另计。', 'Indicative prices; final quotes depend on scope and contract. Claude subscription follows your plan; tax is extra.')}</p>`;
 V.order = () => top('订购套餐', 'Order a plan') + `
-  <div class="seg" role="group" aria-label="cycle">${[[1, '1 个月', '1 month'], [3, '3 个月', '3 months'], [6, '6 个月', '6 months'], [12, '12 个月', '12 months']].map(([m, z, e]) => `<button type="button" data-months="${m}" aria-pressed="${sel.months === m}">${T(z, e)}${m === 12 ? `<em>${T('省 15%', 'save 15%')}</em>` : ''}</button>`).join('')}</div>
-  <div class="plans">${Object.entries(PLANS).map(([k, p]) => `<button type="button" class="plan" data-plan="${k}" aria-pressed="${sel.plan === k}"><b>${T(p.z, p.e)}</b><span class="note">${T(p.dz, p.de)}</span><span class="p num">${RM(p.m)}${p.from ? T(' 起', '+') : ''}<small>${T(' /月', ' /mo')}</small></span><ul>${p.fz.map((f, i) => `<li>${T(f, p.fe[i])}</li>`).join('')}</ul></button>`).join('')}</div>
+  <div class="seg" role="group" aria-label="cycle">${CYCLES.map(m => `<button type="button" data-months="${m}" aria-pressed="${sel.months === m}">${T(m + ' 个月', m + (m > 1 ? ' months' : ' month'))}${DISC[m][1] ? `<em>${T(DISC[m][1], DISC[m][2])}</em>` : ''}</button>`).join('')}</div>
+  <div class="plans">${Object.entries(PLANS).map(([k, p]) => `<button type="button" class="plan" data-plan="${k}" aria-pressed="${sel.plan === k}"><b>${T(p.z, p.e)}</b><span class="note">${T(p.dz, p.de)}</span>${sel.months === 1 ? `<span class="p num">${RM(p.m)}${p.from ? T(' 起', '+') : ''}<small>${T(' /月', ' /mo')}</small></span>` : `<span class="p num">${RM(price(k, sel.months))}${p.from ? T(' 起', '+') : ''}<small>${T(` / ${sel.months} 个月`, ` / ${sel.months} mo`)}</small></span><span class="avg">${T('月均', 'Avg.')} ${RM(Math.round(price(k, sel.months) / sel.months))}${T(' · 原价 ', ' · was ')}<s>${RM(p.m)}</s></span>`}<ul>${p.fz.map((f, i) => `<li>${T(f, p.fe[i])}</li>`).join('')}</ul></button>`).join('')}</div>
   <div class="checkout"><div class="card"><h2>${T('下单资料', 'Order details')}</h2><form id="of" class="form" autocomplete="on">
    <label>${T('公司名称', 'Company name')}<input id="oCo" required value="${esc(S.company)}"></label>
    <label>${T('联系人', 'Contact person')}<input id="oName" required value="${esc(S.contact)}"></label>
-   <label>WhatsApp<input id="oWa" inputmode="tel" required placeholder="+60 12-345 6789" value="${esc(S.user?.wa || '')}"></label>
    <label>${T('电邮', 'Email')}<input id="oMail" type="email" required placeholder="name@company.com" value="${esc(S.user?.mail || '')}"></label>
    <label style="grid-column:1/-1">${T('开始日期', 'Start date')}<input id="oStart" type="date" value="${iso(addDays(today(), 1))}" min="${iso(today())}"></label>
-  </form><p class="note" style="margin:12px 0 0">${T('付款成功后，我们的马来西亚团队在 1 个工作日内完成设备配置，并通过 WhatsApp 发送连接方式。', 'After payment, our Malaysia team sets up the machine within one working day and sends access details by WhatsApp.')}</p></div>
-  <div class="card sum" id="sum"></div></div>`;
+  </form><p class="note" style="margin:12px 0 0">${T('目前购买配置排队中：付款成功后约 1–7 天完成设备配置，完成后通过电邮发送连接方式。', 'Setup is currently queued: your machine is ready about 1–7 days after payment, and access details are sent by email.')}</p></div>
+  <div class="card sum" id="sum"></div></div>${RULES()}`;
 const drawSum = () => { const p = PLANS[sel.plan], base = p.m * sel.months, tot = price(sel.plan, sel.months), start = $('oStart')?.value || iso(addDays(today(), 1));
-  $('sum').innerHTML = `<h2>${T('订单摘要', 'Summary')}</h2><div class="line"><span>${T(p.z, p.e)}</span><span class="num">${RM(p.m)} × ${sel.months}</span></div>${tot < base ? `<div class="line"><span>${T('年租优惠 15%', 'Annual discount 15%')}</span><span class="num">−${RM(base - tot)}</span></div>` : ''}<div class="line"><span>${T('使用期限', 'Service period')}</span><span>${fdate(start)} – ${fdate(iso(addMonths(parse(start), sel.months)))}</span></div><div class="line tot"><span>${T('应付', 'Total')}</span><b>${RM(tot)}</b></div><p class="note">${T('套餐价已含对应的 Claude 订阅；API 按量调用、税费与定制开发另计。', 'Includes the matching Claude subscription; API usage, tax and custom development are extra.')}</p><button type="button" class="btn pri" style="width:100%" id="goPay">${T('确认下单并付款', 'Place order and pay')}</button>`; };
+  $('sum').innerHTML = `<h2>${T('订单摘要', 'Summary')}</h2><div class="line"><span>${T(p.z, p.e)}</span><span class="num">${RM(p.m)} × ${sel.months}</span></div>${tot < base ? discLine(sel.months, base - tot) : ''}<div class="line"><span>${T('使用期限', 'Service period')}</span><span>${fdate(start)} – ${fdate(iso(addMonths(parse(start), sel.months)))}</span></div><div class="line tot"><span>${T('应付', 'Total')}</span><b>${RM(tot)}</b></div><p class="queue">${T('配置排队中 · 付款后约 1–7 天可用', 'Setup queue · ready about 1–7 days after payment')}</p><p class="note">${T('套餐价已含对应的 Claude 订阅；API 按量调用、税费与定制开发另计。', 'Includes the matching Claude subscription; API usage, tax and custom development are extra.')}</p><button type="button" class="btn pri" style="width:100%" id="goPay">${T('确认下单并付款', 'Place order and pay')}</button>`; };
 
 V.hosts = () => top('我的工作台', 'My workstations') + banner() + (S.hosts.length ? '' : noHost()) + `<div class="hosts">${S.hosts.map(h => { const d = daysLeft(h.expiry), w = d <= 7; return `<div class="card host"><header><div><b>${h.id}</b><div class="note">${T(PLANS[h.plan].z, PLANS[h.plan].e)} · ${T('马来西亚机房', 'Malaysia')}</div></div><span><span class="dot${h.online ? '' : ' off'}"></span>${h.online ? T('在线', 'Online') : T('配置中', 'Setting up')}</span></header>
   <dl class="kv"><dt>${T('开通', 'Started')}</dt><dd>${fdate(h.start)}</dd><dt>${T('到期', 'Expires')}</dt><dd style="color:${w ? 'var(--warm)' : 'inherit'}">${fdate(h.expiry)} · <span class="num">${d}</span>${T(' 天', 'd')}</dd><dt>${T('存储', 'Storage')}</dt><dd class="num">${h.storage} / ${h.storageMax} GB</dd></dl>
@@ -336,9 +345,9 @@ let rHost = null, rMonths = 1;
 V.renew = () => { if (!S.hosts.length) return top('续费', 'Renew') + noHost(); const h = S.hosts.find(x => x.id === rHost) || [...S.hosts].sort((a, b) => daysLeft(a.expiry) - daysLeft(b.expiry))[0]; rHost = h.id;
   const from = daysLeft(h.expiry) < 0 ? today() : parse(h.expiry), to = addMonths(from, rMonths), tot = price(h.plan, rMonths);
   return top('续费', 'Renew') + banner() + `<div class="grid2"><div class="card"><h2>${T('选择工作台', 'Choose workstation')}</h2><div class="seg" role="group">${S.hosts.map(x => `<button type="button" class="num" data-rhost="${x.id}" aria-pressed="${x.id === h.id}">${x.id}</button>`).join('')}</div>
-  <h2 style="margin-top:20px">${T('续多久', 'Renew for')}</h2><div class="seg" role="group">${[1, 3, 6, 12].map(m => `<button type="button" data-rmonths="${m}" aria-pressed="${m === rMonths}">${m}${T(' 个月', ' mo')}${m === 12 ? `<em>${T('省 15%', '−15%')}</em>` : ''}</button>`).join('')}</div>
+  <h2 style="margin-top:20px">${T('续多久', 'Renew for')}</h2><div class="seg" role="group">${CYCLES.map(m => `<button type="button" data-rmonths="${m}" aria-pressed="${m === rMonths}">${m}${T(' 个月', ' mo')}${DISC[m][1] ? `<em>${T(DISC[m][1], DISC[m][2])}</em>` : ''}</button>`).join('')}</div>
   <div class="hostHero" style="margin-top:20px">${ring(h)}<dl class="kv"><dt>${T('现在到期', 'Now expires')}</dt><dd>${fdate(h.expiry)}</dd><dt>${T('续费后到期', 'After renewal')}</dt><dd style="color:var(--teal);font-weight:700">${fdate(iso(to))}</dd><dt>${T('套餐', 'Plan')}</dt><dd>${T(PLANS[h.plan].z, PLANS[h.plan].e)}</dd></dl></div></div>
-  <div class="card sum"><h2>${T('续费摘要', 'Renewal summary')}</h2><div class="line"><span class="num">${h.id}</span><span class="num">${RM(PLANS[h.plan].m)} × ${rMonths}</span></div>${rMonths >= 12 ? `<div class="line"><span>${T('年租优惠 15%', 'Annual discount 15%')}</span><span class="num">−${RM(PLANS[h.plan].m * 12 - tot)}</span></div>` : ''}<div class="line tot"><span>${T('应付', 'Total')}</span><b>${RM(tot)}</b></div><button type="button" class="btn pri" style="width:100%;margin-top:10px" id="goRenew">${T('确认续费并付款', 'Renew and pay')}</button><p class="note">${T('续费从原到期日接着算，不会浪费剩余天数。', 'Renewal starts from the current expiry date, so no days are lost.')}</p></div></div>`; };
+  <div class="card sum"><h2>${T('续费摘要', 'Renewal summary')}</h2><div class="line"><span class="num">${h.id}</span><span class="num">${RM(PLANS[h.plan].m)} × ${rMonths}</span></div>${discLine(rMonths, PLANS[h.plan].m * rMonths - tot)}<div class="line tot"><span>${T('应付', 'Total')}</span><b>${RM(tot)}</b></div><button type="button" class="btn pri" style="width:100%;margin-top:10px" id="goRenew">${T('确认续费并付款', 'Renew and pay')}</button><p class="note">${T('续费从原到期日接着算，不会浪费剩余天数。', 'Renewal starts from the current expiry date, so no days are lost.')}</p></div></div>`; };
 
 /* payment (demo gateway) */
 let pending = null;
@@ -362,7 +371,7 @@ document.addEventListener('click', e => {
   if (b.dataset.rmonths) { rMonths = +b.dataset.rmonths; render(); return; }
   if (b.tagName === 'A' && b.dataset.host) { rHost = uHost = b.dataset.host; }
   if (b.id === 'goPay') { const f = $('of'); if (!f.reportValidity()) return;
-    if (!S.user) { after = 'pay'; openAuth('register', { co: $('oCo').value.trim(), name: $('oName').value.trim(), wa: $('oWa').value.trim(), mail: $('oMail').value.trim() }); toast(T('付款前请先注册或登录', 'Please register or sign in before paying')); return; } S.company = $('oCo').value.trim(); S.contact = $('oName').value.trim();
+    if (!S.user) { after = 'pay'; openAuth('register', { co: $('oCo').value.trim(), name: $('oName').value.trim(), mail: $('oMail').value.trim() }); toast(T('付款前请先注册或登录', 'Please register or sign in before paying')); return; } S.company = $('oCo').value.trim(); S.contact = $('oName').value.trim();
     const n = S.orders.length + 1, id = 'KL-MM-0' + (200 + n), d = today();
     const o = { no: `AI-${iso(d).replace(/-/g, '')}-${String(30 + n).padStart(3, '0')}`, date: iso(d), host: id, plan: sel.plan, months: sel.months, amount: price(sel.plan, sel.months), status: 'pending', kind: 'new', start: $('oStart').value || iso(addDays(d, 1)) };
     S.orders.push(o); save(); openPay(o); return; }
@@ -371,25 +380,24 @@ document.addEventListener('click', e => {
     S.orders.push(o); save(); openPay(o); return; }
   if (b.id === 'reset') { S = guest(); save(); toast(T('已清空演示数据', 'Demo data cleared')); go('order'); return; }
   if (b.id === 'logout') { S = guest(); save(); toast(T('已退出', 'Signed out')); go('order'); return; }
-  if (b.dataset.ask) { if (!S.user) { after = null; openAuth('register'); toast(T('预约前请先注册或登录', 'Please register or sign in first')); return; } toast(T(`已收到「${b.dataset.ask}」咨询，我们会在 1 个工作日内通过 WhatsApp 联系你（演示）`, 'Enquiry received. We will contact you by WhatsApp within one working day (demo)')); return; }
+  if (b.dataset.ask) { if (!S.user) { after = null; openAuth('register'); toast(T('预约前请先注册或登录', 'Please register or sign in first')); return; } toast(T(`已收到「${b.dataset.ask}」咨询，我们会在 1 个工作日内通过电邮联系你（演示）`, 'Enquiry received. We will contact you by email within one working day (demo)')); return; }
   if (b.dataset.auth) { after = null; openAuth(b.dataset.auth); return; }
   if (b.dataset.atab) { openAuth(b.dataset.atab, readAuth()); return; }
-  if (b.id === 'sendCode') { const f = $('af'); if (!f.reportValidity()) return; $('codeBox').hidden = false; $('aCode').required = true; $('aCode').focus(); b.textContent = L('重新发送', 'Resend'); $('codeHint').innerHTML = T('演示验证码：<b class="num">123456</b>（正式版会发到 WhatsApp 或电邮）', 'Demo code: <b class="num">123456</b> (the live version sends it by WhatsApp or email)'); return; }
+  if (b.id === 'sendCode') { const f = $('af'); if (!f.reportValidity()) return; $('codeBox').hidden = false; $('aCode').required = true; $('aCode').focus(); b.textContent = L('重新发送', 'Resend'); $('codeHint').innerHTML = T('演示验证码：<b class="num">123456</b>（正式版会发到你的电邮）', 'Demo code: <b class="num">123456</b> (the live version sends it to your email)'); return; }
   if (b.id === 'authCancel') { $('auth').close(); return; }
 });
 document.addEventListener('input', e => { if (e.target.id === 'oStart') drawSum(); });
 /* auth (demo): register or sign in with a one-time code */
 let after = null;
-const readAuth = () => ({ co: $('aCo')?.value || '', name: $('aName')?.value || '', wa: $('aWa')?.value || '', mail: $('aMail')?.value || '', id: $('aId')?.value || '' });
+const readAuth = () => ({ co: $('aCo')?.value || '', name: $('aName')?.value || '', mail: $('aMail')?.value || '', id: $('aId')?.value || '' });
 const openAuth = (mode, v = {}) => { const reg = mode === 'register';
   $('authIn').innerHTML = `<h3>${reg ? T('注册账号', 'Create an account') : T('登录', 'Sign in')}</h3><div class="tabs2"><button type="button" data-atab="login" aria-pressed="${!reg}">${T('登录', 'Sign in')}</button><button type="button" data-atab="register" aria-pressed="${reg}">${T('注册', 'Register')}</button></div>
   <form id="af" class="af" data-mode="${mode}">${reg ? `
    <label>${T('公司名称', 'Company name')}<input id="aCo" required autocomplete="organization" value="${esc(v.co)}"></label>
    <label>${T('联系人', 'Contact person')}<input id="aName" required autocomplete="name" value="${esc(v.name)}"></label>
-   <label>WhatsApp<input id="aWa" required inputmode="tel" autocomplete="tel" placeholder="+60 12-345 6789" value="${esc(v.wa)}"></label>
    <label>${T('电邮', 'Email')}<input id="aMail" type="email" required autocomplete="email" placeholder="name@company.com" value="${esc(v.mail)}"></label>
    <label class="chk"><input type="checkbox" id="aAgree" required><span>${T('我同意服务条款与隐私政策（PDPA）', 'I agree to the terms of service and privacy policy (PDPA)')}</span></label>` : `
-   <label>${T('WhatsApp 号码或电邮', 'WhatsApp number or email')}<input id="aId" required autocomplete="username" placeholder="+60 12-345 6789 / name@company.com" value="${esc(v.id || v.mail || v.wa)}"></label>`}
+   <label>${T('电邮', 'Email')}<input id="aId" type="email" required autocomplete="email" placeholder="name@company.com" value="${esc(v.id || v.mail)}"></label>`}
    <div class="codeRow" id="codeBox" hidden><label>${T('验证码', 'Verification code')}<input id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></label><button type="submit" class="btn pri">${reg ? T('注册并登录', 'Register') : T('登录', 'Sign in')}</button></div>
    <p class="note" id="codeHint" style="margin:0">${T('不用设密码：我们发一次性验证码给你。', 'No password needed: we send you a one-time code.')}</p>
    <div class="acts"><button type="button" class="btn" id="authCancel">${T('取消', 'Cancel')}</button><button type="button" class="btn pri" id="sendCode">${T('发送验证码', 'Send code')}</button></div>
@@ -398,8 +406,8 @@ const openAuth = (mode, v = {}) => { const reg = mode === 'register';
 document.addEventListener('submit', e => { if (e.target.id !== 'af') return; e.preventDefault();
   if ($('aCode').value.trim() !== '123456') { $('codeHint').innerHTML = `<span style="color:var(--red)">${T('验证码不对，演示请输入 123456', 'Wrong code. For the demo, enter 123456')}</span>`; return; }
   const reg = e.target.dataset.mode === 'register';
-  if (reg) { S = { ...guest(), user: { wa: $('aWa').value.trim(), mail: $('aMail').value.trim() }, company: $('aCo').value.trim(), contact: $('aName').value.trim() }; }
-  else { const id = $('aId').value.trim(); S = { ...seed(), user: { wa: id.includes('@') ? '' : id, mail: id.includes('@') ? id : '' } }; }
+  if (reg) { S = { ...guest(), user: { mail: $('aMail').value.trim() }, company: $('aCo').value.trim(), contact: $('aName').value.trim() }; }
+  else { const id = $('aId').value.trim(); S = { ...seed(), user: { mail: id } }; }
   save(); $('auth').close(); toast(reg ? T('注册成功，已登录', 'Registered and signed in') : T('已登录（演示账户）', 'Signed in (demo account)'));
   if (after === 'pay') { after = null; go('order'); setTimeout(() => $('goPay')?.click(), 50); } else go(reg ? 'order' : 'overview'); });
 const invoice = o => { $('invIn').innerHTML = `<h3>${T('发票', 'Invoice')} <span class="num">${o.no}</span></h3><span class="sample">${T('示例', 'Sample')}</span><dl class="kv" style="margin-top:14px"><dt>${T('开票方', 'Issued by')}</dt><dd>澄构 CENGKO</dd><dt>${T('客户', 'Bill to')}</dt><dd>${esc(S.company)}</dd><dt>${T('日期', 'Date')}</dt><dd>${fdate(o.date)}</dd><dt>${T('内容', 'Item')}</dt><dd>${T(PLANS[o.plan].z, PLANS[o.plan].e)} × ${o.months}${T(' 个月', ' mo')}</dd><dt>${T('工作台', 'Workstation')}</dt><dd class="num">${o.host}</dd><dt>${T('金额', 'Amount')}</dt><dd class="num" style="font-weight:700;color:var(--teal)">${RM(o.amount)}</dd><dt>${T('状态', 'Status')}</dt><dd>${stTag(o.status)}</dd></dl><p class="note" style="margin-top:12px">${T('正式版会附公司注册资料与税务编号，并可下载 PDF。', 'The live version adds company registration and tax details, with PDF download.')}</p><div class="acts"><button type="button" class="btn pri" id="invClose">${T('关闭', 'Close')}</button></div>`; $('inv').showModal(); };
