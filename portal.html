@@ -202,8 +202,8 @@ const fdate = s => { const d = parse(s); return T(`${d.getFullYear()}年${d.getM
 const daysLeft = s => Math.round((parse(s) - today()) / 864e5);
 
 const PLANS = {
-  std: { z: '标准工作台', e: 'Standard', m: 799, dz: '个人日常使用', de: 'Everyday individual use', fz: ['1 台专用 Mac mini', '远程连接与基础配置', '工作日支持'], fe: ['1 dedicated Mac mini', 'Remote access and setup', 'Weekday support'] },
-  pro: { z: '高频工作台', e: 'High-use', m: 1699, dz: '个人高频使用', de: 'Heavy individual use', fz: ['更高 AI 用量额度', '多模型路由', '优先支持'], fe: ['Higher AI usage allowance', 'Multi-model routing', 'Priority support'] },
+  std: { z: '标准工作台', e: 'Standard', m: 799, dz: '个人日常使用', de: 'Everyday individual use', fz: ['1 台专用 Mac mini', 'Claude 安装与配置', '远程连接', '工作日支持'], fe: ['1 dedicated Mac mini', 'Claude installed and set up', 'Remote access', 'Weekday support'] },
+  pro: { z: '高频工作台', e: 'High-use', m: 1699, dz: '个人高频使用', de: 'Heavy individual use', fz: ['更高 Claude 用量额度', 'Opus / Sonnet / Haiku 按任务选用', '优先支持'], fe: ['Higher Claude usage allowance', 'Opus / Sonnet / Haiku by task', 'Priority support'] },
   max: { z: '重度工作台', e: 'Power', m: 2500, dz: '重度任务与长时间协作', de: 'Long, demanding sessions', fz: ['最高 AI 用量额度', '长时间任务运行', '专属顾问'], fe: ['Highest AI allowance', 'Long-running tasks', 'Dedicated adviser'] },
   team: { z: '团队工作台', e: 'Team', m: 3500, dz: '团队环境与成员配置', de: 'Team setup and members', fz: ['多成员账号与权限', '团队共享知识库', '月度使用复盘'], fe: ['Member accounts and permissions', 'Shared knowledge base', 'Monthly usage review'], from: true },
 };
