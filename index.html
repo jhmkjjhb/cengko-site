@@ -177,7 +177,7 @@ footer a:hover{color:#05182e}
 <header class="hero" id="top"><div class="wrap">
  <div class="top">
   <div><h1>你的专属<br>Claude AI 主机</h1><p class="lead">我们为你搭建一台专属主机，装好 Claude，接入你的业务流程。AI 做事，人做决定。</p></div>
-  <div class="side"><div class="acts"><a class="btn pri" href="/portal">订购与服务</a><a class="btn" href="#flow">看它怎么工作</a></div><span class="from">专属 Claude 主机 <b>每月 RM799 起</b>，含 Claude 订阅</span></div>
+  <div class="side"><div class="acts"><a class="btn pri" href="/portal">订购与服务</a><a class="btn" href="#flow">看它怎么工作</a></div><span class="from">专属 Claude 主机 <b>每月 ¥799 起</b>，含 Claude 订阅</span></div>
  </div>
  <div class="ws" aria-label="AI 工作台示意动画">
   <div class="bar"><div class="tabs" id="tabs"></div><span class="live"><i></i>运行中</span></div>
@@ -247,7 +247,7 @@ const onView = (el, f, opt) => { const o = new IntersectionObserver(es => es.for
 const TASKS = [
  { tab: '销售 · 报价', who: '主管审核', inbox: [['WhatsApp · 陈先生', '厨房橱柜 12 尺，石英石台面，想要奶油风，大概多少钱？'], ['附件', '厨房平面图.jpg']],
    steps: [['读懂需求与图纸', 0], ['匹配价目表与折扣规则', 2], ['写报价单', 1], ['交给销售主管审核', -1]],
-   title: '报价单 · 陈先生', lines: [['地柜 12 尺 · 多层板', 'RM 6,000'], ['吊柜 12 尺', 'RM 4,800'], ['石英石台面 12 尺', 'RM 2,160'], ['奶油风门板升级', 'RM 1,200']], total: ['合计', 'RM 14,160'] },
+   title: '报价单 · 陈先生', lines: [['地柜 12 尺 · 多层板', '¥ 6,000'], ['吊柜 12 尺', '¥ 4,800'], ['石英石台面 12 尺', '¥ 2,160'], ['奶油风门板升级', '¥ 1,200']], total: ['合计', '¥ 14,160'] },
  { tab: '客服 · 回复', who: '客服确认', inbox: [['邮件 · 4 条新咨询', '交期 2 条、保修 1 条、价格 1 条'], ['WhatsApp · Aisyah', 'Bila boleh hantar?']],
    steps: [['按问题分类', 0], ['查公司资料库', 2], ['起草回复（中 / 英 / 马来文）', 1], ['交给客服确认发送', -1]],
    title: '回复草稿 · 4 条', lines: [['交期 · 2 条', '已引用最新排期'], ['保修 · 1 条', '已引用保修条款'], ['马来文 · 1 条', '已翻译'], ['价格 · 1 条', '转人工']], total: ['可发送', '3 / 4'] },
@@ -421,11 +421,11 @@ $('reel').innerHTML = I.map(card).join('') + I.map(card).join('').replace(/<a /g
   const KEY = 'cengko-promo', st = JSON.parse(sessionStorage.getItem(KEY) || '{"n":0,"off":false}');
   if (st.off) return;
   const MSG = [
-    ['12 个月 88 折', '标准工作台月均 RM703 · 一次付清', '12 months at 12% off', 'Standard from RM703/month · paid up front'],
-    ['含 Claude Pro 订阅', '专属 Claude 主机每月 RM799 起', 'Claude Pro included', 'Dedicated Claude host from RM799/month'],
-    ['6 个月 95 折', '高频工作台月均 RM2,089 · 含 Claude Max', '6 months at 5% off', 'High-use from RM2,089/month · Claude Max included'],
+    ['12 个月 88 折', '标准工作台月均 ¥703 · 一次付清', '12 months at 12% off', 'Standard from ¥703/month · paid up front'],
+    ['含 Claude Pro 订阅', '专属 Claude 主机每月 ¥799 起', 'Claude Pro included', 'Dedicated Claude host from ¥799/month'],
+    ['6 个月 95 折', '高频工作台月均 ¥2,089 · 含 Claude Max', '6 months at 5% off', 'High-use from ¥2,089/month · Claude Max included'],
     ['配置排队中', '付款后约 1–7 天完成配置，电邮发送连接方式', 'Setup is queued', 'Ready about 1–7 days after payment; access sent by email'],
-    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · RM2,699/月', 'Power plan includes Claude Ultra', '20x Pro usage · RM2,699/month'],
+    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · ¥2,699/月', 'Power plan includes Claude Ultra', '20x Pro usage · ¥2,699/month'],
     ['只需电邮即可下单', '不用填电话，验证码发到你的电邮', 'Order with just an email', 'No phone needed; the code goes to your inbox'],
   ];
   const el = document.getElementById('ptoast'), rnd = (a, b) => a + Math.random() * (b - a);

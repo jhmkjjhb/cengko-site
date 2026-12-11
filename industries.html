@@ -404,7 +404,7 @@ const I = [
   down:[['单据审核','Document checkers'],['对账员','Reconciliation clerks'],['初级客服','Tier-1 service']], up:[['模型风险管理','Model risk manager'],['合规科技','RegTech specialist'],['客户经理','Relationship manager']],
   path:[['1–2 年','Yr 1–2','文件审阅与对账自动化','Document review and reconciliation automated'],['3–5 年','Yr 3–5','理赔、授信由 AI 初审、人终审','AI first review on claims and credit, human final'],['5–10 年','Yr 5–10','嵌入式金融，AI 实时定价风险','Embedded finance with real-time AI risk pricing']],
   ev:['摩根大通的 COiN 系统几秒内审阅商业贷款协议，替代了律师和信贷员每年约 36 万小时的工作。','JPMorgan\'s COiN reviews commercial loan agreements in seconds, replacing about 360,000 hours of lawyer and loan-officer work a year.','coin'],
-  icon:`<circle cx="60" cy="60" r="38" fill="none" stroke="var(--c)" stroke-width="7"/><text x="60" y="74" text-anchor="middle" font-size="40" font-weight="700" fill="var(--c)" font-family=Inter>RM</text><circle class="sp" cx="60" cy="60" r="50" fill="none" stroke="#05182e" stroke-width="2" stroke-dasharray="4 10"/>`},
+  icon:`<circle cx="60" cy="60" r="38" fill="none" stroke="var(--c)" stroke-width="7"/><text x="60" y="74" text-anchor="middle" font-size="40" font-weight="700" fill="var(--c)" font-family=Inter>¥</text><circle class="sp" cx="60" cy="60" r="50" fill="none" stroke="#05182e" stroke-width="2" stroke-dasharray="4 10"/>`},
  {id:'med', c:'#22c3e6', z:'医疗健康', e:'Healthcare', tz:'把时间还给医生和病人', te:'Giving time back to doctors and patients',
   fz:'医护人员把大量时间花在写病历和行政事务上。AI 先接管文书和分诊，再辅助读片与诊断，最终目标是让医生多看人、少看屏幕。', fe:'Clinicians spend large parts of the day on notes and admin. AI takes documentation and triage first, then supports imaging and diagnosis.',
   pains:[['写病历占用大量看诊时间','Notes eat into consultation time'],['预约、分诊、保险手续繁琐','Booking, triage and insurance are tedious'],['影像科积压，报告慢','Imaging backlogs delay reports']],
@@ -705,11 +705,11 @@ races.forEach(r => raceIO.observe(r));
   const KEY = 'cengko-promo', st = JSON.parse(sessionStorage.getItem(KEY) || '{"n":0,"off":false}');
   if (st.off) return;
   const MSG = [
-    ['12 个月 88 折', '标准工作台月均 RM703 · 一次付清', '12 months at 12% off', 'Standard from RM703/month · paid up front'],
-    ['含 Claude Pro 订阅', '专属 Claude 主机每月 RM799 起', 'Claude Pro included', 'Dedicated Claude host from RM799/month'],
-    ['6 个月 95 折', '高频工作台月均 RM2,089 · 含 Claude Max', '6 months at 5% off', 'High-use from RM2,089/month · Claude Max included'],
+    ['12 个月 88 折', '标准工作台月均 ¥703 · 一次付清', '12 months at 12% off', 'Standard from ¥703/month · paid up front'],
+    ['含 Claude Pro 订阅', '专属 Claude 主机每月 ¥799 起', 'Claude Pro included', 'Dedicated Claude host from ¥799/month'],
+    ['6 个月 95 折', '高频工作台月均 ¥2,089 · 含 Claude Max', '6 months at 5% off', 'High-use from ¥2,089/month · Claude Max included'],
     ['配置排队中', '付款后约 1–7 天完成配置，电邮发送连接方式', 'Setup is queued', 'Ready about 1–7 days after payment; access sent by email'],
-    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · RM2,699/月', 'Power plan includes Claude Ultra', '20x Pro usage · RM2,699/month'],
+    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · ¥2,699/月', 'Power plan includes Claude Ultra', '20x Pro usage · ¥2,699/month'],
     ['只需电邮即可下单', '不用填电话，验证码发到你的电邮', 'Order with just an email', 'No phone needed; the code goes to your inbox'],
   ];
   const el = document.getElementById('ptoast'), rnd = (a, b) => a + Math.random() * (b - a);

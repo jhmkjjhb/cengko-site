@@ -199,7 +199,7 @@ aside{background:#ffffffd9}
 const T = (z, e) => `<span class="zh">${z}</span><span class="en">${e}</span>`;
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const RM = n => 'RM' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const RMB = n => '¥' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const addMonths = (d, n) => { const x = new Date(d); x.setMonth(x.getMonth() + n); return x; };
@@ -217,7 +217,7 @@ const PLANS = {
 const DISC = { 1: [1, '', ''], 6: [.95, '95 折', '5% off'], 12: [.88, '88 折', '12% off'] };
 const CYCLES = [1, 6, 12];
 const price = (plan, months) => { const base = PLANS[plan].m * months, d = DISC[months]; return d ? Math.round(base * d[0]) : base; };
-const discLine = (months, saved) => DISC[months] && DISC[months][1] ? `<div class="line"><span>${T(`${months} 个月优惠（${DISC[months][1]}）`, `${months}-month discount (${DISC[months][2]})`)}</span><span class="num">−${RM(saved)}</span></div>` : '';
+const discLine = (months, saved) => DISC[months] && DISC[months][1] ? `<div class="line"><span>${T(`${months} 个月优惠（${DISC[months][1]}）`, `${months}-month discount (${DISC[months][2]})`)}</span><span class="num">−${RMB(saved)}</span></div>` : '';
 const RULES = () => `<div class="card rules"><h2>${T('购买规则', 'Purchase terms')}</h2><ul>
  <li>${T('6 个月享 95 折，12 个月享 88 折，需一次性付清全款，不可拆分。', '6 months at 5% off and 12 months at 12% off, paid in full up front; not split into instalments.')}</li>
  <li>${T('中途退订时，已用月份按月付原价折算，差额从退款中扣除。', 'If cancelled early, months used are charged at the monthly price and deducted from the refund.')}</li>
@@ -283,7 +283,7 @@ V.overview = () => {
      <dt>${T('到期日', 'Expires')}</dt><dd>${fdate(h.expiry)}</dd><dt>${T('机房', 'Location')}</dt><dd>${T('马来西亚', 'Malaysia')}</dd></dl></div>
      <div class="minis"><div class="mini"><b class="num">${S.hosts.length}</b><span>${T('台工作台', 'workstations')}</span></div><div class="mini"><b class="num">${Math.round(month)}</b><span>${T('近 30 天使用小时', 'hours, last 30 days')}</span></div><div class="mini"><b class="num">${(u.light + u.flag + u.local).toLocaleString('en-US')}</b><span>${T('AI 调用次数', 'AI requests')}</span></div></div>` : `<div class="empty">${T('还没有工作台', 'No workstations yet')}</div>`}
    </div>
-   <div class="card"><h2>${T('最近订单', 'Recent orders')}</h2><table><tbody>${[...S.orders].reverse().slice(0, 5).map(o => `<tr><td class="num">${o.no}<br><span class="note">${fdate(o.date)}</span></td><td class="r num">${RM(o.amount)}<br>${stTag(o.status)}</td></tr>`).join('')}</tbody></table>
+   <div class="card"><h2>${T('最近订单', 'Recent orders')}</h2><table><tbody>${[...S.orders].reverse().slice(0, 5).map(o => `<tr><td class="num">${o.no}<br><span class="note">${fdate(o.date)}</span></td><td class="r num">${RMB(o.amount)}<br>${stTag(o.status)}</td></tr>`).join('')}</tbody></table>
     <div class="acts" style="justify-content:flex-start"><a class="btn sm pri" href="#order">${T('订购新工作台', 'Order a workstation')}</a><a class="btn sm" href="#orders">${T('全部订单', 'All orders')}</a></div></div>
   </div>`;
 };
@@ -292,25 +292,25 @@ const stTag = s => s === 'paid' ? `<span class="st paid">${T('已付款', 'Paid'
 let sel = { plan: 'pro', months: 1 };
 const SVC = [
  ['企业 AI 导入', 'AI adoption', '围绕真实岗位，把一个流程跑通，交付可用工具、员工培训和可验证的成果。', 'Make one real workflow run end to end, with working tools, staff training and verifiable results.', [
-  ['业务诊断', 'Business diagnosis', '梳理流程、资料来源和员工角色，找准第一批场景。', 'Map workflows, data sources and roles; pick the first use cases.', 'RM3,800 起', 'From RM3,800'],
-  ['单流程试点', 'Single-workflow pilot', '报价、比价、客服回复或日报等一个高频任务：模板、规则、配置、验收、两次培训。', 'One frequent task such as quotes, supplier comparison, replies or daily reports: templates, rules, setup, sign-off, two trainings.', 'RM18,000 起', 'From RM18,000'],
-  ['部门导入', 'Department roll-out', '最多三个流程，部门资料、操作规范、权限与管理员培训。', 'Up to three workflows with department knowledge, procedures, permissions and admin training.', 'RM48,000 起', 'From RM48,000'],
-  ['岗位培训', 'Role training', '半天岗位实操，或一天含练习与资料模板。', 'Half-day hands-on, or a full day with exercises and templates.', '半天 RM2,000 起 · 一天 RM3,800 起', 'Half day from RM2,000 · full day from RM3,800'],
-  ['持续优化', 'Ongoing improvement', '模板更新、员工答疑、问题处理和月度效果复盘。', 'Template updates, staff Q&A, issue handling and a monthly review.', 'RM3,800 / 月起', 'From RM3,800 / month']]],
+  ['业务诊断', 'Business diagnosis', '梳理流程、资料来源和员工角色，找准第一批场景。', 'Map workflows, data sources and roles; pick the first use cases.', '¥3,800 起', 'From ¥3,800'],
+  ['单流程试点', 'Single-workflow pilot', '报价、比价、客服回复或日报等一个高频任务：模板、规则、配置、验收、两次培训。', 'One frequent task such as quotes, supplier comparison, replies or daily reports: templates, rules, setup, sign-off, two trainings.', '¥18,000 起', 'From ¥18,000'],
+  ['部门导入', 'Department roll-out', '最多三个流程，部门资料、操作规范、权限与管理员培训。', 'Up to three workflows with department knowledge, procedures, permissions and admin training.', '¥48,000 起', 'From ¥48,000'],
+  ['岗位培训', 'Role training', '半天岗位实操，或一天含练习与资料模板。', 'Half-day hands-on, or a full day with exercises and templates.', '半天 ¥2,000 起 · 一天 ¥3,800 起', 'Half day from ¥2,000 · full day from ¥3,800'],
+  ['持续优化', 'Ongoing improvement', '模板更新、员工答疑、问题处理和月度效果复盘。', 'Template updates, staff Q&A, issue handling and a monthly review.', '¥3,800 / 月起', 'From ¥3,800 / month']]],
  ['AI 与算力建设', 'AI systems & compute', '为中大型企业建设可监控、可维护的 AI 系统，按数据、并发、权限和成本选择服务器或云资源。', 'Monitored, maintainable AI systems for larger firms, sized by data, load, permissions and cost.', [
-  ['架构评估', 'Architecture assessment', '评估模型、数据流、使用量、权限要求与算力预算，给出目标架构和预算。', 'Assess models, data flows, usage, permissions and budget; deliver a target architecture.', 'RM18,000 起', 'From RM18,000'],
-  ['验证环境', 'Validation environment', '用真实业务测试：接入一到两个数据源和一个流程，测效果、性能与成本。', 'Test on real work: one or two data sources and one workflow; measure quality, speed and cost.', 'RM68,000 起', 'From RM68,000'],
-  ['生产建设', 'Production build', '权限、日志、备份、监控与业务系统连接，上线培训和交付文档。', 'Permissions, logs, backups, monitoring and system integration, with training and handover docs.', 'RM180,000 起', 'From RM180,000'],
-  ['托管运维', 'Managed operations', '监控、故障响应、容量和成本复盘。', 'Monitoring, incident response, capacity and cost reviews.', 'RM12,000 / 月起', 'From RM12,000 / month'],
+  ['架构评估', 'Architecture assessment', '评估模型、数据流、使用量、权限要求与算力预算，给出目标架构和预算。', 'Assess models, data flows, usage, permissions and budget; deliver a target architecture.', '¥18,000 起', 'From ¥18,000'],
+  ['验证环境', 'Validation environment', '用真实业务测试：接入一到两个数据源和一个流程，测效果、性能与成本。', 'Test on real work: one or two data sources and one workflow; measure quality, speed and cost.', '¥68,000 起', 'From ¥68,000'],
+  ['生产建设', 'Production build', '权限、日志、备份、监控与业务系统连接，上线培训和交付文档。', 'Permissions, logs, backups, monitoring and system integration, with training and handover docs.', '¥180,000 起', 'From ¥180,000'],
+  ['托管运维', 'Managed operations', '监控、故障响应、容量和成本复盘。', 'Monitoring, incident response, capacity and cost reviews.', '¥12,000 / 月起', 'From ¥12,000 / month'],
   ['资源采购', 'Procurement', '服务器、GPU、云资源、模型调用及第三方软件许可。', 'Servers, GPUs, cloud, model usage and third-party licences.', '按方案单独列价', 'Quoted per plan']]],
  ['设备买断', 'Device purchase', '不想租，也可以买下设备，继续由我们托管。', 'Prefer to own? Buy the device and keep it hosted with us.', [
   ['Mac mini 买断', 'Mac mini purchase', 'M4 或 M6，设备归客户所有，配置和采购价在订单中列明。', 'M4 or M6, owned by you; configuration and cost listed on the order.', '采购成本 × 2', 'Cost × 2'],
-  ['买断后托管', 'Hosting after purchase', '设备继续放在马来西亚机房，由我们维护。专项开发和扩容另报价。', 'Kept in our Malaysia facility and maintained by us. Custom work quoted separately.', 'RM599 / 月', 'RM599 / month']]],
+  ['买断后托管', 'Hosting after purchase', '设备继续放在马来西亚机房，由我们维护。专项开发和扩容另报价。', 'Kept in our Malaysia facility and maintained by us. Custom work quoted separately.', '¥599 / 月', '¥599 / month']]],
 ];
 V.services = () => top('企业服务', 'Business services') + SVC.map(g => `<div class="card svc"><h2>${T(g[0], g[1])}</h2><p class="note" style="margin:0 0 14px">${T(g[2], g[3])}</p><div class="svcs">${g[4].map(x => `<div class="sv"><div><b>${T(x[0], x[1])}</b><p>${T(x[2], x[3])}</p></div><span class="pr">${T(x[4], x[5])}</span><button type="button" class="btn sm" data-ask="${x[0]}">${T('预约咨询', 'Enquire')}</button></div>`).join('')}</div></div>`).join('') + `<p class="note">${T('以上为建议价，最终报价以服务范围及合同为准；Claude 订阅按所选套餐、税费另计。', 'Indicative prices; final quotes depend on scope and contract. Claude subscription follows your plan; tax is extra.')}</p>`;
 V.order = () => top('订购套餐', 'Order a plan') + `
   <div class="seg" role="group" aria-label="cycle">${CYCLES.map(m => `<button type="button" data-months="${m}" aria-pressed="${sel.months === m}">${T(m + ' 个月', m + (m > 1 ? ' months' : ' month'))}${DISC[m][1] ? `<em>${T(DISC[m][1], DISC[m][2])}</em>` : ''}</button>`).join('')}</div>
-  <div class="plans">${Object.entries(PLANS).map(([k, p]) => `<button type="button" class="plan" data-plan="${k}" aria-pressed="${sel.plan === k}"><b>${T(p.z, p.e)}</b><span class="note">${T(p.dz, p.de)}</span>${sel.months === 1 ? `<span class="p num">${RM(p.m)}${p.from ? T(' 起', '+') : ''}<small>${T(' /月', ' /mo')}</small></span>` : `<span class="p num">${RM(price(k, sel.months))}${p.from ? T(' 起', '+') : ''}<small>${T(` / ${sel.months} 个月`, ` / ${sel.months} mo`)}</small></span><span class="avg">${T('月均', 'Avg.')} ${RM(Math.round(price(k, sel.months) / sel.months))}${T(' · 原价 ', ' · was ')}<s>${RM(p.m)}</s></span>`}<ul>${p.fz.map((f, i) => `<li>${T(f, p.fe[i])}</li>`).join('')}</ul></button>`).join('')}</div>
+  <div class="plans">${Object.entries(PLANS).map(([k, p]) => `<button type="button" class="plan" data-plan="${k}" aria-pressed="${sel.plan === k}"><b>${T(p.z, p.e)}</b><span class="note">${T(p.dz, p.de)}</span>${sel.months === 1 ? `<span class="p num">${RMB(p.m)}${p.from ? T(' 起', '+') : ''}<small>${T(' /月', ' /mo')}</small></span>` : `<span class="p num">${RMB(price(k, sel.months))}${p.from ? T(' 起', '+') : ''}<small>${T(` / ${sel.months} 个月`, ` / ${sel.months} mo`)}</small></span><span class="avg">${T('月均', 'Avg.')} ${RMB(Math.round(price(k, sel.months) / sel.months))}${T(' · 原价 ', ' · was ')}<s>${RMB(p.m)}</s></span>`}<ul>${p.fz.map((f, i) => `<li>${T(f, p.fe[i])}</li>`).join('')}</ul></button>`).join('')}</div>
   <div class="checkout"><div class="card"><h2>${T('下单资料', 'Order details')}</h2><form id="of" class="form" autocomplete="on">
    <label>${T('公司名称', 'Company name')}<input id="oCo" required value="${esc(S.company)}"></label>
    <label>${T('联系人', 'Contact person')}<input id="oName" required value="${esc(S.contact)}"></label>
@@ -319,7 +319,7 @@ V.order = () => top('订购套餐', 'Order a plan') + `
   </form><p class="note" style="margin:12px 0 0">${T('目前购买配置排队中：付款成功后约 1–7 天完成设备配置，完成后通过电邮发送连接方式。', 'Setup is currently queued: your machine is ready about 1–7 days after payment, and access details are sent by email.')}</p></div>
   <div class="card sum" id="sum"></div></div>${RULES()}`;
 const drawSum = () => { const p = PLANS[sel.plan], base = p.m * sel.months, tot = price(sel.plan, sel.months), start = $('oStart')?.value || iso(addDays(today(), 1));
-  $('sum').innerHTML = `<h2>${T('订单摘要', 'Summary')}</h2><div class="line"><span>${T(p.z, p.e)}</span><span class="num">${RM(p.m)} × ${sel.months}</span></div>${tot < base ? discLine(sel.months, base - tot) : ''}<div class="line"><span>${T('使用期限', 'Service period')}</span><span>${fdate(start)} – ${fdate(iso(addMonths(parse(start), sel.months)))}</span></div><div class="line tot"><span>${T('应付', 'Total')}</span><b>${RM(tot)}</b></div><p class="queue">${T('配置排队中 · 付款后约 1–7 天可用', 'Setup queue · ready about 1–7 days after payment')}</p><p class="note">${T('套餐价已含对应的 Claude 订阅；API 按量调用、税费与定制开发另计。', 'Includes the matching Claude subscription; API usage, tax and custom development are extra.')}</p><button type="button" class="btn pri" style="width:100%" id="goPay">${T('确认下单并付款', 'Place order and pay')}</button>`; };
+  $('sum').innerHTML = `<h2>${T('订单摘要', 'Summary')}</h2><div class="line"><span>${T(p.z, p.e)}</span><span class="num">${RMB(p.m)} × ${sel.months}</span></div>${tot < base ? discLine(sel.months, base - tot) : ''}<div class="line"><span>${T('使用期限', 'Service period')}</span><span>${fdate(start)} – ${fdate(iso(addMonths(parse(start), sel.months)))}</span></div><div class="line tot"><span>${T('应付', 'Total')}</span><b>${RMB(tot)}</b></div><p class="queue">${T('配置排队中 · 付款后约 1–7 天可用', 'Setup queue · ready about 1–7 days after payment')}</p><p class="note">${T('套餐价已含对应的 Claude 订阅；API 按量调用、税费与定制开发另计。', 'Includes the matching Claude subscription; API usage, tax and custom development are extra.')}</p><button type="button" class="btn pri" style="width:100%" id="goPay">${T('确认下单并付款', 'Place order and pay')}</button>`; };
 
 V.hosts = () => top('我的工作台', 'My workstations') + banner() + (S.hosts.length ? '' : noHost()) + `<div class="hosts">${S.hosts.map(h => { const d = daysLeft(h.expiry), w = d <= 7; return `<div class="card host"><header><div><b>${h.id}</b><div class="note">${T(PLANS[h.plan].z, PLANS[h.plan].e)} · ${T('马来西亚机房', 'Malaysia')}</div></div><span><span class="dot${h.online ? '' : ' off'}"></span>${h.online ? T('在线', 'Online') : T('配置中', 'Setting up')}</span></header>
   <dl class="kv"><dt>${T('开通', 'Started')}</dt><dd>${fdate(h.start)}</dd><dt>${T('到期', 'Expires')}</dt><dd style="color:${w ? 'var(--warm)' : 'inherit'}">${fdate(h.expiry)} · <span class="num">${d}</span>${T(' 天', 'd')}</dd><dt>${T('存储', 'Storage')}</dt><dd class="num">${h.storage} / ${h.storageMax} GB</dd></dl>
@@ -337,7 +337,7 @@ V.usage = () => { if (!S.hosts.length) return top('使用情况', 'Usage') + noH
 
 V.orders = () => top('订单与发票', 'Orders & invoices') + `<div class="card"><table class="stack"><thead><tr><th>${T('订单号', 'Order no.')}</th><th>${T('日期', 'Date')}</th><th>${T('内容', 'Item')}</th><th class="r">${T('金额', 'Amount')}</th><th>${T('状态', 'Status')}</th><th></th></tr></thead><tbody>${[...S.orders].reverse().map(o => `<tr>
   <td class="num" data-l="${L('订单号', 'Order no.')}">${o.no}</td><td data-l="${L('日期', 'Date')}">${fdate(o.date)}</td><td data-l="${L('内容', 'Item')}">${T(PLANS[o.plan].z, PLANS[o.plan].e)} · ${o.months}${T(' 个月', ' mo')} · ${o.kind === 'renew' ? T('续费', 'Renewal') : T('新开', 'New')} <span class="num note">${o.host}</span></td>
-  <td class="r num" data-l="${L('金额', 'Amount')}">${RM(o.amount)}</td><td data-l="${L('状态', 'Status')}">${stTag(o.status)}</td>
+  <td class="r num" data-l="${L('金额', 'Amount')}">${RMB(o.amount)}</td><td data-l="${L('状态', 'Status')}">${stTag(o.status)}</td>
   <td class="r">${o.status === 'pending' ? `<button type="button" class="btn sm pri" data-repay="${o.no}">${T('继续付款', 'Pay now')}</button>` : o.status === 'paid' ? `<button type="button" class="btn sm" data-inv="${o.no}">${T('查看发票', 'Invoice')}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
 const L = (z, e) => document.documentElement.classList.contains('en') ? e : z;
 
@@ -347,12 +347,12 @@ V.renew = () => { if (!S.hosts.length) return top('续费', 'Renew') + noHost();
   return top('续费', 'Renew') + banner() + `<div class="grid2"><div class="card"><h2>${T('选择工作台', 'Choose workstation')}</h2><div class="seg" role="group">${S.hosts.map(x => `<button type="button" class="num" data-rhost="${x.id}" aria-pressed="${x.id === h.id}">${x.id}</button>`).join('')}</div>
   <h2 style="margin-top:20px">${T('续多久', 'Renew for')}</h2><div class="seg" role="group">${CYCLES.map(m => `<button type="button" data-rmonths="${m}" aria-pressed="${m === rMonths}">${m}${T(' 个月', ' mo')}${DISC[m][1] ? `<em>${T(DISC[m][1], DISC[m][2])}</em>` : ''}</button>`).join('')}</div>
   <div class="hostHero" style="margin-top:20px">${ring(h)}<dl class="kv"><dt>${T('现在到期', 'Now expires')}</dt><dd>${fdate(h.expiry)}</dd><dt>${T('续费后到期', 'After renewal')}</dt><dd style="color:var(--teal);font-weight:700">${fdate(iso(to))}</dd><dt>${T('套餐', 'Plan')}</dt><dd>${T(PLANS[h.plan].z, PLANS[h.plan].e)}</dd></dl></div></div>
-  <div class="card sum"><h2>${T('续费摘要', 'Renewal summary')}</h2><div class="line"><span class="num">${h.id}</span><span class="num">${RM(PLANS[h.plan].m)} × ${rMonths}</span></div>${discLine(rMonths, PLANS[h.plan].m * rMonths - tot)}<div class="line tot"><span>${T('应付', 'Total')}</span><b>${RM(tot)}</b></div><button type="button" class="btn pri" style="width:100%;margin-top:10px" id="goRenew">${T('确认续费并付款', 'Renew and pay')}</button><p class="note">${T('续费从原到期日接着算，不会浪费剩余天数。', 'Renewal starts from the current expiry date, so no days are lost.')}</p></div></div>`; };
+  <div class="card sum"><h2>${T('续费摘要', 'Renewal summary')}</h2><div class="line"><span class="num">${h.id}</span><span class="num">${RMB(PLANS[h.plan].m)} × ${rMonths}</span></div>${discLine(rMonths, PLANS[h.plan].m * rMonths - tot)}<div class="line tot"><span>${T('应付', 'Total')}</span><b>${RMB(tot)}</b></div><button type="button" class="btn pri" style="width:100%;margin-top:10px" id="goRenew">${T('确认续费并付款', 'Renew and pay')}</button><p class="note">${T('续费从原到期日接着算，不会浪费剩余天数。', 'Renewal starts from the current expiry date, so no days are lost.')}</p></div></div>`; };
 
 /* payment (demo gateway) */
 let pending = null;
 const openPay = o => { pending = o;
-  $('payIn').innerHTML = `<h3>${T('付款', 'Payment')}</h3><p class="note">${T(`订单 ${o.no}`, `Order ${o.no}`)}</p><div class="gw"><span class="note">${T('应付金额', 'Amount due')}</span><b>${RM(o.amount)}</b><span class="sample">${T('演示：不会收款', 'Demo: no charge')}</span></div><p class="note">${T('正式上线后，这里会跳转到付款平台的官方页面，用 DuitNow、FPX 网银或银行卡付款；卡号不会经过本网站。', 'When live, this opens the payment provider\'s own page for DuitNow, FPX or card. Card numbers never pass through this site.')}</p><div class="acts"><button type="button" class="btn" value="cancel" id="payLater">${T('稍后付款', 'Pay later')}</button><button type="button" class="btn pri" id="payOk">${T('模拟付款成功', 'Simulate success')}</button></div>`;
+  $('payIn').innerHTML = `<h3>${T('付款', 'Payment')}</h3><p class="note">${T(`订单 ${o.no}`, `Order ${o.no}`)}</p><div class="gw"><span class="note">${T('应付金额', 'Amount due')}</span><b>${RMB(o.amount)}</b><span class="sample">${T('演示：不会收款', 'Demo: no charge')}</span></div><p class="note">${T('正式上线后，这里会跳转到付款平台的官方页面，用 DuitNow、FPX 网银或银行卡付款；卡号不会经过本网站。', 'When live, this opens the payment provider\'s own page for DuitNow, FPX or card. Card numbers never pass through this site.')}</p><div class="acts"><button type="button" class="btn" value="cancel" id="payLater">${T('稍后付款', 'Pay later')}</button><button type="button" class="btn pri" id="payOk">${T('模拟付款成功', 'Simulate success')}</button></div>`;
   $('pay').showModal(); };
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return;
@@ -410,7 +410,7 @@ document.addEventListener('submit', e => { if (e.target.id !== 'af') return; e.p
   else { const id = $('aId').value.trim(); S = { ...seed(), user: { mail: id } }; }
   save(); $('auth').close(); toast(reg ? T('注册成功，已登录', 'Registered and signed in') : T('已登录（演示账户）', 'Signed in (demo account)'));
   if (after === 'pay') { after = null; go('order'); setTimeout(() => $('goPay')?.click(), 50); } else go(reg ? 'order' : 'overview'); });
-const invoice = o => { $('invIn').innerHTML = `<h3>${T('发票', 'Invoice')} <span class="num">${o.no}</span></h3><span class="sample">${T('示例', 'Sample')}</span><dl class="kv" style="margin-top:14px"><dt>${T('开票方', 'Issued by')}</dt><dd>澄构 CENGKO</dd><dt>${T('客户', 'Bill to')}</dt><dd>${esc(S.company)}</dd><dt>${T('日期', 'Date')}</dt><dd>${fdate(o.date)}</dd><dt>${T('内容', 'Item')}</dt><dd>${T(PLANS[o.plan].z, PLANS[o.plan].e)} × ${o.months}${T(' 个月', ' mo')}</dd><dt>${T('工作台', 'Workstation')}</dt><dd class="num">${o.host}</dd><dt>${T('金额', 'Amount')}</dt><dd class="num" style="font-weight:700;color:var(--teal)">${RM(o.amount)}</dd><dt>${T('状态', 'Status')}</dt><dd>${stTag(o.status)}</dd></dl><p class="note" style="margin-top:12px">${T('正式版会附公司注册资料与税务编号，并可下载 PDF。', 'The live version adds company registration and tax details, with PDF download.')}</p><div class="acts"><button type="button" class="btn pri" id="invClose">${T('关闭', 'Close')}</button></div>`; $('inv').showModal(); };
+const invoice = o => { $('invIn').innerHTML = `<h3>${T('发票', 'Invoice')} <span class="num">${o.no}</span></h3><span class="sample">${T('示例', 'Sample')}</span><dl class="kv" style="margin-top:14px"><dt>${T('开票方', 'Issued by')}</dt><dd>澄构 CENGKO</dd><dt>${T('客户', 'Bill to')}</dt><dd>${esc(S.company)}</dd><dt>${T('日期', 'Date')}</dt><dd>${fdate(o.date)}</dd><dt>${T('内容', 'Item')}</dt><dd>${T(PLANS[o.plan].z, PLANS[o.plan].e)} × ${o.months}${T(' 个月', ' mo')}</dd><dt>${T('工作台', 'Workstation')}</dt><dd class="num">${o.host}</dd><dt>${T('金额', 'Amount')}</dt><dd class="num" style="font-weight:700;color:var(--teal)">${RMB(o.amount)}</dd><dt>${T('状态', 'Status')}</dt><dd>${stTag(o.status)}</dd></dl><p class="note" style="margin-top:12px">${T('正式版会附公司注册资料与税务编号，并可下载 PDF。', 'The live version adds company registration and tax details, with PDF download.')}</p><div class="acts"><button type="button" class="btn pri" id="invClose">${T('关闭', 'Close')}</button></div>`; $('inv').showModal(); };
 
 /* router */
 const go = id => { if (location.hash !== '#' + id) location.hash = id; else render(); };
@@ -481,11 +481,11 @@ render();
   const KEY = 'cengko-promo', st = JSON.parse(sessionStorage.getItem(KEY) || '{"n":0,"off":false}');
   if (st.off) return;
   const MSG = [
-    ['12 个月 88 折', '标准工作台月均 RM703 · 一次付清', '12 months at 12% off', 'Standard from RM703/month · paid up front'],
-    ['含 Claude Pro 订阅', '专属 Claude 主机每月 RM799 起', 'Claude Pro included', 'Dedicated Claude host from RM799/month'],
-    ['6 个月 95 折', '高频工作台月均 RM2,089 · 含 Claude Max', '6 months at 5% off', 'High-use from RM2,089/month · Claude Max included'],
+    ['12 个月 88 折', '标准工作台月均 ¥703 · 一次付清', '12 months at 12% off', 'Standard from ¥703/month · paid up front'],
+    ['含 Claude Pro 订阅', '专属 Claude 主机每月 ¥799 起', 'Claude Pro included', 'Dedicated Claude host from ¥799/month'],
+    ['6 个月 95 折', '高频工作台月均 ¥2,089 · 含 Claude Max', '6 months at 5% off', 'High-use from ¥2,089/month · Claude Max included'],
     ['配置排队中', '付款后约 1–7 天完成配置，电邮发送连接方式', 'Setup is queued', 'Ready about 1–7 days after payment; access sent by email'],
-    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · RM2,699/月', 'Power plan includes Claude Ultra', '20x Pro usage · RM2,699/month'],
+    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · ¥2,699/月', 'Power plan includes Claude Ultra', '20x Pro usage · ¥2,699/month'],
     ['只需电邮即可下单', '不用填电话，验证码发到你的电邮', 'Order with just an email', 'No phone needed; the code goes to your inbox'],
   ];
   const el = document.getElementById('ptoast'), rnd = (a, b) => a + Math.random() * (b - a);
