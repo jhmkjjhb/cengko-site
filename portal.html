@@ -211,7 +211,7 @@ const daysLeft = s => Math.round((parse(s) - today()) / 864e5);
 const PLANS = {
   std: { z: '标准工作台', e: 'Standard', m: 799, dz: '个人日常使用', de: 'Everyday individual use', fz: ['含 Claude Pro 订阅', '1 台专用 Mac mini', 'Claude 安装与配置', '远程连接与工作日支持'], fe: ['Claude Pro subscription included', '1 dedicated Mac mini', 'Claude installed and set up', 'Remote access and weekday support'] },
   pro: { z: '高频工作台', e: 'High-use', m: 1699, dz: '个人高频使用', de: 'Heavy individual use', fz: ['含 Claude Max 订阅（Pro 的 5 倍用量）', 'Opus / Sonnet / Haiku 按任务选用', '优先支持'], fe: ['Claude Max included (5x Pro usage)', 'Opus / Sonnet / Haiku by task', 'Priority support'] },
-  max: { z: '重度工作台', e: 'Power', m: 2500, dz: '重度任务与长时间协作', de: 'Long, demanding sessions', fz: ['含 Claude Ultra 订阅（Pro 的 20 倍用量）', '长时间任务运行', '专属顾问'], fe: ['Claude Ultra included (20x Pro usage)', 'Long-running tasks', 'Dedicated adviser'] },
+  max: { z: '重度工作台', e: 'Power', m: 2199, dz: '重度任务与长时间协作', de: 'Long, demanding sessions', fz: ['含 Claude Ultra 订阅（Pro 的 20 倍用量）', '长时间任务运行', '专属顾问'], fe: ['Claude Ultra included (20x Pro usage)', 'Long-running tasks', 'Dedicated adviser'] },
   team: { z: '团队工作台', e: 'Team', m: 3500, dz: '团队环境与成员配置', de: 'Team setup and members', fz: ['含 Claude Team 席位', '多成员账号与权限', '团队共享知识库', '月度使用复盘'], fe: ['Claude Team seats included', 'Member accounts and permissions', 'Shared knowledge base', 'Monthly usage review'], from: true },
 };
 const DISC = { 1: [1, '', ''], 6: [.95, '95 折', '5% off'], 12: [.88, '88 折', '12% off'] };
@@ -485,7 +485,7 @@ render();
     ['含 Claude Pro 订阅', '专属 Claude 主机每月 RM799 起', 'Claude Pro included', 'Dedicated Claude host from RM799/month'],
     ['6 个月 95 折', '高频工作台月均 RM1,614 · 含 Claude Max', '6 months at 5% off', 'High-use from RM1,614/month · Claude Max included'],
     ['配置排队中', '付款后约 1–7 天完成配置，电邮发送连接方式', 'Setup is queued', 'Ready about 1–7 days after payment; access sent by email'],
-    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · RM2,500/月', 'Power plan includes Claude Ultra', '20x Pro usage · RM2,500/month'],
+    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · RM2,199/月', 'Power plan includes Claude Ultra', '20x Pro usage · RM2,199/month'],
     ['只需电邮即可下单', '不用填电话，验证码发到你的电邮', 'Order with just an email', 'No phone needed; the code goes to your inbox'],
   ];
   const el = document.getElementById('ptoast'), rnd = (a, b) => a + Math.random() * (b - a);
