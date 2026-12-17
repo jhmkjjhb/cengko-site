@@ -211,8 +211,8 @@ const daysLeft = s => Math.round((parse(s) - today()) / 864e5);
 
 const PLANS = {
   std: { z: '标准工作台', e: 'Standard', m: 799, dz: '个人日常使用', de: 'Everyday individual use', fz: ['含 Claude Pro 订阅', '1 台专用 Mac mini', 'Claude 安装与配置', '远程连接与工作日支持'], fe: ['Claude Pro subscription included', '1 dedicated Mac mini', 'Claude installed and set up', 'Remote access and weekday support'] },
-  pro: { z: '高频工作台', e: 'High-use', m: 2199, dz: '个人高频使用', de: 'Heavy individual use', fz: ['含 Claude Max 订阅（Pro 的 5 倍用量）', 'Opus / Sonnet / Haiku 按任务选用', '优先支持'], fe: ['Claude Max included (5x Pro usage)', 'Opus / Sonnet / Haiku by task', 'Priority support'] },
-  max: { z: '重度工作台', e: 'Power', m: 2699, dz: '重度任务与长时间协作', de: 'Long, demanding sessions', fz: ['含 Claude Ultra 订阅（Pro 的 20 倍用量）', '长时间任务运行', '专属顾问'], fe: ['Claude Ultra included (20x Pro usage)', 'Long-running tasks', 'Dedicated adviser'] },
+  pro: { z: '高频工作台', e: 'High-use', m: 1799, dz: '个人高频使用', de: 'Heavy individual use', fz: ['含 Claude Max 订阅（Pro 的 5 倍用量）', 'Opus / Sonnet / Haiku 按任务选用', '优先支持'], fe: ['Claude Max included (5x Pro usage)', 'Opus / Sonnet / Haiku by task', 'Priority support'] },
+  max: { z: '重度工作台', e: 'Power', m: 2999, dz: '重度任务与长时间协作', de: 'Long, demanding sessions', fz: ['含 Claude Ultra 订阅（Pro 的 20 倍用量）', '长时间任务运行', '专属顾问'], fe: ['Claude Ultra included (20x Pro usage)', 'Long-running tasks', 'Dedicated adviser'] },
   team: { z: '团队工作台', e: 'Team', m: 3500, dz: '团队环境与成员配置', de: 'Team setup and members', fz: ['含 Claude Team 席位', '多成员账号与权限', '团队共享知识库', '月度使用复盘'], fe: ['Claude Team seats included', 'Member accounts and permissions', 'Shared knowledge base', 'Monthly usage review'], from: true },
 };
 const DISC = { 1: [1, '', ''], 6: [.95, '95 折', '5% off'], 12: [.88, '88 折', '12% off'] };
@@ -236,7 +236,7 @@ const seed = () => {
       { id: 'KL-MM-0187', plan: 'std', start: iso(addMonths(t, -2)), expiry: iso(addDays(t, 48)), online: true, storage: 61, storageMax: 256 },
     ],
     orders: [
-      { no: 'AI-' + iso(addMonths(t, -11)).replace(/-/g, '') + '-001', date: iso(addMonths(t, -11)), host: 'KL-MM-0142', plan: 'pro', months: 1, amount: 1699, status: 'paid', kind: 'new' },
+      { no: 'AI-' + iso(addMonths(t, -11)).replace(/-/g, '') + '-001', date: iso(addMonths(t, -11)), host: 'KL-MM-0142', plan: 'pro', months: 1, amount: 1799, status: 'paid', kind: 'new' },
       { no: 'AI-' + iso(addMonths(t, -10)).replace(/-/g, '') + '-014', date: iso(addMonths(t, -10)), host: 'KL-MM-0142', plan: 'pro', months: 6, amount: 10194, status: 'paid', kind: 'renew' },
       { no: 'AI-' + iso(addMonths(t, -4)).replace(/-/g, '') + '-009', date: iso(addMonths(t, -4)), host: 'KL-MM-0142', plan: 'pro', months: 4, amount: 6796, status: 'paid', kind: 'renew' },
       { no: 'AI-' + iso(addMonths(t, -2)).replace(/-/g, '') + '-022', date: iso(addMonths(t, -2)), host: 'KL-MM-0187', plan: 'std', months: 3, amount: 2397, status: 'paid', kind: 'new' },
@@ -502,9 +502,9 @@ render();
   const MSG = [
     ['12 个月 88 折', '标准工作台月均 ¥703 · 一次付清', '12 months at 12% off', 'Standard from ¥703/month · paid up front'],
     ['含 Claude Pro 订阅', '专属 Claude 主机每月 ¥799 起', 'Claude Pro included', 'Dedicated Claude host from ¥799/month'],
-    ['6 个月 95 折', '高频工作台月均 ¥2,089 · 含 Claude Max', '6 months at 5% off', 'High-use from ¥2,089/month · Claude Max included'],
+    ['6 个月 95 折', '高频工作台月均 ¥1,709 · 含 Claude Max', '6 months at 5% off', 'High-use from ¥1,709/month · Claude Max included'],
     ['配置排队中', '付款后约 1–7 天完成配置，电邮发送连接方式', 'Setup is queued', 'Ready about 1–7 days after payment; access sent by email'],
-    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · ¥2,699/月', 'Power plan includes Claude Ultra', '20x Pro usage · ¥2,699/month'],
+    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · ¥2,999/月', 'Power plan includes Claude Ultra', '20x Pro usage · ¥2,999/month'],
     ['只需电邮即可下单', '不用填电话，验证码发到你的电邮', 'Order with just an email', 'No phone needed; the code goes to your inbox'],
   ];
   const el = document.getElementById('ptoast'), rnd = (a, b) => a + Math.random() * (b - a);
