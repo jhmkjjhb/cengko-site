@@ -195,8 +195,10 @@ aside{background:#ffffffd9}
 <dialog id="inv"><div class="in" id="invIn"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 {
+const SB = window.supabase ? window.supabase.createClient('https://klauppfvciuuhtsdsomk.supabase.co', 'sb_publishable_8J91PdGUGHiSygsLwYio7A_rn_b3L9d') : null;
 const T = (z, e) => `<span class="zh">${z}</span><span class="en">${e}</span>`;
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -397,12 +399,12 @@ document.addEventListener('click', e => {
   if (b.id === 'goRenew') { const h = S.hosts.find(x => x.id === rHost), n = S.orders.length + 1, d = today();
     const o = { no: `AI-${iso(d).replace(/-/g, '')}-${String(30 + n).padStart(3, '0')}`, date: iso(d), host: h.id, plan: h.plan, months: rMonths, amount: price(h.plan, rMonths), status: 'pending', kind: 'renew' };
     S.orders.push(o); save(); openPay(o); return; }
-  if (b.id === 'reset') { S = guest(); save(); toast(T('已清空演示数据', 'Demo data cleared')); go('order'); return; }
-  if (b.id === 'logout') { S = guest(); save(); toast(T('已退出', 'Signed out')); go('order'); return; }
+  if (b.id === 'reset') { SB?.auth.signOut(); S = guest(); save(); toast(T('已清空演示数据', 'Demo data cleared')); go('order'); return; }
+  if (b.id === 'logout') { SB?.auth.signOut(); S = guest(); save(); toast(T('已退出', 'Signed out')); go('order'); return; }
   if (b.dataset.ask) { if (!S.user) { after = null; openAuth('register'); toast(T('预约前请先注册或登录', 'Please register or sign in first')); return; } toast(T(`已收到「${b.dataset.ask}」咨询，我们会在 1 个工作日内通过电邮联系你（演示）`, 'Enquiry received. We will contact you by email within one working day (demo)')); return; }
   if (b.dataset.auth) { after = null; openAuth(b.dataset.auth); return; }
   if (b.dataset.atab) { openAuth(b.dataset.atab, readAuth()); return; }
-  if (b.id === 'sendCode') { const f = $('af'); if (!f.reportValidity()) return; $('codeBox').hidden = false; $('aCode').required = true; $('aCode').focus(); b.textContent = L('重新发送', 'Resend'); $('codeHint').innerHTML = T('演示验证码：<b class="num">123456</b>（正式版会发到你的电邮）', 'Demo code: <b class="num">123456</b> (the live version sends it to your email)'); return; }
+  if (b.id === 'sendCode') { sendCode(b); return; }
   if (b.id === 'authCancel') { $('auth').close(); return; }
 });
 document.addEventListener('input', e => { if (e.target.id === 'oStart') drawSum(); });
@@ -417,18 +419,41 @@ const openAuth = (mode, v = {}) => { const reg = mode === 'register';
    <label>${T('电邮', 'Email')}<input id="aMail" type="email" required autocomplete="email" placeholder="name@company.com" value="${esc(v.mail)}"></label>
    <label class="chk"><input type="checkbox" id="aAgree" required><span>${T('我同意服务条款与隐私政策（PDPA）', 'I agree to the terms of service and privacy policy (PDPA)')}</span></label>` : `
    <label>${T('电邮', 'Email')}<input id="aId" type="email" required autocomplete="email" placeholder="name@company.com" value="${esc(v.id || v.mail)}"></label>`}
-   <div class="codeRow" id="codeBox" hidden><label>${T('验证码', 'Verification code')}<input id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></label><button type="submit" class="btn pri">${reg ? T('注册并登录', 'Register') : T('登录', 'Sign in')}</button></div>
-   <p class="note" id="codeHint" style="margin:0">${T('不用设密码：我们发一次性验证码给你。', 'No password needed: we send you a one-time code.')}</p>
+   <div class="codeRow" id="codeBox" hidden><label>${T('验证码', 'Verification code')}<input id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="12345678"></label><button type="submit" class="btn pri">${reg ? T('注册并登录', 'Register') : T('登录', 'Sign in')}</button></div>
+   <p class="note" id="codeHint" style="margin:0">${T('不用设密码：我们把验证码发到你的电邮。', 'No password needed: we email you a one-time code.')}</p>
    <div class="acts"><button type="button" class="btn" id="authCancel">${T('取消', 'Cancel')}</button><button type="button" class="btn pri" id="sendCode">${T('发送验证码', 'Send code')}</button></div>
   </form>`;
   if (!$('auth').open) $('auth').showModal(); };
-document.addEventListener('submit', e => { if (e.target.id !== 'af') return; e.preventDefault();
-  if ($('aCode').value.trim() !== '123456') { $('codeHint').innerHTML = `<span style="color:var(--red)">${T('验证码不对，演示请输入 123456', 'Wrong code. For the demo, enter 123456')}</span>`; return; }
-  const reg = e.target.dataset.mode === 'register';
-  if (reg) { S = { ...guest(), user: { mail: $('aMail').value.trim() }, company: $('aCo').value.trim(), contact: $('aName').value.trim() }; }
-  else { const id = $('aId').value.trim(); S = { ...seed(), user: { mail: id } }; }
-  save(); $('auth').close(); toast(reg ? T('注册成功，已登录', 'Registered and signed in') : T('已登录（演示账户）', 'Signed in (demo account)'));
-  if (after === 'pay') { after = null; go('order'); setTimeout(() => $('goPay')?.click(), 50); } else go(reg ? 'order' : 'overview'); });
+document.addEventListener('submit', e => { if (e.target.id !== 'af') return; e.preventDefault(); verifyCode(e.target.dataset.mode === 'register'); });
+const hint = (z, en, bad) => { $('codeHint').innerHTML = bad ? `<span style="color:var(--red)">${T(z, en)}</span>` : T(z, en); };
+const authMail = () => ($('aMail') || $('aId')).value.trim().toLowerCase();
+const sendCode = async b => { const f = $('af'); if (!f.reportValidity()) return;
+  if (!SB) { hint('连接服务失败，请刷新页面再试', 'Could not reach the service. Refresh and try again', 1); return; }
+  const reg = f.dataset.mode === 'register'; b.disabled = true; hint('正在发送验证码…', 'Sending code…');
+  const { error } = await SB.auth.signInWithOtp({ email: authMail(), options: { shouldCreateUser: reg } });
+  b.disabled = false;
+  if (error) { console.warn('otp', error);
+    if (!reg && /signups? not allowed|not found|otp_disabled/i.test(error.message + ' ' + (error.code || ''))) hint('这个电邮还没注册，请先点上方「注册」', 'This email is not registered yet. Choose Register above', 1);
+    else if (/rate|seconds|security purposes/i.test(error.message)) hint('发送太频繁，请稍等一分钟再试', 'Too many requests. Wait a minute and try again', 1);
+    else hint('验证码发送失败，请稍后再试或联系我们', 'Could not send the code. Try again later or contact us', 1);
+    return; }
+  $('codeBox').hidden = false; $('aCode').required = true; $('aCode').focus(); b.textContent = L('重新发送', 'Resend');
+  hint(`验证码已发到 ${esc(authMail())}，请查收邮件（也看看垃圾邮件）`, `Code sent to ${esc(authMail())}. Check your inbox (and spam)`); };
+const verifyCode = async reg => { const token = $('aCode').value.trim(), email = authMail();
+  if (!/^\d{6,10}$/.test(token)) { hint('请输入邮件里的验证码（全部数字）', 'Enter the full code from the email', 1); return; }
+  const co = $('aCo')?.value.trim(), name = $('aName')?.value.trim();
+  const { data, error } = await SB.auth.verifyOtp({ email, token, type: 'email' });
+  if (error || !data.session) { hint('验证码不对或已过期，请重新发送', 'Wrong or expired code. Send a new one', 1); return; }
+  if (reg) { const { error: e2 } = await SB.from('customers').upsert({ id: data.user.id, email, company: co, contact: name, updated_at: new Date().toISOString() });
+    if (e2) console.warn('customers', e2); }
+  await loadUser(data.session);
+  $('auth').close(); toast(reg ? T('注册成功，已登录', 'Registered and signed in') : T('已登录', 'Signed in'));
+  if (after === 'pay') { after = null; go('order'); setTimeout(() => $('goPay')?.click(), 50); } else go(reg ? 'order' : 'overview'); };
+/* signed-in user comes from Supabase; hosts and orders stay in this browser until payment goes live */
+const loadUser = async session => { const u = session?.user; if (!u) return;
+  const { data } = await SB.from('customers').select('company, contact').eq('id', u.id).maybeSingle();
+  const same = S.user?.mail === u.email;
+  S = { ...(same ? S : guest()), user: { mail: u.email, id: u.id }, company: data?.company || (same ? S.company : ''), contact: data?.contact || (same ? S.contact : '') }; save(); };
 const invoice = o => { $('invIn').innerHTML = `<h3>${T('发票', 'Invoice')} <span class="num">${o.no}</span></h3><span class="sample">${T('示例', 'Sample')}</span><dl class="kv" style="margin-top:14px"><dt>${T('开票方', 'Issued by')}</dt><dd>澄构 CENGKO</dd><dt>${T('客户', 'Bill to')}</dt><dd>${esc(S.company)}</dd><dt>${T('日期', 'Date')}</dt><dd>${fdate(o.date)}</dd><dt>${T('内容', 'Item')}</dt><dd>${T(PLANS[o.plan].z, PLANS[o.plan].e)} × ${o.months}${T(' 个月', ' mo')}</dd><dt>${T('工作台', 'Workstation')}</dt><dd class="num">${o.host}</dd><dt>${T('金额', 'Amount')}</dt><dd class="num" style="font-weight:700;color:var(--teal)">${RMB(o.amount)}</dd><dt>${T('状态', 'Status')}</dt><dd>${stTag(o.status)}</dd></dl><p class="note" style="margin-top:12px">${T('正式版会附公司注册资料与税务编号，并可下载 PDF。', 'The live version adds company registration and tax details, with PDF download.')}</p><div class="acts"><button type="button" class="btn pri" id="invClose">${T('关闭', 'Close')}</button></div>`; $('inv').showModal(); };
 
 /* router */
@@ -445,6 +470,7 @@ const setLang = en => { document.documentElement.classList.toggle('en', en); doc
 $('lzh').addEventListener('click', () => setLang(false)); $('len').addEventListener('click', () => setLang(true));
 try { if (localStorage.getItem('ai-atlas-lang') === 'en') setLang(true); } catch (e) {}
 render();
+if (SB) SB.auth.getSession().then(async ({ data }) => { if (data.session) { await loadUser(data.session); render(); } else if (S.user) { S = guest(); save(); render(); } });
 }
 </script>
 <!-- colour field: an irregular, shape-shifting orange blob follows the mouse (desktop) or the finger (phone) and tints whatever it passes over -->
