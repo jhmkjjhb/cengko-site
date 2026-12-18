@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>用澄构账号登录 · 澄构 CENGKO</title>
+<link rel="icon" type="image/png" href="/public/assets/favicon.png">
+<!-- 澄构统一登录授权页：Supabase OAuth Server 的 Authorization Path（/oauth/consent）。
+     其他澄构应用（如 chat.cengkoai.com）跳到这里，用官网账号（电邮验证码）登录后确认，再跳回该应用。 -->
+<style>
+:root{--bg:#f6f8fa;--panel:#fff;--line:#e3e7ec;--ink:#05182e;--mute:#5a6678;--or:#eb6418;--red:#dc2626;--grad:linear-gradient(120deg,#d9530c 0%,#eb6418 40%,#f08a3c 75%,#f6a565 100%)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans SC","PingFang SC",system-ui,sans-serif;padding:24px}
+.card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px 28px;box-shadow:0 10px 40px #05182e0f}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:22px}.logo img{height:22px;width:auto}.logo span{font-weight:700;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
+h1{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 18px;color:var(--mute);font-size:15px}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+input{display:block;width:100%;margin-top:6px;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;color:inherit;background:#fff}
+input:focus{outline:2px solid #eb641855;border-color:var(--or)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:46px;border-radius:999px;font:600 15px/1 inherit;font-family:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;margin-top:10px}
+.btn.pri{background:var(--grad);border:0;color:#fff}
+.btn:disabled{opacity:.6;cursor:default}
+.who{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;font-weight:600;word-break:break-all}
+.msg{min-height:22px;font-size:14px;color:var(--mute);margin:12px 0 0}.msg.bad{color:var(--red)}
+.link{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:0;margin-top:14px}
+.msg a,#loginFor a{color:var(--or)}
+.foot{margin-top:22px;font-size:13px;color:var(--mute);text-align:center}.foot a{color:inherit}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+ <div class="logo"><img src="/public/assets/cengko-logo.png" alt="CENGKO"><span>澄构</span></div>
+
+ <section id="vLoading"><h1>正在连接…</h1><p>请稍候。</p></section>
+
+ <section id="vLogin" hidden>
+  <h1>用澄构账号登录</h1>
+  <p id="loginFor">使用你在澄构官网注册的账号。不用设密码：我们把验证码发到你的电邮。还没有账号？<a href="/portal">先去官网注册</a>。</p>
+  <form id="fMail">
+   <label>电邮<input id="mail" type="email" required autocomplete="email" placeholder="name@company.com"></label>
+   <button class="btn pri" id="bSend" type="submit">发送验证码</button>
+  </form>
+  <form id="fCode" hidden>
+   <label>验证码<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="邮件里的数字验证码"></label>
+   <button class="btn pri" id="bVerify" type="submit">登录</button>
+   <button class="link" id="bBack" type="button">换个电邮 / 重新发送</button>
+  </form>
+ </section>
+
+ <section id="vConsent" hidden>
+  <h1 id="cTitle">继续前往</h1>
+  <p>将以下面的账号登录，对方只会获得你的电邮和名字。</p>
+  <div class="who" id="who"></div>
+  <button class="btn pri" id="bAllow" type="button">继续</button>
+  <button class="btn" id="bDeny" type="button">取消</button>
+  <button class="link" id="bSwitch" type="button">换个账号</button>
+ </section>
+
+ <section id="vError" hidden><h1>无法继续</h1><p id="errText"></p><a class="btn" href="https://chat.cengkoai.com">返回澄构 AI 对话</a></section>
+
+ <p class="msg" id="msg" role="status"></p>
+ <p class="foot"><a href="/">澄构 CENGKO</a> · <a href="/portal">账户中心</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const SB = window.supabase ? window.supabase.createClient('https://klauppfvciuuhtsdsomk.supabase.co', 'sb_publishable_8J91PdGUGHiSygsLwYio7A_rn_b3L9d') : null;
+const AID = new URLSearchParams(location.search).get('authorization_id');
+let details = null;
+
+const show = v => { for (const s of ['vLoading', 'vLogin', 'vConsent', 'vError']) $(s).hidden = s !== v; };
+const say = (t, bad) => { $('msg').textContent = t || ''; $('msg').className = 'msg' + (bad ? ' bad' : ''); };
+const fail = t => { show('vError'); $('errText').textContent = t; say(''); };
+const go = url => { say('正在跳转…'); location.replace(url); };
+
+async function start() {
+  if (!SB) return fail('连接登录服务失败，请刷新页面重试。');
+  if (!AID) return fail('缺少登录请求信息。请回到要登录的应用（如澄构 AI 对话），重新点「用澄构官网账号登录」。');
+  const { data: { session } } = await SB.auth.getSession();
+  if (!session) { show('vLogin'); $('mail').focus(); return; }
+  const { data, error } = await SB.auth.oauth.getAuthorizationDetails(AID);
+  if (error || !data) { console.warn('authorization', error); return fail('这个登录请求已失效（超过 10 分钟或已使用）。请回到应用重新点登录。'); }
+  if (!('authorization_id' in data)) return go(data.redirect_url);   // 以前同意过，直接回去
+  details = data;
+  const name = data.client?.name || '澄构应用';
+  $('cTitle').textContent = '继续前往「' + name + '」';
+  $('who').textContent = session.user.email;
+  show('vConsent'); say('');
+}
+
+$('fMail').addEventListener('submit', async e => {
+  e.preventDefault(); const b = $('bSend'); b.disabled = true; say('正在发送验证码…');
+  const { error } = await SB.auth.signInWithOtp({ email: $('mail').value.trim().toLowerCase(), options: { shouldCreateUser: false } });
+  b.disabled = false;
+  if (error) { console.warn('otp', error);
+    if (/signups? not allowed|not found|otp_disabled/i.test(error.message + ' ' + (error.code || ''))) { $('msg').innerHTML = '这个电邮还没在澄构官网注册。请先 <a href="/portal">到官网注册</a>，注册后回到这里登录。'; $('msg').className = 'msg bad'; return; }
+    return say(/rate|seconds|security/i.test(error.message) ? '发送太频繁，请稍等一分钟再试。' : '验证码发送失败，请稍后再试。', true); }
+  $('fMail').hidden = true; $('fCode').hidden = false; $('code').focus();
+  say('验证码已发到 ' + $('mail').value.trim() + '，请查收邮件（也看看垃圾邮件）。');
+});
+$('fCode').addEventListener('submit', async e => {
+  e.preventDefault(); const token = $('code').value.trim();
+  if (!/^\d{6,10}$/.test(token)) return say('请输入邮件里的全部数字验证码。', true);
+  const b = $('bVerify'); b.disabled = true; say('正在登录…');
+  const { data, error } = await SB.auth.verifyOtp({ email: $('mail').value.trim().toLowerCase(), token, type: 'email' });
+  b.disabled = false;
+  if (error || !data.session) return say('验证码不对或已过期，请重新发送。', true);
+  show('vLoading'); start();
+});
+$('bBack').addEventListener('click', () => { $('fCode').hidden = true; $('fMail').hidden = false; $('code').value = ''; say(''); });
+
+$('bAllow').addEventListener('click', async () => {
+  $('bAllow').disabled = $('bDeny').disabled = true; say('正在登录…');
+  const { data, error } = await SB.auth.oauth.approveAuthorization(details.authorization_id);
+  if (error || !data?.redirect_url) { console.warn('approve', error); $('bAllow').disabled = $('bDeny').disabled = false; return say('登录失败，请回到应用重新点登录。', true); }
+  go(data.redirect_url);
+});
+$('bDeny').addEventListener('click', async () => {
+  const { data } = await SB.auth.oauth.denyAuthorization(details.authorization_id);
+  if (data?.redirect_url) go(data.redirect_url); else location.href = 'https://chat.cengkoai.com';
+});
+$('bSwitch').addEventListener('click', async () => { await SB.auth.signOut(); show('vLogin'); $('mail').value = ''; say(''); });
+
+start().catch(e => { console.error(e); fail('出了点问题，请刷新页面重试。'); });
+})();
+</script>
+</body>
+</html>
