@@ -190,9 +190,8 @@ aside{background:#ffffffd9}
  <main id="main"></main>
 </div>
 
-<dialog id="pay"><div class="in" id="payIn"></div></dialog>
+<dialog id="req"><div class="in" id="reqIn"></div></dialog>
 <dialog id="auth"><div class="in" id="authIn"></div></dialog>
-<dialog id="inv"><div class="in" id="invIn"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -227,34 +226,13 @@ const RULES = () => `<div class="card rules"><h2>${T('购买规则', 'Purchase t
  <li>${T('专属顾问等权益随整包生效，拆月不享受。', 'Package benefits such as the dedicated adviser apply to the full term only.')}</li>
  <li>${T('价格按公开行情与成本核算制定，可能调整，以下单时页面标价为准。', 'Prices follow market rates and costs and may change; the price shown when you order applies.')}</li></ul></div>`;
 
-/* demo state */
-const KEY = 'ai-portal-demo-v2';
-const seed = () => {
-  const t = today();
-  return {
-    company: 'Demo Trading Sdn. Bhd.', contact: 'Tan Wei Ming',
-    hosts: [
-      { id: 'KL-MM-0142', plan: 'pro', start: iso(addMonths(t, -11)), expiry: iso(addDays(t, 5)), online: true, storage: 142, storageMax: 512 },
-      { id: 'KL-MM-0187', plan: 'std', start: iso(addMonths(t, -2)), expiry: iso(addDays(t, 48)), online: true, storage: 61, storageMax: 256 },
-    ],
-    orders: [
-      { no: 'AI-' + iso(addMonths(t, -11)).replace(/-/g, '') + '-001', date: iso(addMonths(t, -11)), host: 'KL-MM-0142', plan: 'pro', months: 1, amount: 1799, status: 'paid', kind: 'new' },
-      { no: 'AI-' + iso(addMonths(t, -10)).replace(/-/g, '') + '-014', date: iso(addMonths(t, -10)), host: 'KL-MM-0142', plan: 'pro', months: 6, amount: 10194, status: 'paid', kind: 'renew' },
-      { no: 'AI-' + iso(addMonths(t, -4)).replace(/-/g, '') + '-009', date: iso(addMonths(t, -4)), host: 'KL-MM-0142', plan: 'pro', months: 4, amount: 6796, status: 'paid', kind: 'renew' },
-      { no: 'AI-' + iso(addMonths(t, -2)).replace(/-/g, '') + '-022', date: iso(addMonths(t, -2)), host: 'KL-MM-0187', plan: 'std', months: 3, amount: 2397, status: 'paid', kind: 'new' },
-    ],
-  };
-};
+/* account state: the signed-in user comes from Supabase; this browser only caches name and company */
+const KEY = 'cengko-portal-v3';
+try { localStorage.removeItem('ai-portal-demo-v2'); } catch (e) {}
 let S;
 const guest = () => ({ user: null, company: '', contact: '', hosts: [], orders: [] });
 try { S = JSON.parse(localStorage.getItem(KEY)) || guest(); } catch (e) { S = guest(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-
-/* usage sample, seeded per host */
-const usage = id => { let s = [...id].reduce((a, c) => a + c.charCodeAt(0), 7); const r = () => (s = s * 16807 % 2147483647) / 2147483647;
-  const days = Array.from({ length: 30 }, (_, i) => { const d = addDays(today(), i - 29), wk = d.getDay() % 6 === 0; return Math.round((wk ? 1 + r() * 3 : 4 + r() * 6) * 10) / 10; });
-  const light = Math.round(2600 + r() * 900), flag = Math.round(700 + r() * 400), local = Math.round(900 + r() * 500);
-  return { days, light, flag, local, tickets: 1 + Math.round(r() * 3), sessions: Math.round(days.reduce((a, b) => a + b, 0) / 1.6) }; };
 
 const toast = html => { const t = $('toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); };
 
@@ -265,7 +243,7 @@ const soon = () => S.hosts.filter(h => daysLeft(h.expiry) <= 7);
 const drawNav = cur => { const pend = S.orders.filter(o => o.status === 'pending').length;
   $('nav').innerHTML = PAGES.map(([id, z, e]) => `<a class="nv${id === cur ? ' on' : ''}" href="#${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${T(z, e)}${id === 'renew' && soon().length ? `<span class="bd">${soon().length}</span>` : ''}${id === 'orders' && pend ? `<span class="bd">${pend}</span>` : ''}</a>`).join(''); };
 
-const top = (z, e, demo = true) => `<div class="topbar"><h1>${T(z, e)}</h1>${demo ? `<span class="sample">${T('演示', 'Demo')}</span>` : ''}<div class="who">${S.user ? `<span class="nm">${esc(S.company)}</span><span class="avatar">${esc((S.company || '?')[0])}</span><button type="button" class="btn sm" id="logout">${T('退出', 'Sign out')}</button>` : `<button type="button" class="btn sm" data-auth="login">${T('登录', 'Sign in')}</button><button type="button" class="btn sm pri" data-auth="register">${T('注册', 'Register')}</button>`}</div></div>`;
+const top = (z, e) => `<div class="topbar"><h1>${T(z, e)}</h1><div class="who">${S.user ? `<span class="nm">${esc(S.company)}</span><span class="avatar">${esc((S.company || '?')[0])}</span><button type="button" class="btn sm" id="logout">${T('退出', 'Sign out')}</button>` : `<button type="button" class="btn sm" data-auth="login">${T('登录', 'Sign in')}</button><button type="button" class="btn sm pri" data-auth="register">${T('注册', 'Register')}</button>`}</div></div>`;
 const NEED = ['overview', 'hosts', 'usage', 'orders', 'renew'];
 const gate = (z, e) => top(z, e) + `<div class="card gate"><h2>${T('请先登录', 'Please sign in')}</h2><p class="note">${T('登录后可查看工作台、使用期限、使用情况、订单与发票，以及续费。还没有账号？注册只需一分钟。', 'Sign in to see your workstations, service period, usage, orders and renewals. No account yet? Registering takes a minute.')}</p><div class="acts" style="justify-content:center"><button type="button" class="btn" data-auth="login">${T('登录', 'Sign in')}</button><button type="button" class="btn pri" data-auth="register">${T('注册新账号', 'Create an account')}</button></div><p class="note"><a href="#order">${T('先看看套餐和价格 →', 'Browse plans and prices →')}</a></p></div>`;
 const noHost = () => `<div class="card empty">${T('还没有工作台。', 'No workstations yet.')} <a href="#order">${T('去订购', 'Order one')}</a></div>`;
@@ -277,23 +255,20 @@ const ring = h => { const total = Math.max(1, (parse(h.expiry) - parse(h.start))
 /* pages */
 const V = {};
 V.overview = () => {
-  const h = [...S.hosts].sort((a, b) => daysLeft(a.expiry) - daysLeft(b.expiry))[0], u = h ? usage(h.id) : null;
-  const month = S.hosts.reduce((t, x) => t + usage(x.id).days.reduce((a, b) => a + b, 0), 0);
+  const h = [...S.hosts].sort((a, b) => daysLeft(a.expiry) - daysLeft(b.expiry))[0];
   return top('总览', 'Overview') + banner() + `<div class="grid2">
+   <div class="card"><h2>${T('我的账号', 'My account')}</h2><dl class="kv">
+     <dt>${T('公司', 'Company')}</dt><dd>${esc(S.company) || '—'}</dd><dt>${T('联系人', 'Contact')}</dt><dd>${esc(S.contact) || '—'}</dd><dt>${T('电邮', 'Email')}</dt><dd>${esc(S.user?.mail)}</dd></dl></div>
    <div class="card">${h ? `<h2>${T('最快到期的工作台', 'Next to expire')}</h2><div class="hostHero">${ring(h)}<dl class="kv">
      <dt>${T('编号', 'ID')}</dt><dd class="num">${h.id}</dd><dt>${T('套餐', 'Plan')}</dt><dd>${T(PLANS[h.plan].z, PLANS[h.plan].e)}</dd>
-     <dt>${T('状态', 'Status')}</dt><dd><span class="dot${h.online ? '' : ' off'}"></span>${h.online ? T('在线', 'Online') : T('配置中', 'Setting up')}</dd>
-     <dt>${T('到期日', 'Expires')}</dt><dd>${fdate(h.expiry)}</dd><dt>${T('机房', 'Location')}</dt><dd>${T('马来西亚', 'Malaysia')}</dd></dl></div>
-     <div class="minis"><div class="mini"><b class="num">${S.hosts.length}</b><span>${T('台工作台', 'workstations')}</span></div><div class="mini"><b class="num">${Math.round(month)}</b><span>${T('近 30 天使用小时', 'hours, last 30 days')}</span></div><div class="mini"><b class="num">${(u.light + u.flag + u.local).toLocaleString('en-US')}</b><span>${T('AI 调用次数', 'AI requests')}</span></div></div>` : `<div class="empty">${T('还没有工作台', 'No workstations yet')}</div>`}
-   </div>
-   <div class="card"><h2>${T('最近订单', 'Recent orders')}</h2><table><tbody>${[...S.orders].reverse().slice(0, 5).map(o => `<tr><td class="num">${o.no}<br><span class="note">${fdate(o.date)}</span></td><td class="r num">${RMB(o.amount)}<br>${stTag(o.status)}</td></tr>`).join('')}</tbody></table>
-    <div class="acts" style="justify-content:flex-start"><a class="btn sm pri" href="#order">${T('订购新工作台', 'Order a workstation')}</a><a class="btn sm" href="#orders">${T('全部订单', 'All orders')}</a></div></div>
+     <dt>${T('到期日', 'Expires')}</dt><dd>${fdate(h.expiry)}</dd></dl></div>` : `<h2>${T('我的工作台', 'My workstations')}</h2><div class="empty">${T('还没有工作台。提交订购并付款后，我们会通过电邮发送开通和连接方式。', 'No workstations yet. After you order and pay, we email your setup and access details.')}</div>`}
+    <div class="acts" style="justify-content:flex-start"><a class="btn sm pri" href="#order">${T('订购套餐', 'Order a plan')}</a><a class="btn sm" href="mailto:327751535@qq.com">${T('联系我们', 'Contact us')}</a></div></div>
   </div>`;
 };
 const stTag = s => s === 'paid' ? `<span class="st paid">${T('已付款', 'Paid')}</span>` : s === 'pending' ? `<span class="st pending">${T('待付款', 'Awaiting payment')}</span>` : `<span class="st void">${T('已取消', 'Cancelled')}</span>`;
 
 let sel = { plan: 'pro', months: 1 };
-V.services = () => top('企业智能体', 'AI for business', false) + `
+V.services = () => top('企业智能体', 'AI for business') + `
   <section class="biz-hero">
    <span class="biz-kicker">${T('澄构 · 企业 AI 落地', 'CENGKO · AI implementation')}</span>
    <h2>${T('把重复业务交给 AI，<br>关键决定仍由员工把关。', 'Let AI handle repetitive work.<br>Keep people in control of decisions.')}</h2>
@@ -340,26 +315,19 @@ V.order = () => top('订购套餐', 'Order a plan') + `
   </form><p class="note" style="margin:12px 0 0">${T('目前购买配置排队中：付款成功后约 1–7 天完成设备配置，完成后通过电邮发送连接方式。', 'Setup is currently queued: your machine is ready about 1–7 days after payment, and access details are sent by email.')}</p></div>
   <div class="card sum" id="sum"></div></div>${RULES()}`;
 const drawSum = () => { const p = PLANS[sel.plan], base = p.m * sel.months, tot = price(sel.plan, sel.months), start = $('oStart')?.value || iso(addDays(today(), 1));
-  $('sum').innerHTML = `<h2>${T('订单摘要', 'Summary')}</h2><div class="line"><span>${T(p.z, p.e)}</span><span class="num">${RMB(p.m)} × ${sel.months}</span></div>${tot < base ? discLine(sel.months, base - tot) : ''}<div class="line"><span>${T('使用期限', 'Service period')}</span><span>${fdate(start)} – ${fdate(iso(addMonths(parse(start), sel.months)))}</span></div><div class="line tot"><span>${T('应付', 'Total')}</span><b>${RMB(tot)}</b></div><p class="queue">${T('配置排队中 · 付款后约 1–7 天可用', 'Setup queue · ready about 1–7 days after payment')}</p><p class="note">${T('套餐价已含对应的 Claude 订阅；API 按量调用、税费与定制开发另计。', 'Includes the matching Claude subscription; API usage, tax and custom development are extra.')}</p><button type="button" class="btn pri" style="width:100%" id="goPay">${T('确认下单并付款', 'Place order and pay')}</button>`; };
+  $('sum').innerHTML = `<h2>${T('订单摘要', 'Summary')}</h2><div class="line"><span>${T(p.z, p.e)}</span><span class="num">${RMB(p.m)} × ${sel.months}</span></div>${tot < base ? discLine(sel.months, base - tot) : ''}<div class="line"><span>${T('使用期限', 'Service period')}</span><span>${fdate(start)} – ${fdate(iso(addMonths(parse(start), sel.months)))}</span></div><div class="line tot"><span>${T('应付', 'Total')}</span><b>${RMB(tot)}</b></div><p class="queue">${T('配置排队中 · 付款后约 1–7 天可用', 'Setup queue · ready about 1–7 days after payment')}</p><p class="note">${T('套餐价已含对应的 Claude 订阅；API 按量调用、税费与定制开发另计。', 'Includes the matching Claude subscription; API usage, tax and custom development are extra.')}</p><button type="button" class="btn pri" style="width:100%" id="goPay">${T('提交订购', 'Submit order')}</button>`; };
 
 V.hosts = () => top('我的工作台', 'My workstations') + banner() + (S.hosts.length ? '' : noHost()) + `<div class="hosts">${S.hosts.map(h => { const d = daysLeft(h.expiry), w = d <= 7; return `<div class="card host"><header><div><b>${h.id}</b><div class="note">${T(PLANS[h.plan].z, PLANS[h.plan].e)} · ${T('马来西亚机房', 'Malaysia')}</div></div><span><span class="dot${h.online ? '' : ' off'}"></span>${h.online ? T('在线', 'Online') : T('配置中', 'Setting up')}</span></header>
   <dl class="kv"><dt>${T('开通', 'Started')}</dt><dd>${fdate(h.start)}</dd><dt>${T('到期', 'Expires')}</dt><dd style="color:${w ? 'var(--warm)' : 'inherit'}">${fdate(h.expiry)} · <span class="num">${d}</span>${T(' 天', 'd')}</dd><dt>${T('存储', 'Storage')}</dt><dd class="num">${h.storage} / ${h.storageMax} GB</dd></dl>
   <div class="bar${h.storage / h.storageMax > .8 ? ' w' : ''}"><i style="width:${Math.round(h.storage / h.storageMax * 100)}%"></i></div>
-  <div class="code">${T('远程连接：用我们发给你的连接程序登录', 'Remote access: sign in with the connection app we send you')}<br>${T('主机名', 'Host')}: ${h.id.toLowerCase()}.demo</div>
+  <div class="code">${T('远程连接：用我们通过电邮发给你的连接方式登录', 'Remote access: use the connection details we email you')}</div>
   <div class="acts"><a class="btn sm" href="#usage" data-host="${h.id}">${T('使用情况', 'Usage')}</a><a class="btn sm ${w ? 'pri' : ''}" href="#renew" data-host="${h.id}">${T('续费', 'Renew')}</a></div></div>`; }).join('')}</div>`;
 
-let uHost = null;
-V.usage = () => { if (!S.hosts.length) return top('使用情况', 'Usage') + noHost(); const h = S.hosts.find(x => x.id === uHost) || S.hosts[0]; uHost = h.id; const u = usage(h.id), mx = Math.max(...u.days), tot = u.light + u.flag + u.local, sum30 = u.days.reduce((a, b) => a + b, 0);
-  const M = [['#eb6418', '轻量模型', 'Light models', u.light], ['#e11d48', '旗舰模型', 'Flagship models', u.flag], ['#2563eb', '本地模型', 'Local model', u.local]];
-  return top('使用情况', 'Usage') + `<div class="seg" role="group" style="margin-bottom:14px">${S.hosts.map(x => `<button type="button" data-uhost="${x.id}" aria-pressed="${x.id === h.id}" class="num">${x.id}</button>`).join('')}</div>
-  <div class="card"><h2>${T(`近 30 天每天使用小时 · 合计 ${Math.round(sum30)} 小时`, `Hours used per day, last 30 days · ${Math.round(sum30)} h total`)}</h2><div class="chart" id="chart">${u.days.map((v, i) => `<div class="b" data-v="${v}h" style="height:0" data-h="${v / mx * 100}"></div>`).join('')}</div><div class="axis"><span>${fdate(iso(addDays(today(), -29)))}</span><span>${fdate(iso(today()))}</span></div></div>
-  <div class="grid2" style="margin-top:16px"><div class="card"><h2>${T(`AI 调用 · 本月 ${tot.toLocaleString('en-US')} 次`, `AI requests · ${tot.toLocaleString('en-US')} this month`)}</h2><div class="rows">${M.map(m => `<div class="row"><span>${T(m[1], m[2])}</span><div class="t"><i style="width:${m[3] / tot * 100}%;background:${m[0]}"></i></div><span class="num" style="text-align:right">${m[3].toLocaleString('en-US')}</span></div>`).join('')}</div><p class="note" style="margin:12px 0 0">${T('简单任务自动交给轻量模型，所以大部分调用成本很低。', 'Simple tasks go to light models automatically, so most requests cost little.')}</p></div>
-  <div class="card"><h2>${T('其他', 'Other')}</h2><dl class="kv"><dt>${T('远程连接次数', 'Remote sessions')}</dt><dd class="num">${u.sessions}</dd><dt>${T('存储空间', 'Storage')}</dt><dd class="num">${h.storage} / ${h.storageMax} GB</dd><dt>${T('本月支持工单', 'Support tickets')}</dt><dd class="num">${u.tickets}</dd><dt>${T('到期日', 'Expires')}</dt><dd>${fdate(h.expiry)}</dd></dl><div class="bar"><i style="width:${Math.round(h.storage / h.storageMax * 100)}%"></i></div></div></div>`; };
+V.usage = () => top('使用情况', 'Usage') + (S.hosts.length ? `<div class="card empty">${T('使用情况统计还在准备中。需要用量报告请联系我们。', 'Usage reports are not online yet. Contact us if you need one.')}</div>` : noHost());
 
-V.orders = () => top('订单与发票', 'Orders & invoices') + `<div class="card"><table class="stack"><thead><tr><th>${T('订单号', 'Order no.')}</th><th>${T('日期', 'Date')}</th><th>${T('内容', 'Item')}</th><th class="r">${T('金额', 'Amount')}</th><th>${T('状态', 'Status')}</th><th></th></tr></thead><tbody>${[...S.orders].reverse().map(o => `<tr>
+V.orders = () => top('订单与发票', 'Orders & invoices') + (S.orders.length ? `<div class="card"><table class="stack"><thead><tr><th>${T('订单号', 'Order no.')}</th><th>${T('日期', 'Date')}</th><th>${T('内容', 'Item')}</th><th class="r">${T('金额', 'Amount')}</th><th>${T('状态', 'Status')}</th></tr></thead><tbody>${[...S.orders].reverse().map(o => `<tr>
   <td class="num" data-l="${L('订单号', 'Order no.')}">${o.no}</td><td data-l="${L('日期', 'Date')}">${fdate(o.date)}</td><td data-l="${L('内容', 'Item')}">${T(PLANS[o.plan].z, PLANS[o.plan].e)} · ${o.months}${T(' 个月', ' mo')} · ${o.kind === 'renew' ? T('续费', 'Renewal') : T('新开', 'New')} <span class="num note">${o.host}</span></td>
-  <td class="r num" data-l="${L('金额', 'Amount')}">${RMB(o.amount)}</td><td data-l="${L('状态', 'Status')}">${stTag(o.status)}</td>
-  <td class="r">${o.status === 'pending' ? `<button type="button" class="btn sm pri" data-repay="${o.no}">${T('继续付款', 'Pay now')}</button>` : o.status === 'paid' ? `<button type="button" class="btn sm" data-inv="${o.no}">${T('查看发票', 'Invoice')}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  <td class="r num" data-l="${L('金额', 'Amount')}">${RMB(o.amount)}</td><td data-l="${L('状态', 'Status')}">${stTag(o.status)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="card empty">${T('还没有订单。目前订单通过电邮确认，付款单和发票也会通过电邮发给你。', 'No orders yet. Orders are confirmed by email for now, and payment requests and invoices are emailed to you.')} <a href="#order">${T('去订购', 'Order a plan')}</a></div>`);
 const L = (z, e) => document.documentElement.classList.contains('en') ? e : z;
 
 let rHost = null, rMonths = 1;
@@ -368,47 +336,36 @@ V.renew = () => { if (!S.hosts.length) return top('续费', 'Renew') + noHost();
   return top('续费', 'Renew') + banner() + `<div class="grid2"><div class="card"><h2>${T('选择工作台', 'Choose workstation')}</h2><div class="seg" role="group">${S.hosts.map(x => `<button type="button" class="num" data-rhost="${x.id}" aria-pressed="${x.id === h.id}">${x.id}</button>`).join('')}</div>
   <h2 style="margin-top:20px">${T('续多久', 'Renew for')}</h2><div class="seg" role="group">${CYCLES.map(m => `<button type="button" data-rmonths="${m}" aria-pressed="${m === rMonths}">${m}${T(' 个月', ' mo')}${DISC[m][1] ? `<em>${T(DISC[m][1], DISC[m][2])}</em>` : ''}</button>`).join('')}</div>
   <div class="hostHero" style="margin-top:20px">${ring(h)}<dl class="kv"><dt>${T('现在到期', 'Now expires')}</dt><dd>${fdate(h.expiry)}</dd><dt>${T('续费后到期', 'After renewal')}</dt><dd style="color:var(--teal);font-weight:700">${fdate(iso(to))}</dd><dt>${T('套餐', 'Plan')}</dt><dd>${T(PLANS[h.plan].z, PLANS[h.plan].e)}</dd></dl></div></div>
-  <div class="card sum"><h2>${T('续费摘要', 'Renewal summary')}</h2><div class="line"><span class="num">${h.id}</span><span class="num">${RMB(PLANS[h.plan].m)} × ${rMonths}</span></div>${discLine(rMonths, PLANS[h.plan].m * rMonths - tot)}<div class="line tot"><span>${T('应付', 'Total')}</span><b>${RMB(tot)}</b></div><button type="button" class="btn pri" style="width:100%;margin-top:10px" id="goRenew">${T('确认续费并付款', 'Renew and pay')}</button><p class="note">${T('续费从原到期日接着算，不会浪费剩余天数。', 'Renewal starts from the current expiry date, so no days are lost.')}</p></div></div>`; };
+  <div class="card sum"><h2>${T('续费摘要', 'Renewal summary')}</h2><div class="line"><span class="num">${h.id}</span><span class="num">${RMB(PLANS[h.plan].m)} × ${rMonths}</span></div>${discLine(rMonths, PLANS[h.plan].m * rMonths - tot)}<div class="line tot"><span>${T('应付', 'Total')}</span><b>${RMB(tot)}</b></div><button type="button" class="btn pri" style="width:100%;margin-top:10px" id="goRenew">${T('提交续费', 'Submit renewal')}</button><p class="note">${T('续费从原到期日接着算，不会浪费剩余天数。', 'Renewal starts from the current expiry date, so no days are lost.')}</p></div></div>`; };
 
-/* payment (demo gateway) */
-let pending = null;
-const openPay = o => { pending = o;
-  $('payIn').innerHTML = `<h3>${T('付款', 'Payment')}</h3><p class="note">${T(`订单 ${o.no}`, `Order ${o.no}`)}</p><div class="gw"><span class="note">${T('应付金额', 'Amount due')}</span><b>${RMB(o.amount)}</b><span class="sample">${T('演示：不会收款', 'Demo: no charge')}</span></div><p class="note">${T('正式上线后，这里会跳转到付款平台的官方页面，用 DuitNow、FPX 网银或银行卡付款；卡号不会经过本网站。', 'When live, this opens the payment provider\'s own page for DuitNow, FPX or card. Card numbers never pass through this site.')}</p><div class="acts"><button type="button" class="btn" value="cancel" id="payLater">${T('稍后付款', 'Pay later')}</button><button type="button" class="btn pri" id="payOk">${T('模拟付款成功', 'Simulate success')}</button></div>`;
-  $('pay').showModal(); };
+/* order request: online payment is not live yet, so the order is sent to us by email */
+const MAILTO = '327751535@qq.com';
+const openRequest = o => { const p = PLANS[o.plan];
+  const body = [`公司 Company: ${S.company}`, `联系人 Contact: ${S.contact}`, `电邮 Email: ${S.user?.mail || ''}`, `${o.kind === 'renew' ? '续费 Renewal' : '新订购 New order'}: ${p.z} ${p.e}${o.host ? ' · ' + o.host : ''}`, `期限 Term: ${o.months} 个月 months${o.start ? ` · 开始 start ${o.start}` : ''}`, `页面标价 Price shown: ${RMB(o.amount)}${p.from ? ' 起 from' : ''}`].join('\n');
+  const href = `mailto:${MAILTO}?subject=${encodeURIComponent((o.kind === 'renew' ? '续费 ' : '订购 ') + p.z + ' × ' + o.months)}&body=${encodeURIComponent(body)}`;
+  $('reqIn').innerHTML = `<h3>${o.kind === 'renew' ? T('提交续费', 'Submit renewal') : T('提交订购', 'Submit order')}</h3><div class="gw"><span class="note">${T(p.z, p.e)} · ${o.months}${T(' 个月', ' mo')}</span><b>${RMB(o.amount)}${p.from ? T(' 起', '+') : ''}</b></div><p class="note">${T('网上付款还没开通。点「用电邮提交」会打开你的邮件程序，订购内容已经填好，发出即可。我们收到后会用电邮回复付款方式和开通安排；付款前不会收取任何费用。', 'Online payment is not live yet. "Send by email" opens your email app with the order filled in; just send it. We reply by email with how to pay and when your setup starts. Nothing is charged before you pay.')}</p><p class="note">${T(`没有邮件程序？请直接写信到 ${MAILTO}。`, `No email app? Write to ${MAILTO}.`)}</p><div class="acts"><button type="button" class="btn" id="reqClose">${T('取消', 'Cancel')}</button><a class="btn pri" href="${href}" id="reqSend">${T('用电邮提交', 'Send by email')}</a></div>`;
+  $('req').showModal(); };
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return;
-  if (b.id === 'payLater') { $('pay').close(); toast(T('订单已保存为待付款', 'Order saved as awaiting payment')); go('orders'); return; }
-  if (b.id === 'payOk') { const o = pending; o.status = 'paid';
-    if (o.kind === 'renew') { const h = S.hosts.find(x => x.id === o.host), from = daysLeft(h.expiry) < 0 ? today() : parse(h.expiry); h.expiry = iso(addMonths(from, o.months)); }
-    else { S.hosts.push({ id: o.host, plan: o.plan, start: o.start, expiry: iso(addMonths(parse(o.start), o.months)), online: false, storage: 0, storageMax: o.plan === 'std' ? 256 : 512 }); }
-    save(); $('pay').close(); toast(T('付款成功，已更新使用期限', 'Paid. Service period updated')); go(o.kind === 'renew' ? 'hosts' : 'overview'); return; }
-  if (b.dataset.repay) { openPay(S.orders.find(o => o.no === b.dataset.repay)); return; }
-  if (b.dataset.inv) { invoice(S.orders.find(o => o.no === b.dataset.inv)); return; }
-  if (b.id === 'invClose') { $('inv').close(); return; }
+  if (b.id === 'reqClose') { $('req').close(); return; }
+  if (b.id === 'reqSend') { setTimeout(() => $('req').close(), 300); toast(T('已打开邮件，发出后我们会回复你', 'Email opened. We will reply once you send it')); return; }
   if (b.dataset.months) { sel.months = +b.dataset.months; render(); return; }
   if (b.dataset.plan) { sel.plan = b.dataset.plan; render(); return; }
-  if (b.dataset.uhost) { uHost = b.dataset.uhost; render(); return; }
   if (b.dataset.rhost) { rHost = b.dataset.rhost; render(); return; }
   if (b.dataset.rmonths) { rMonths = +b.dataset.rmonths; render(); return; }
-  if (b.tagName === 'A' && b.dataset.host) { rHost = uHost = b.dataset.host; }
+  if (b.tagName === 'A' && b.dataset.host) { rHost = b.dataset.host; }
   if (b.id === 'goPay') { const f = $('of'); if (!f.reportValidity()) return;
-    if (!S.user) { after = 'pay'; openAuth('register', { co: $('oCo').value.trim(), name: $('oName').value.trim(), mail: $('oMail').value.trim() }); toast(T('付款前请先注册或登录', 'Please register or sign in before paying')); return; } S.company = $('oCo').value.trim(); S.contact = $('oName').value.trim();
-    const n = S.orders.length + 1, id = 'KL-MM-0' + (200 + n), d = today();
-    const o = { no: `AI-${iso(d).replace(/-/g, '')}-${String(30 + n).padStart(3, '0')}`, date: iso(d), host: id, plan: sel.plan, months: sel.months, amount: price(sel.plan, sel.months), status: 'pending', kind: 'new', start: $('oStart').value || iso(addDays(d, 1)) };
-    S.orders.push(o); save(); openPay(o); return; }
-  if (b.id === 'goRenew') { const h = S.hosts.find(x => x.id === rHost), n = S.orders.length + 1, d = today();
-    const o = { no: `AI-${iso(d).replace(/-/g, '')}-${String(30 + n).padStart(3, '0')}`, date: iso(d), host: h.id, plan: h.plan, months: rMonths, amount: price(h.plan, rMonths), status: 'pending', kind: 'renew' };
-    S.orders.push(o); save(); openPay(o); return; }
-  if (b.id === 'reset') { SB?.auth.signOut(); S = guest(); save(); toast(T('已清空演示数据', 'Demo data cleared')); go('order'); return; }
+    if (!S.user) { after = 'pay'; openAuth('register', { co: $('oCo').value.trim(), name: $('oName').value.trim(), mail: $('oMail').value.trim() }); toast(T('提交订购前请先注册或登录', 'Please register or sign in before ordering')); return; } S.company = $('oCo').value.trim(); S.contact = $('oName').value.trim();
+    save(); openRequest({ plan: sel.plan, months: sel.months, amount: price(sel.plan, sel.months), kind: 'new', start: $('oStart').value || iso(addDays(today(), 1)) }); return; }
+  if (b.id === 'goRenew') { const h = S.hosts.find(x => x.id === rHost); openRequest({ host: h.id, plan: h.plan, months: rMonths, amount: price(h.plan, rMonths), kind: 'renew' }); return; }
   if (b.id === 'logout') { SB?.auth.signOut(); S = guest(); save(); toast(T('已退出', 'Signed out')); go('order'); return; }
-  if (b.dataset.ask) { if (!S.user) { after = null; openAuth('register'); toast(T('预约前请先注册或登录', 'Please register or sign in first')); return; } toast(T(`已收到「${b.dataset.ask}」咨询，我们会在 1 个工作日内通过电邮联系你（演示）`, 'Enquiry received. We will contact you by email within one working day (demo)')); return; }
   if (b.dataset.auth) { after = null; openAuth(b.dataset.auth); return; }
   if (b.dataset.atab) { openAuth(b.dataset.atab, readAuth()); return; }
   if (b.id === 'sendCode') { sendCode(b); return; }
   if (b.id === 'authCancel') { $('auth').close(); return; }
 });
 document.addEventListener('input', e => { if (e.target.id === 'oStart') drawSum(); });
-/* auth (demo): register or sign in with a one-time code */
+/* auth: register or sign in with a one-time code emailed by Supabase */
 let after = null;
 const readAuth = () => ({ co: $('aCo')?.value || '', name: $('aName')?.value || '', mail: $('aMail')?.value || '', id: $('aId')?.value || '' });
 const openAuth = (mode, v = {}) => { const reg = mode === 'register';
@@ -449,17 +406,16 @@ const verifyCode = async reg => { const token = $('aCode').value.trim(), email =
   await loadUser(data.session);
   $('auth').close(); toast(reg ? T('注册成功，已登录', 'Registered and signed in') : T('已登录', 'Signed in'));
   if (after === 'pay') { after = null; go('order'); setTimeout(() => $('goPay')?.click(), 50); } else go(reg ? 'order' : 'overview'); };
-/* signed-in user comes from Supabase; hosts and orders stay in this browser until payment goes live */
+/* signed-in user and company details come from Supabase */
 const loadUser = async session => { const u = session?.user; if (!u) return;
   const { data } = await SB.from('customers').select('company, contact').eq('id', u.id).maybeSingle();
   const same = S.user?.mail === u.email;
   S = { ...(same ? S : guest()), user: { mail: u.email, id: u.id }, company: data?.company || (same ? S.company : ''), contact: data?.contact || (same ? S.contact : '') }; save(); };
-const invoice = o => { $('invIn').innerHTML = `<h3>${T('发票', 'Invoice')} <span class="num">${o.no}</span></h3><span class="sample">${T('示例', 'Sample')}</span><dl class="kv" style="margin-top:14px"><dt>${T('开票方', 'Issued by')}</dt><dd>澄构 CENGKO</dd><dt>${T('客户', 'Bill to')}</dt><dd>${esc(S.company)}</dd><dt>${T('日期', 'Date')}</dt><dd>${fdate(o.date)}</dd><dt>${T('内容', 'Item')}</dt><dd>${T(PLANS[o.plan].z, PLANS[o.plan].e)} × ${o.months}${T(' 个月', ' mo')}</dd><dt>${T('工作台', 'Workstation')}</dt><dd class="num">${o.host}</dd><dt>${T('金额', 'Amount')}</dt><dd class="num" style="font-weight:700;color:var(--teal)">${RMB(o.amount)}</dd><dt>${T('状态', 'Status')}</dt><dd>${stTag(o.status)}</dd></dl><p class="note" style="margin-top:12px">${T('正式版会附公司注册资料与税务编号，并可下载 PDF。', 'The live version adds company registration and tax details, with PDF download.')}</p><div class="acts"><button type="button" class="btn pri" id="invClose">${T('关闭', 'Close')}</button></div>`; $('inv').showModal(); };
 
 /* router */
 const go = id => { if (location.hash !== '#' + id) location.hash = id; else render(); };
 const render = () => { const id = PAGES.some(p => p[0] === location.hash.slice(1)) ? location.hash.slice(1) : (S.user ? 'overview' : 'order'); const pg = PAGES.find(p => p[0] === id);
-  drawNav(id); $('main').innerHTML = (!S.user && NEED.includes(id) ? gate(pg[1], pg[2]) : V[id]()) + (id === 'services' ? `<p class="note" style="margin-top:20px">${T('以上为人民币参考价格，正式范围以书面方案与合同为准。当前网站不在线收款，请通过邮件联系确认项目。', 'Prices are indicative in CNY; final scope is confirmed in a written proposal and contract. This site does not collect payments online. Contact us by email to discuss a project.')}</p>` : `<p class="note" style="margin-top:28px">${T('这是订购与服务的样板：登录和付款都是演示，不会收款。', 'Prototype of ordering and service: demo sign-in and payments, no charges.')} <button type="button" class="btn sm" id="reset" style="margin-left:8px">${T('清空演示数据', 'Clear demo data')}</button></p>`);
+  drawNav(id); $('main').innerHTML = (!S.user && NEED.includes(id) ? gate(pg[1], pg[2]) : V[id]()) + (id === 'services' ? `<p class="note" style="margin-top:20px">${T('以上为人民币参考价格，正式范围以书面方案与合同为准。当前网站不在线收款，请通过邮件联系确认项目。', 'Prices are indicative in CNY; final scope is confirmed in a written proposal and contract. This site does not collect payments online. Contact us by email to discuss a project.')}</p>` : `<p class="note" style="margin-top:28px">${T('网上付款还没开通：提交订购后，我们会通过电邮回复付款方式。', 'Online payment is not live yet: after you submit an order, we reply by email with how to pay.')}</p>`);
   if (id === 'order') drawSum();
   if (id === 'usage') requestAnimationFrame(() => document.querySelectorAll('#chart .b').forEach(b => b.style.height = b.dataset.h + '%'));
   window.scrollTo(0, 0); };
