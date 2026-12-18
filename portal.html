@@ -126,6 +126,7 @@ dialog h3{margin:0 0 6px;font-size:20px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--teal);color:#ffffff;font-weight:700;padding:12px 18px;border-radius:12px;transition:all .3s;z-index:50}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .tabs2{display:flex;gap:6px;margin:6px 0 14px}.tabs2 button{flex:1;min-height:42px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--mute);font:inherit;font-weight:700;cursor:pointer}.tabs2 button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:#eb641812}
+[hidden]{display:none!important}.acct{display:grid;gap:6px;font-size:14px;color:#3c4a5e}.acct .tabs2{margin:0}
 .af{display:grid;gap:12px}.af .codeRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px}.chk input{width:18px;min-height:18px;margin-top:2px}
 .gate{max-width:520px;margin:30px auto;text-align:center;padding:30px}
 .svc{margin-bottom:16px}.svcs{display:grid;gap:0}.sv{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.sv b{font-size:16px}.sv p{margin:4px 0 0;color:var(--mute);font-size:14px}.sv .pr{font-weight:700;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -243,7 +244,13 @@ const soon = () => S.hosts.filter(h => daysLeft(h.expiry) <= 7);
 const drawNav = cur => { const pend = S.orders.filter(o => o.status === 'pending').length;
   $('nav').innerHTML = PAGES.map(([id, z, e]) => `<a class="nv${id === cur ? ' on' : ''}" href="#${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${T(z, e)}${id === 'renew' && soon().length ? `<span class="bd">${soon().length}</span>` : ''}${id === 'orders' && pend ? `<span class="bd">${pend}</span>` : ''}</a>`).join(''); };
 
-const top = (z, e) => `<div class="topbar"><h1>${T(z, e)}</h1><div class="who">${S.user ? `<span class="nm">${esc(S.company)}</span><span class="avatar">${esc((S.company || '?')[0])}</span><button type="button" class="btn sm" id="logout">${T('退出', 'Sign out')}</button>` : `<button type="button" class="btn sm" data-auth="login">${T('登录', 'Sign in')}</button><button type="button" class="btn sm pri" data-auth="register">${T('注册', 'Register')}</button>`}</div></div>`;
+const top = (z, e) => `<div class="topbar"><h1>${T(z, e)}</h1><div class="who">${S.user ? `<span class="nm">${esc(dname())}</span><span class="avatar">${esc((dname() || '?')[0].toUpperCase())}</span><button type="button" class="btn sm" id="logout">${T('退出', 'Sign out')}</button>` : `<button type="button" class="btn sm" data-auth="login">${T('登录', 'Sign in')}</button><button type="button" class="btn sm pri" data-auth="register">${T('注册', 'Register')}</button>`}</div></div>`;
+const acctSeg = (f, type) => `<div class="acct"${f === 'o' ? ' style="grid-column:1/-1"' : ''}><span>${T('身份', 'Account type')}</span><div class="tabs2" role="group">${[['person', '个人', 'Individual'], ['company', '公司', 'Company']].map(([k, z, e]) => `<button type="button" data-atype="${k}" data-f="${f}" aria-pressed="${type === k}">${T(z, e)}</button>`).join('')}</div></div>`;
+const coField = (f, type, val, extra = '') => `<label id="${f}CoWrap"${type === 'company' ? '' : ' hidden'}${f === 'o' ? ' style="grid-column:1/-1"' : ''}>${T('公司名称', 'Company name')}<input id="${f}Co"${type === 'company' ? ' required' : ''}${extra} value="${esc(val)}"></label>`;
+const getType = f => document.querySelector(`[data-f="${f}"][aria-pressed="true"]`)?.dataset.atype || 'person';
+const setType = (f, type) => { document.querySelectorAll(`[data-f="${f}"]`).forEach(x => x.setAttribute('aria-pressed', x.dataset.atype === type)); const w = $(f + 'CoWrap'), i = $(f + 'Co'); if (w) w.hidden = type !== 'company'; if (i) { i.required = type === 'company'; if (type === 'company') i.focus(); } };
+const coVal = f => getType(f) === 'company' ? ($(f + 'Co')?.value.trim() || '') : '';
+const dname = () => S.company || S.contact || S.user?.mail || '';
 const NEED = ['overview', 'hosts', 'usage', 'orders', 'renew'];
 const gate = (z, e) => top(z, e) + `<div class="card gate"><h2>${T('请先登录', 'Please sign in')}</h2><p class="note">${T('登录后可查看工作台、使用期限、使用情况、订单与发票，以及续费。还没有账号？注册只需一分钟。', 'Sign in to see your workstations, service period, usage, orders and renewals. No account yet? Registering takes a minute.')}</p><div class="acts" style="justify-content:center"><button type="button" class="btn" data-auth="login">${T('登录', 'Sign in')}</button><button type="button" class="btn pri" data-auth="register">${T('注册新账号', 'Create an account')}</button></div><p class="note"><a href="#order">${T('先看看套餐和价格 →', 'Browse plans and prices →')}</a></p></div>`;
 const noHost = () => `<div class="card empty">${T('还没有工作台。', 'No workstations yet.')} <a href="#order">${T('去订购', 'Order one')}</a></div>`;
@@ -258,7 +265,7 @@ V.overview = () => {
   const h = [...S.hosts].sort((a, b) => daysLeft(a.expiry) - daysLeft(b.expiry))[0];
   return top('总览', 'Overview') + banner() + `<div class="grid2">
    <div class="card"><h2>${T('我的账号', 'My account')}</h2><dl class="kv">
-     <dt>${T('公司', 'Company')}</dt><dd>${esc(S.company) || '—'}</dd><dt>${T('联系人', 'Contact')}</dt><dd>${esc(S.contact) || '—'}</dd><dt>${T('电邮', 'Email')}</dt><dd>${esc(S.user?.mail)}</dd></dl></div>
+     ${S.company ? `<dt>${T('公司', 'Company')}</dt><dd>${esc(S.company)}</dd>` : ''}<dt>${T('联系人', 'Contact')}</dt><dd>${esc(S.contact) || '—'}</dd><dt>${T('电邮', 'Email')}</dt><dd>${esc(S.user?.mail)}</dd></dl></div>
    <div class="card">${h ? `<h2>${T('最快到期的工作台', 'Next to expire')}</h2><div class="hostHero">${ring(h)}<dl class="kv">
      <dt>${T('编号', 'ID')}</dt><dd class="num">${h.id}</dd><dt>${T('套餐', 'Plan')}</dt><dd>${T(PLANS[h.plan].z, PLANS[h.plan].e)}</dd>
      <dt>${T('到期日', 'Expires')}</dt><dd>${fdate(h.expiry)}</dd></dl></div>` : `<h2>${T('我的工作台', 'My workstations')}</h2><div class="empty">${T('还没有工作台。提交订购并付款后，我们会通过电邮发送开通和连接方式。', 'No workstations yet. After you order and pay, we email your setup and access details.')}</div>`}
@@ -308,7 +315,7 @@ V.order = () => top('订购套餐', 'Order a plan') + `
   <div class="seg" role="group" aria-label="cycle">${CYCLES.map(m => `<button type="button" data-months="${m}" aria-pressed="${sel.months === m}">${T(m + ' 个月', m + (m > 1 ? ' months' : ' month'))}${DISC[m][1] ? `<em>${T(DISC[m][1], DISC[m][2])}</em>` : ''}</button>`).join('')}</div>
   <div class="plans">${Object.entries(PLANS).map(([k, p]) => `<button type="button" class="plan" data-plan="${k}" aria-pressed="${sel.plan === k}"><b>${T(p.z, p.e)}</b><span class="note">${T(p.dz, p.de)}</span>${sel.months === 1 ? `<span class="p num">${RMB(p.m)}${p.from ? T(' 起', '+') : ''}<small>${T(' /月', ' /mo')}</small></span>` : `<span class="p num">${RMB(price(k, sel.months))}${p.from ? T(' 起', '+') : ''}<small>${T(` / ${sel.months} 个月`, ` / ${sel.months} mo`)}</small></span><span class="avg">${T('月均', 'Avg.')} ${RMB(Math.round(price(k, sel.months) / sel.months))}${T(' · 原价 ', ' · was ')}<s>${RMB(p.m)}</s></span>`}<ul>${p.fz.map((f, i) => `<li>${T(f, p.fe[i])}</li>`).join('')}</ul></button>`).join('')}</div>
   <div class="checkout"><div class="card"><h2>${T('下单资料', 'Order details')}</h2><form id="of" class="form" autocomplete="on">
-   <label>${T('公司名称', 'Company name')}<input id="oCo" required value="${esc(S.company)}"></label>
+   ${acctSeg('o', S.company ? 'company' : 'person')}${coField('o', S.company ? 'company' : 'person', S.company)}
    <label>${T('联系人', 'Contact person')}<input id="oName" required value="${esc(S.contact)}"></label>
    <label>${T('电邮', 'Email')}<input id="oMail" type="email" required placeholder="name@company.com" value="${esc(S.user?.mail || '')}"></label>
    <label style="grid-column:1/-1">${T('开始日期', 'Start date')}<input id="oStart" type="date" value="${iso(addDays(today(), 1))}" min="${iso(today())}"></label>
@@ -341,7 +348,7 @@ V.renew = () => { if (!S.hosts.length) return top('续费', 'Renew') + noHost();
 /* order request: online payment is not live yet, so the order is sent to us by email */
 const MAILTO = '327751535@qq.com';
 const openRequest = o => { const p = PLANS[o.plan];
-  const body = [`公司 Company: ${S.company}`, `联系人 Contact: ${S.contact}`, `电邮 Email: ${S.user?.mail || ''}`, `${o.kind === 'renew' ? '续费 Renewal' : '新订购 New order'}: ${p.z} ${p.e}${o.host ? ' · ' + o.host : ''}`, `期限 Term: ${o.months} 个月 months${o.start ? ` · 开始 start ${o.start}` : ''}`, `页面标价 Price shown: ${RMB(o.amount)}${p.from ? ' 起 from' : ''}`].join('\n');
+  const body = [S.company ? `公司 Company: ${S.company}` : '', `联系人 Contact: ${S.contact}`, `电邮 Email: ${S.user?.mail || ''}`, `${o.kind === 'renew' ? '续费 Renewal' : '新订购 New order'}: ${p.z} ${p.e}${o.host ? ' · ' + o.host : ''}`, `期限 Term: ${o.months} 个月 months${o.start ? ` · 开始 start ${o.start}` : ''}`, `页面标价 Price shown: ${RMB(o.amount)}${p.from ? ' 起 from' : ''}`].filter(Boolean).join('\n');
   const href = `mailto:${MAILTO}?subject=${encodeURIComponent((o.kind === 'renew' ? '续费 ' : '订购 ') + p.z + ' × ' + o.months)}&body=${encodeURIComponent(body)}`;
   $('reqIn').innerHTML = `<h3>${o.kind === 'renew' ? T('提交续费', 'Submit renewal') : T('提交订购', 'Submit order')}</h3><div class="gw"><span class="note">${T(p.z, p.e)} · ${o.months}${T(' 个月', ' mo')}</span><b>${RMB(o.amount)}${p.from ? T(' 起', '+') : ''}</b></div><p class="note">${T('网上付款还没开通。点「用电邮提交」会打开你的邮件程序，订购内容已经填好，发出即可。我们收到后会用电邮回复付款方式和开通安排；付款前不会收取任何费用。', 'Online payment is not live yet. "Send by email" opens your email app with the order filled in; just send it. We reply by email with how to pay and when your setup starts. Nothing is charged before you pay.')}</p><p class="note">${T(`没有邮件程序？请直接写信到 ${MAILTO}。`, `No email app? Write to ${MAILTO}.`)}</p><div class="acts"><button type="button" class="btn" id="reqClose">${T('取消', 'Cancel')}</button><a class="btn pri" href="${href}" id="reqSend">${T('用电邮提交', 'Send by email')}</a></div>`;
   $('req').showModal(); };
@@ -349,13 +356,14 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return;
   if (b.id === 'reqClose') { $('req').close(); return; }
   if (b.id === 'reqSend') { setTimeout(() => $('req').close(), 300); toast(T('已打开邮件，发出后我们会回复你', 'Email opened. We will reply once you send it')); return; }
+  if (b.dataset.atype) { setType(b.dataset.f, b.dataset.atype); return; }
   if (b.dataset.months) { sel.months = +b.dataset.months; render(); return; }
   if (b.dataset.plan) { sel.plan = b.dataset.plan; render(); return; }
   if (b.dataset.rhost) { rHost = b.dataset.rhost; render(); return; }
   if (b.dataset.rmonths) { rMonths = +b.dataset.rmonths; render(); return; }
   if (b.tagName === 'A' && b.dataset.host) { rHost = b.dataset.host; }
   if (b.id === 'goPay') { const f = $('of'); if (!f.reportValidity()) return;
-    if (!S.user) { after = 'pay'; openAuth('register', { co: $('oCo').value.trim(), name: $('oName').value.trim(), mail: $('oMail').value.trim() }); toast(T('提交订购前请先注册或登录', 'Please register or sign in before ordering')); return; } S.company = $('oCo').value.trim(); S.contact = $('oName').value.trim();
+    if (!S.user) { after = 'pay'; openAuth('register', { type: getType('o'), co: coVal('o'), name: $('oName').value.trim(), mail: $('oMail').value.trim() }); toast(T('提交订购前请先注册或登录', 'Please register or sign in before ordering')); return; } S.company = coVal('o'); S.contact = $('oName').value.trim();
     save(); openRequest({ plan: sel.plan, months: sel.months, amount: price(sel.plan, sel.months), kind: 'new', start: $('oStart').value || iso(addDays(today(), 1)) }); return; }
   if (b.id === 'goRenew') { const h = S.hosts.find(x => x.id === rHost); openRequest({ host: h.id, plan: h.plan, months: rMonths, amount: price(h.plan, rMonths), kind: 'renew' }); return; }
   if (b.id === 'logout') { SB?.auth.signOut(); S = guest(); save(); toast(T('已退出', 'Signed out')); go('order'); return; }
@@ -367,11 +375,11 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.id === 'oStart') drawSum(); });
 /* auth: register or sign in with a one-time code emailed by Supabase */
 let after = null;
-const readAuth = () => ({ co: $('aCo')?.value || '', name: $('aName')?.value || '', mail: $('aMail')?.value || '', id: $('aId')?.value || '' });
+const readAuth = () => ({ type: getType('a'), co: $('aCo')?.value || '', name: $('aName')?.value || '', mail: $('aMail')?.value || '', id: $('aId')?.value || '' });
 const openAuth = (mode, v = {}) => { const reg = mode === 'register';
   $('authIn').innerHTML = `<h3>${reg ? T('注册账号', 'Create an account') : T('登录', 'Sign in')}</h3><div class="tabs2"><button type="button" data-atab="login" aria-pressed="${!reg}">${T('登录', 'Sign in')}</button><button type="button" data-atab="register" aria-pressed="${reg}">${T('注册', 'Register')}</button></div>
   <form id="af" class="af" data-mode="${mode}">${reg ? `
-   <label>${T('公司名称', 'Company name')}<input id="aCo" required autocomplete="organization" value="${esc(v.co)}"></label>
+   ${acctSeg('a', v.type || 'person')}${coField('a', v.type || 'person', v.co, ' autocomplete="organization"')}
    <label>${T('联系人', 'Contact person')}<input id="aName" required autocomplete="name" value="${esc(v.name)}"></label>
    <label>${T('电邮', 'Email')}<input id="aMail" type="email" required autocomplete="email" placeholder="name@company.com" value="${esc(v.mail)}"></label>
    <label class="chk"><input type="checkbox" id="aAgree" required><span>${T('我同意服务条款与隐私政策（PDPA）', 'I agree to the terms of service and privacy policy (PDPA)')}</span></label>` : `
@@ -398,7 +406,7 @@ const sendCode = async b => { const f = $('af'); if (!f.reportValidity()) return
   hint(`验证码已发到 ${esc(authMail())}，请查收邮件（也看看垃圾邮件）`, `Code sent to ${esc(authMail())}. Check your inbox (and spam)`); };
 const verifyCode = async reg => { const token = $('aCode').value.trim(), email = authMail();
   if (!/^\d{6,10}$/.test(token)) { hint('请输入邮件里的验证码（全部数字）', 'Enter the full code from the email', 1); return; }
-  const co = $('aCo')?.value.trim(), name = $('aName')?.value.trim();
+  const co = coVal('a'), name = $('aName')?.value.trim();
   const { data, error } = await SB.auth.verifyOtp({ email, token, type: 'email' });
   if (error || !data.session) { hint('验证码不对或已过期，请重新发送', 'Wrong or expired code. Send a new one', 1); return; }
   if (reg) { const { error: e2 } = await SB.from('customers').upsert({ id: data.user.id, email, company: co, contact: name, updated_at: new Date().toISOString() });
