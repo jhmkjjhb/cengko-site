@@ -175,6 +175,11 @@ body{-webkit-font-smoothing:antialiased}
 /* background: white fading to warm orange at the bottom, faint grid near the bottom */
 body{background:radial-gradient(45% 40% at 15% 100%,#eb64181f,transparent 70%) fixed,radial-gradient(45% 45% at 92% 100%,#ffb35c26,transparent 70%) fixed,linear-gradient(180deg,#f8f9fb 0%,#fff 40%,#fff4ec 85%,#ffe6d3 100%) fixed}
 aside{background:#ffffffd9}
+.gd-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gd-step{padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px}.gd-step b.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;margin-bottom:8px}.gd-step h3{font-size:16px;margin:0 0 6px}.gd-step p{font-size:14px;color:var(--mute);margin:0}
+.gd-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gd-way{padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px}.gd-way small{display:block;color:var(--teal);font-weight:800;letter-spacing:.06em;margin-bottom:6px}.gd-way h3{font-size:17px;margin:0 0 6px}.gd-way p,.gd-way li{font-size:14px;color:#3c4a5e}.gd-way ul,.gd-way ol{padding-left:18px;margin:8px 0 0;display:grid;gap:4px}.gd-way .eg{margin-top:10px;padding:10px 12px;background:#f6f8fa;border-radius:10px;font-size:13px;color:#3c4a5e}
+.gd-trial{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:20px;background:#fff3e8;border:1px solid #f6c9a5;border-radius:16px;margin-bottom:16px}.gd-trial h2{margin:0 0 6px;font-size:20px}.gd-trial p{margin:0;font-size:14px;color:#3c4a5e;max-width:640px}
+.gd-faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.gd-faq summary{cursor:pointer;font-weight:700;font-size:15px}.gd-faq p{font-size:14px;color:#3c4a5e;margin:8px 0 0}
+@media(max-width:760px){.gd-steps,.gd-ways{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -238,8 +243,8 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const toast = html => { const t = $('toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); };
 
 /* nav */
-const ICON = { services: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>', overview: '<path d="M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z"/>', order: '<path d="M6 6h15l-2 9H8zM6 6 5 3H2M9 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1"/>', hosts: '<rect x="3" y="6" width="18" height="10" rx="3"/><path d="M8 20h8"/>', usage: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', orders: '<path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/>', renew: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>' };
-const PAGES = [['overview', '总览', 'Overview'], ['order', '订购套餐', 'Order a plan'], ['services', '企业服务', 'Business services'], ['hosts', '我的工作台', 'My workstations'], ['usage', '使用情况', 'Usage'], ['orders', '订单与发票', 'Orders & invoices'], ['renew', '续费', 'Renew']];
+const ICON = { guide: '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>', services: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>', overview: '<path d="M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z"/>', order: '<path d="M6 6h15l-2 9H8zM6 6 5 3H2M9 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1"/>', hosts: '<rect x="3" y="6" width="18" height="10" rx="3"/><path d="M8 20h8"/>', usage: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', orders: '<path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/>', renew: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>' };
+const PAGES = [['overview', '总览', 'Overview'], ['order', '订购套餐', 'Order a plan'], ['guide', '使用指南', 'How to use'], ['services', '企业服务', 'Business services'], ['hosts', '我的工作台', 'My workstations'], ['usage', '使用情况', 'Usage'], ['orders', '订单与发票', 'Orders & invoices'], ['renew', '续费', 'Renew']];
 const soon = () => S.hosts.filter(h => daysLeft(h.expiry) <= 7);
 const drawNav = cur => { const pend = S.orders.filter(o => o.status === 'pending').length;
   $('nav').innerHTML = PAGES.map(([id, z, e]) => `<a class="nv${id === cur ? ' on' : ''}" href="#${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${T(z, e)}${id === 'renew' && soon().length ? `<span class="bd">${soon().length}</span>` : ''}${id === 'orders' && pend ? `<span class="bd">${pend}</span>` : ''}</a>`).join(''); };
@@ -338,6 +343,49 @@ V.orders = () => top('订单与发票', 'Orders & invoices') + (S.orders.length 
 const L = (z, e) => document.documentElement.classList.contains('en') ? e : z;
 
 let rHost = null, rMonths = 1;
+V.guide = () => top('使用指南', 'How to use', false) + `
+  <div class="gd-trial"><div><h2>${T('免费试用 3 小时', 'Free 3-hour trial')}</h2><p>${T('联系我们拿到试用的设备码和验证码。连上后自动开始计时 3 小时，右上角显示剩余时间，剩 5 分钟和 1 分钟各提醒一次；时间到自动断开，试用结束。', 'Contact us for a trial device code and verification code. The 3-hour timer starts when you connect, with the time left shown in the top-right corner and reminders at 5 minutes and 1 minute. The session ends automatically when time is up.')}</p></div>
+   <div class="acts"><a class="btn pri" href="mailto:327751535@qq.com?subject=%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8%203%20%E5%B0%8F%E6%97%B6">${T('邮件申请试用', 'Request a trial by email')}</a><a class="btn" href="tel:+8615006555991">${T('电话 +86 150 0655 5991', 'Call +86 150 0655 5991')}</a></div></div>
+
+  <section class="biz-section"><h2>${T('一、怎么连', '1. Connect')}</h2><p class="note">${T('你的 AI 工作台是一台专属 Mac mini，通过「UU 远程」连接，电脑和手机都能用。', 'Your AI workstation is a dedicated Mac mini. You connect with the UU Remote app on a computer or phone.')}</p>
+   <div class="gd-steps">
+    <div class="gd-step"><b class="n">1</b><h3>${T('下载 UU 远程', 'Install UU Remote')}</h3><p>${T('在官方网站或手机应用商店搜索「UU 远程」下载安装，支持 Windows、Mac、iPhone、安卓。', 'Search for “UU Remote” on its official site or your phone’s app store. It runs on Windows, Mac, iPhone and Android.')}</p></div>
+    <div class="gd-step"><b class="n">2</b><h3>${T('输入设备码和验证码', 'Enter the codes')}</h3><p>${T('打开 UU 远程，输入我们发给你的设备码，再输入验证码，点连接。', 'Open UU Remote, enter the device code we send you, then the verification code, and connect.')}</p></div>
+    <div class="gd-step"><b class="n">3</b><h3>${T('开始使用', 'Start working')}</h3><p>${T('连上后会看到工作台的桌面，像用自己的电脑一样操作。用完直接关掉 UU 远程即可，主机会一直开着。', 'You will see the workstation’s desktop and can use it like your own computer. Close UU Remote when done; the workstation stays on.')}</p></div>
+   </div>
+   <p class="smallprint">${T('安全提示：设备码和验证码只发给你本人，请不要转给别人。怀疑泄露请马上联系我们更换。', 'Security: the codes are sent to you only. Do not share them. If you think they have leaked, contact us to change them.')}</p></section>
+
+  <section class="biz-section"><h2>${T('二、怎么用 AI', '2. Use AI')}</h2><p class="note">${T('工作台上已经装好、登录好 Claude。下面五种用法可以按需要组合。', 'Claude is installed and signed in on your workstation. Combine these five ways as needed.')}</p>
+   <div class="gd-ways">
+    <div class="gd-way"><small>${T('最简单', 'EASIEST')}</small><h3>${T('Claude 桌面版：像聊天一样用', 'Claude desktop app: chat')}</h3><p>${T('点开桌面上的 Claude，直接打字提问。', 'Open Claude on the desktop and type your request.')}</p><ul><li>${T('写文案、邮件、方案，改写和翻译', 'Write copy, emails and proposals; rewrite and translate')}</li><li>${T('上传文件让它读：合同、报价单、PDF、表格', 'Upload files for it to read: contracts, quotes, PDFs, spreadsheets')}</li><li>${T('分析表格数据，整理成结论和图表', 'Analyse spreadsheet data into findings and charts')}</li></ul></div>
+    <div class="gd-way"><small>${T('交给它做', 'HAND IT A TASK')}</small><h3>${T('Claude Code：交代任务，让它自己动手', 'Claude Code: hand over a task')}</h3><ol><li>${T('打开「终端」，输入 claude 回车', 'Open Terminal, type claude and press Return')}</li><li>${T('用一句中文说清楚要做什么、资料在哪个文件夹', 'Say in one sentence what to do and which folder the files are in')}</li><li>${T('它会自己读文件、写脚本、批量处理；遇到要改动或删除的步骤会停下来问你，你点同意才继续', 'It reads files, writes scripts and processes in bulk. Before changing or deleting anything it stops and asks; it continues only after you approve')}</li></ol><div class="eg">${T('例：「把 桌面/十二月报价单 文件夹里的报价单汇总成一张 Excel，按客户分开，算出合计」', 'Example: “Combine the quotes in Desktop/December quotes into one Excel sheet, one row per customer, with totals”')}</div></div>
+    <div class="gd-way"><small>${T('操作这台主机', 'WORK THE MACHINE')}</small><h3>${T('让 AI 在工作台上替你操作', 'Let AI operate the workstation')}</h3><p>${T('Claude Code 可以直接在这台 Mac mini 上干活：', 'Claude Code can work directly on this Mac mini:')}</p><ul><li>${T('整理下载的文件、批量改名、转换格式', 'Sort downloads, rename in bulk, convert formats')}</li><li>${T('按你的要求写小程序或脚本，并运行给你看结果', 'Write small programs or scripts and run them for you')}</li><li>${T('定时重复做的整理工作，可以请我们帮你设好', 'Ask us to set up recurring clean-up jobs on a schedule')}</li></ul></div>
+    <div class="gd-way"><small>${T('随时看进度', 'CHECK ANYWHERE')}</small><h3>${T('手机远程看进度', 'Check progress from your phone')}</h3><p>${T('手机也装上 UU 远程，用同一组设备码和验证码登录。在外面也能看任务跑到哪一步，需要确认的地方直接在手机上点同意。', 'Install UU Remote on your phone and sign in with the same codes. See how a task is going while you are out, and approve steps from your phone.')}</p></div>
+    <div class="gd-way"><small>${T('可选', 'OPTIONAL')}</small><h3>${T('切换到 ChatGPT', 'Switch to ChatGPT')}</h3><p>${T('工作台上也装了 ChatGPT。用你自己的 ChatGPT 账号登录后，换一个 App 就是换一个模型，同一个问题可以两边对比。ChatGPT 订阅不包含在套餐价格里。', 'ChatGPT is also installed. Sign in with your own ChatGPT account and switch apps to switch models, or compare answers side by side. A ChatGPT subscription is not included in the plan price.')}</p></div>
+   </div></section>
+
+  <section class="biz-section"><h2>${T('三、怎么跑长任务', '3. Run long tasks')}</h2><p class="note">${T('工作台不休眠、不关机，交代完任务就可以离开。', 'The workstation never sleeps, so you can leave once a task is under way.')}</p>
+   <div class="gd-steps">
+    <div class="gd-step"><b class="n">1</b><h3>${T('交代任务', 'Start it')}</h3><p>${T('在 Claude Code 里说清楚任务和完成标准，比如「做完把结果存到 桌面/结果 文件夹」。', 'Describe the task and what “done” means in Claude Code, e.g. “save the results to Desktop/Results”.')}</p></div>
+    <div class="gd-step"><b class="n">2</b><h3>${T('断开远程', 'Disconnect')}</h3><p>${T('直接关掉 UU 远程，任务会在工作台上继续跑。', 'Close UU Remote. The task keeps running on the workstation.')}</p></div>
+    <div class="gd-step"><b class="n">3</b><h3>${T('回来看结果', 'Come back for results')}</h3><p>${T('随时用电脑或手机连回来，查看进度、确认结果。', 'Reconnect from a computer or phone at any time to check progress and results.')}</p></div>
+   </div>
+   <p class="smallprint">${T('适合的长任务：整理一个月的单据、批量翻译产品资料、把一批文件汇总成报告、逐个检查表格里的数据。', 'Good long tasks: sorting a month of receipts, translating product documents in bulk, turning a batch of files into a report, checking spreadsheet data row by row.')}</p></section>
+
+  <section class="biz-section"><h2>${T('四、怎么订阅', '4. Subscribe')}</h2>
+   <div class="gd-steps">
+    <div class="gd-step"><b class="n">1</b><h3>${T('选套餐', 'Pick a plan')}</h3><p>${T(`标准 ${RMB(PLANS.std.m)}/月（含 Claude Pro）、高频 ${RMB(PLANS.pro.m)}/月（含 Claude Max 5 倍用量）、重度 ${RMB(PLANS.max.m)}/月（含 20 倍用量），团队另询。`, `Standard ${RMB(PLANS.std.m)}/mo (Claude Pro), High-use ${RMB(PLANS.pro.m)}/mo (Claude Max, 5x usage), Power ${RMB(PLANS.max.m)}/mo (20x usage); Team on request.`)}</p></div>
+    <div class="gd-step"><b class="n">2</b><h3>${T('选月数，用电邮提交', 'Choose months and submit by email')}</h3><p>${T('6 个月 95 折，12 个月 88 折，需一次付清。在订购页点「用电邮提交」，我们会用电邮回复付款方式；付款后约 1–7 天配好工作台，再用电邮发送连接方式。', '6 months at 5% off, 12 months at 12% off, paid in full. Submit your order by email from the order page and we reply with payment details. Your workstation is ready about 1–7 days after payment; access details arrive by email.')}</p></div>
+    <div class="gd-step"><b class="n">3</b><h3>${T('看到期与续费', 'Track and renew')}</h3><p>${T('登录后在「我的工作台」看到期日，到期前在「续费」页续费。过期会暂停远程连接，资料保留 30 天。', 'Sign in to see expiry dates under My workstations and renew on the Renew page. Expired workstations pause remote access; files are kept for 30 days.')}</p></div>
+   </div>
+   <div class="acts" style="justify-content:flex-start;margin-top:12px"><a class="btn pri" href="#order">${T('去订购套餐', 'Order a plan')}</a></div></section>
+
+  <section class="biz-section gd-faq"><h2>${T('常见问题', 'FAQ')}</h2>
+   <details><summary>${T('连不上怎么办？', 'I can’t connect.')}</summary><p>${T('先确认设备码和验证码没有输错，网络正常。还是不行请联系我们，我们可以远程检查工作台。试用时间到了也会连不上，这是正常的。', 'Check the codes and your network first. If it still fails, contact us and we will check the workstation remotely. Connections also stop when a trial ends; that is expected.')}</p></details>
+   <details><summary>${T('能不能多人一起用？', 'Can several people use it?')}</summary><p>${T('一台工作台同一时间建议一个人操作。团队使用请选团队工作台，每位成员有自己的账号和权限。', 'One person at a time per workstation is best. For teams, choose the Team plan so each member has their own account and permissions.')}</p></details>
+   <details><summary>${T('资料安全吗？', 'Is my data safe?')}</summary><p>${T('每位客户一台专属主机，不和别人共用。连接需要设备码加验证码。服务结束后资料保留 30 天，之后清除。', 'Each customer has a dedicated machine that is not shared. Connecting needs both codes. Files are kept for 30 days after the service ends, then deleted.')}</p></details>
+   <details><summary>${T('AI 用量用完了怎么办？', 'What if I run out of AI usage?')}</summary><p>${T('Claude 订阅的用量会按周期自动恢复。如果经常不够用，可以升级到高频或重度工作台。', 'Claude subscription usage resets on a regular cycle. If you often run out, upgrade to the High-use or Power plan.')}</p></details>
+  </section>`;
 V.renew = () => { if (!S.hosts.length) return top('续费', 'Renew') + noHost(); const h = S.hosts.find(x => x.id === rHost) || [...S.hosts].sort((a, b) => daysLeft(a.expiry) - daysLeft(b.expiry))[0]; rHost = h.id;
   const from = daysLeft(h.expiry) < 0 ? today() : parse(h.expiry), to = addMonths(from, rMonths), tot = price(h.plan, rMonths);
   return top('续费', 'Renew') + banner() + `<div class="grid2"><div class="card"><h2>${T('选择工作台', 'Choose workstation')}</h2><div class="seg" role="group">${S.hosts.map(x => `<button type="button" class="num" data-rhost="${x.id}" aria-pressed="${x.id === h.id}">${x.id}</button>`).join('')}</div>
