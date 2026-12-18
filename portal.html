@@ -180,6 +180,18 @@ aside{background:#ffffffd9}
 .gd-trial{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:20px;background:#fff3e8;border:1px solid #f6c9a5;border-radius:16px;margin-bottom:16px}.gd-trial h2{margin:0 0 6px;font-size:20px}.gd-trial p{margin:0;font-size:14px;color:#3c4a5e;max-width:640px}
 .gd-faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.gd-faq summary{cursor:pointer;font-weight:700;font-size:15px}.gd-faq p{font-size:14px;color:#3c4a5e;margin:8px 0 0}
 @media(max-width:760px){.gd-steps,.gd-ways{grid-template-columns:minmax(0,1fr)}}
+.sec{font-size:15px;font-weight:700;color:var(--mute);margin:26px 0 10px}
+.aiK{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.aiK .lab{display:block;font-size:13px;color:var(--mute)}.aiK .sub{font-size:13px;color:var(--mute)}.aiK .card b{font:700 22px Inter,system-ui,sans-serif}
+.aiAmts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.aiAmt{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.aiAmt b{display:block;font-size:17px}.aiAmt small{color:var(--mute);font-size:12px}
+.aiAmt[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 2px #eb641833}
+.aiIn{display:block;font-size:14px;font-weight:600;margin:4px 0 14px}.aiIn input{display:block;width:100%;margin-top:6px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit}
+.aiTbl{width:100%;border-collapse:collapse;font-size:14px}.aiTbl th,.aiTbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.aiTbl th{color:var(--mute);font-size:13px}
+.aiTbl th:first-child,.aiTbl td:first-child{text-align:left}.aiTbl tr:last-child td{border-bottom:0}.aiScroll{overflow-x:auto}
+.aiMsg{font-size:14px;margin:10px 0 0;color:var(--mute)}.aiMsg.bad{color:var(--red)}.aiMsg.ok{color:var(--teal);font-weight:700}
+@media (max-width:720px){.aiK{grid-template-columns:minmax(0,1fr)}.aiAmts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -244,7 +256,7 @@ const toast = html => { const t = $('toast'); t.innerHTML = html; t.classList.ad
 
 /* nav */
 const ICON = { guide: '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>', services: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>', overview: '<path d="M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z"/>', order: '<path d="M6 6h15l-2 9H8zM6 6 5 3H2M9 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1"/>', hosts: '<rect x="3" y="6" width="18" height="10" rx="3"/><path d="M8 20h8"/>', usage: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', orders: '<path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/>', renew: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>' };
-const PAGES = [['overview', '总览', 'Overview'], ['order', '订购套餐', 'Order a plan'], ['guide', '使用指南', 'How to use'], ['services', '企业服务', 'Business services'], ['hosts', '我的工作台', 'My workstations'], ['usage', '使用情况', 'Usage'], ['orders', '订单与发票', 'Orders & invoices'], ['renew', '续费', 'Renew']];
+const PAGES = [['overview', '总览', 'Overview'], ['order', '订购套餐', 'Order a plan'], ['guide', '使用指南', 'How to use'], ['services', '企业服务', 'Business services'], ['hosts', '我的工作台', 'My workstations'], ['usage', '使用情况', 'Usage'], ['orders', '订单与发票', 'Orders & invoices'], ['renew', '续费 / 充值', 'Renew / Top up']];
 const soon = () => S.hosts.filter(h => daysLeft(h.expiry) <= 7);
 const drawNav = cur => { const pend = S.orders.filter(o => o.status === 'pending').length;
   $('nav').innerHTML = PAGES.map(([id, z, e]) => `<a class="nv${id === cur ? ' on' : ''}" href="#${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${T(z, e)}${id === 'renew' && soon().length ? `<span class="bd">${soon().length}</span>` : ''}${id === 'orders' && pend ? `<span class="bd">${pend}</span>` : ''}</a>`).join(''); };
@@ -335,9 +347,9 @@ V.hosts = () => top('我的工作台', 'My workstations') + banner() + (S.hosts.
   <div class="code">${T('远程连接：用我们通过电邮发给你的连接方式登录', 'Remote access: use the connection details we email you')}</div>
   <div class="acts"><a class="btn sm" href="#usage" data-host="${h.id}">${T('使用情况', 'Usage')}</a><a class="btn sm ${w ? 'pri' : ''}" href="#renew" data-host="${h.id}">${T('续费', 'Renew')}</a></div></div>`; }).join('')}</div>`;
 
-V.usage = () => top('使用情况', 'Usage') + (S.hosts.length ? `<div class="card empty">${T('使用情况统计还在准备中。需要用量报告请联系我们。', 'Usage reports are not online yet. Contact us if you need one.')}</div>` : noHost());
+V.usage = () => top('使用情况', 'Usage') + aiUsage() + (S.hosts.length ? `<h2 class="sec">${T('远程工作台', 'Remote workstations')}</h2><div class="card empty">${T('工作台使用情况统计还在准备中。需要用量报告请联系我们。', 'Workstation usage reports are not online yet. Contact us if you need one.')}</div>` : '');
 
-V.orders = () => top('订单与发票', 'Orders & invoices') + (S.orders.length ? `<div class="card"><table class="stack"><thead><tr><th>${T('订单号', 'Order no.')}</th><th>${T('日期', 'Date')}</th><th>${T('内容', 'Item')}</th><th class="r">${T('金额', 'Amount')}</th><th>${T('状态', 'Status')}</th></tr></thead><tbody>${[...S.orders].reverse().map(o => `<tr>
+V.orders = () => top('订单与发票', 'Orders & invoices') + aiOrders() + `<h2 class="sec">${T('远程工作台订单', 'Workstation orders')}</h2>` + (S.orders.length ? `<div class="card"><table class="stack"><thead><tr><th>${T('订单号', 'Order no.')}</th><th>${T('日期', 'Date')}</th><th>${T('内容', 'Item')}</th><th class="r">${T('金额', 'Amount')}</th><th>${T('状态', 'Status')}</th></tr></thead><tbody>${[...S.orders].reverse().map(o => `<tr>
   <td class="num" data-l="${L('订单号', 'Order no.')}">${o.no}</td><td data-l="${L('日期', 'Date')}">${fdate(o.date)}</td><td data-l="${L('内容', 'Item')}">${T(PLANS[o.plan].z, PLANS[o.plan].e)} · ${o.months}${T(' 个月', ' mo')} · ${o.kind === 'renew' ? T('续费', 'Renewal') : T('新开', 'New')} <span class="num note">${o.host}</span></td>
   <td class="r num" data-l="${L('金额', 'Amount')}">${RMB(o.amount)}</td><td data-l="${L('状态', 'Status')}">${stTag(o.status)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="card empty">${T('还没有订单。目前订单通过电邮确认，付款单和发票也会通过电邮发给你。', 'No orders yet. Orders are confirmed by email for now, and payment requests and invoices are emailed to you.')} <a href="#order">${T('去订购', 'Order a plan')}</a></div>`);
 const L = (z, e) => document.documentElement.classList.contains('en') ? e : z;
@@ -387,9 +399,10 @@ V.guide = () => top('使用指南', 'How to use', false) + `
    <details><summary>${T('资料安全吗？', 'Is my data safe?')}</summary><p>${T('每位客户一台专属主机，不和别人共用。连接需要设备码加验证码。服务结束后资料保留 30 天，之后清除。', 'Each customer has a dedicated machine that is not shared. Connecting needs both codes. Files are kept for 30 days after the service ends, then deleted.')}</p></details>
    <details><summary>${T('AI 用量用完了怎么办？', 'What if I run out of AI usage?')}</summary><p>${T('Claude 订阅的用量会按周期自动恢复。如果经常不够用，可以升级到高频或重度工作台。', 'Claude subscription usage resets on a regular cycle. If you often run out, upgrade to the High-use or Power plan.')}</p></details>
   </section>`;
-V.renew = () => { if (!S.hosts.length) return top('续费', 'Renew') + noHost(); const h = S.hosts.find(x => x.id === rHost) || [...S.hosts].sort((a, b) => daysLeft(a.expiry) - daysLeft(b.expiry))[0]; rHost = h.id;
+V.renew = () => top('续费 / 充值', 'Renew / Top up') + banner() + aiRecharge() + (S.hosts.length ? `<h2 class="sec">${T('远程工作台续费', 'Workstation renewal')}</h2>` + renewHosts() : '');
+const renewHosts = () => { const h = S.hosts.find(x => x.id === rHost) || [...S.hosts].sort((a, b) => daysLeft(a.expiry) - daysLeft(b.expiry))[0]; rHost = h.id;
   const from = daysLeft(h.expiry) < 0 ? today() : parse(h.expiry), to = addMonths(from, rMonths), tot = price(h.plan, rMonths);
-  return top('续费', 'Renew') + banner() + `<div class="grid2"><div class="card"><h2>${T('选择工作台', 'Choose workstation')}</h2><div class="seg" role="group">${S.hosts.map(x => `<button type="button" class="num" data-rhost="${x.id}" aria-pressed="${x.id === h.id}">${x.id}</button>`).join('')}</div>
+  return `<div class="grid2"><div class="card"><h2>${T('选择工作台', 'Choose workstation')}</h2><div class="seg" role="group">${S.hosts.map(x => `<button type="button" class="num" data-rhost="${x.id}" aria-pressed="${x.id === h.id}">${x.id}</button>`).join('')}</div>
   <h2 style="margin-top:20px">${T('续多久', 'Renew for')}</h2><div class="seg" role="group">${CYCLES.map(m => `<button type="button" data-rmonths="${m}" aria-pressed="${m === rMonths}">${m}${T(' 个月', ' mo')}${DISC[m][1] ? `<em>${T(DISC[m][1], DISC[m][2])}</em>` : ''}</button>`).join('')}</div>
   <div class="hostHero" style="margin-top:20px">${ring(h)}<dl class="kv"><dt>${T('现在到期', 'Now expires')}</dt><dd>${fdate(h.expiry)}</dd><dt>${T('续费后到期', 'After renewal')}</dt><dd style="color:var(--teal);font-weight:700">${fdate(iso(to))}</dd><dt>${T('套餐', 'Plan')}</dt><dd>${T(PLANS[h.plan].z, PLANS[h.plan].e)}</dd></dl></div></div>
   <div class="card sum"><h2>${T('续费摘要', 'Renewal summary')}</h2><div class="line"><span class="num">${h.id}</span><span class="num">${RMB(PLANS[h.plan].m)} × ${rMonths}</span></div>${discLine(rMonths, PLANS[h.plan].m * rMonths - tot)}<div class="line tot"><span>${T('应付', 'Total')}</span><b>${RMB(tot)}</b></div><button type="button" class="btn pri" style="width:100%;margin-top:10px" id="goRenew">${T('提交续费', 'Submit renewal')}</button><p class="note">${T('续费从原到期日接着算，不会浪费剩余天数。', 'Renewal starts from the current expiry date, so no days are lost.')}</p></div></div>`; };
@@ -415,7 +428,7 @@ document.addEventListener('click', e => {
     if (!S.user) { after = 'pay'; openAuth('register', { type: getType('o'), co: coVal('o'), name: $('oName').value.trim(), mail: $('oMail').value.trim() }); toast(T('提交订购前请先注册或登录', 'Please register or sign in before ordering')); return; } S.company = coVal('o'); S.contact = $('oName').value.trim();
     save(); openRequest({ plan: sel.plan, months: sel.months, amount: price(sel.plan, sel.months), kind: 'new', start: $('oStart').value || iso(addDays(today(), 1)) }); return; }
   if (b.id === 'goRenew') { const h = S.hosts.find(x => x.id === rHost); openRequest({ host: h.id, plan: h.plan, months: rMonths, amount: price(h.plan, rMonths), kind: 'renew' }); return; }
-  if (b.id === 'logout') { SB?.auth.signOut(); S = guest(); save(); toast(T('已退出', 'Signed out')); go('order'); return; }
+  if (b.id === 'logout') { SB?.auth.signOut(); aiReset(); AI.cfg = null; S = guest(); save(); toast(T('已退出', 'Signed out')); go('order'); return; }
   if (b.dataset.auth) { after = null; openAuth(b.dataset.auth); return; }
   if (b.dataset.atab) { openAuth(b.dataset.atab, readAuth()); return; }
   if (b.id === 'sendCode') { sendCode(b); return; }
@@ -469,10 +482,70 @@ const loadUser = async session => { const u = session?.user; if (!u) return;
   const same = S.user?.mail === u.email;
   S = { ...(same ? S : guest()), user: { mail: u.email, id: u.id }, company: data?.company || (same ? S.company : ''), contact: data?.contact || (same ? S.contact : '') }; save(); };
 
+/* AI 对话（chat.cengkoai.com）的积分：余额、用量、在线充值。官网登录令牌直接用于 chat.cengkoai.com/pay/api，1 元 = 100 积分 */
+const CHAT = 'https://chat.cengkoai.com';
+const AI = { bill: null, orders: null, cfg: null, err: '', loading: {}, amt: 100, type: 'alipay', msg: '', msgCls: '' };
+const pts = (x, d = 2) => Number(x || 0).toLocaleString('zh-CN', { maximumFractionDigits: d });
+const aiTime = x => { const d = new Date(new Date(x).getTime() + 8 * 3600e3).toISOString(); return d.slice(0, 10) + ' ' + d.slice(11, 16); };
+const aiApi = async (path, opt = {}) => { const t = SB && (await SB.auth.getSession()).data.session?.access_token; if (!t) throw new Error(L('请先登录', 'Please sign in'));
+  const r = await fetch(CHAT + path, { ...opt, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + t } }); const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || L('出错了，请稍后再试', 'Something went wrong. Try again later')); return j; };
+const aiNeed = (...what) => { what.forEach(w => { if (AI[w] || AI.loading[w] || !S.user) return; AI.loading[w] = 1;
+  aiApi(w === 'bill' ? '/pay/api/bill' : w === 'orders' ? '/pay/api/orders' : '/pay/api/config').then(j => { AI[w] = j; AI.err = ''; AI.loading[w] = 0; }, e => { AI.err = e.message; AI.loading[w] = 2; /* 出错不自动重试，刷新页面再试 */ })
+    .finally(() => { const y = scrollY; if (NEED.includes(location.hash.slice(1)) || !location.hash) { render(); scrollTo(0, y); } }); }); };
+const aiReset = () => { AI.bill = AI.orders = null; AI.loading = {}; AI.err = ''; };
+const aiWait = () => `<div class="card empty">${AI.err ? `<span style="color:var(--red)">${esc(AI.err)}</span>` : T('正在加载…', 'Loading…')}</div>`;
+const aiTable = (head, rows, empty) => rows.length ? `<div class="aiScroll"><table class="aiTbl"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p class="note" style="margin:0">${empty}</p>`;
+const aiLinks = () => `<div class="acts" style="margin-top:14px"><a class="btn sm" href="${CHAT}/" target="_blank" rel="noopener">${T('打开 AI 对话', 'Open AI chat')}</a><a class="btn sm" href="${CHAT}/pay/bill" target="_blank" rel="noopener">${T('逐条明细 / 导出', 'Line items / export')}</a><a class="btn sm pri" href="#renew">${T('充值积分', 'Top up')}</a></div>`;
+
+const aiUsage = () => { aiNeed('bill'); const b = AI.bill; if (!b) return `<h2 class="sec">${T('AI 对话 · 积分用量', 'AI chat · credit usage')}</h2>` + aiWait();
+  const used = b.byModel.reduce((a, x) => a + x.points, 0), ti = b.byModel.reduce((a, x) => a + x.input, 0), to = b.byModel.reduce((a, x) => a + x.output, 0);
+  return `<h2 class="sec">${T(`AI 对话 · 积分用量（${b.month}）`, `AI chat · credit usage (${b.month})`)}</h2>
+  <div class="aiK"><div class="card"><span class="lab">${T('当前余额', 'Balance')}</span><b>${pts(b.balance)}</b> ${T('积分', 'credits')}</div><div class="card"><span class="lab">${T('本月消耗', 'Used this month')}</span><b>${pts(used)}</b> ${T('积分', 'credits')} <span class="sub">≈ ${RMB(Math.round(used) / 100)}</span></div><div class="card"><span class="lab">${T('本月 token（输入 / 输出）', 'Tokens this month (in / out)')}</span><b>${pts(ti, 0)} / ${pts(to, 0)}</b></div></div>
+  <div class="grid2"><div class="card"><h2>${T('按模型', 'By model')}</h2>${aiTable([T('模型', 'Model'), T('输入 token', 'Input'), T('输出 token', 'Output'), T('积分', 'Credits')], b.byModel.map(x => [esc(x.model), pts(x.input, 0), pts(x.output, 0), pts(x.points)]), T('本月还没有用量。', 'No usage this month.'))}</div>
+  <div class="card"><h2>${T('按天', 'By day')}</h2>${aiTable([T('日期', 'Date'), T('回答数', 'Replies'), T('积分', 'Credits')], b.byDay.slice(0, 14).map(x => [x.day, pts(x.count, 0), pts(x.points)]), T('本月还没有用量。', 'No usage this month.'))}</div></div>
+  <p class="note" style="margin:12px 0 0">${T('1 积分 = 0.01 元，按实际 token 用量扣除；「自带密钥」用的是你自己的 API 账号，不扣积分、不在这里统计。', '1 credit = ¥0.01, charged by actual tokens used. Bring-your-own-key usage is billed to your own API account and is not shown here.')}</p>${aiLinks()}`; };
+
+const aiOrders = () => { aiNeed('orders'); const o = AI.orders; const h = `<h2 class="sec">${T('AI 积分充值', 'AI credit top-ups')}</h2>`; if (!o) return h + aiWait();
+  const stz = s => s === 'paid' ? stTag('paid') : stTag('pending');
+  return h + `<div class="card">${aiTable([T('时间', 'Time'), T('订单号', 'Order no.'), T('方式', 'Method'), T('金额', 'Amount'), T('积分', 'Credits'), T('状态', 'Status')],
+    o.orders.map(x => [aiTime(x.at), `<span class="num">${esc(x.no)}</span>`, esc(x.method), RMB(Number(x.yuan)), pts(x.points), stz(x.status)]), T('还没有充值记录。', 'No top-ups yet.') + ` <a href="#renew">${T('去充值', 'Top up')}</a>`)}
+    <p class="note" style="margin:12px 0 0">${T('需要发票请把订单号发到 327751535@qq.com。', 'For an invoice, email the order number to 327751535@qq.com.')}</p></div>`; };
+
+const aiRecharge = () => { aiNeed('cfg', 'bill'); const c = AI.cfg, b = AI.bill; const h = `<h2 class="sec">${T('AI 对话积分充值', 'Top up AI chat credits')}</h2>`; if (!c) return h + aiWait();
+  if (!c.types.some(t => t.id === AI.type)) AI.type = c.types[0]?.id;
+  return h + `<div class="grid2"><div class="card"><h2>${T('选择金额', 'Choose amount')}</h2>
+  <div class="aiAmts">${[50, 100, 200, 500].map(a => `<button type="button" class="aiAmt" data-aiamt="${a}" aria-pressed="${AI.amt === a}"><b>${RMB(a)}</b><small>${pts(a * c.pointsPerYuan, 0)} ${T('积分', 'credits')}</small></button>`).join('')}</div>
+  <label class="aiIn">${T(`其他金额（元，最低 ${c.min}）`, `Other amount (¥, min ${c.min})`)}<input id="aiCustom" inputmode="decimal" placeholder="${L('例如 300', 'e.g. 300')}"></label>
+  <div class="seg" role="group">${c.types.map(t => `<button type="button" data-aitype="${t.id}" aria-pressed="${AI.type === t.id}">${t.id === 'wxpay' ? T('微信支付', 'WeChat Pay') : T('支付宝', 'Alipay')}</button>`).join('')}</div></div>
+  <div class="card sum"><h2>${T('充值摘要', 'Summary')}</h2><div class="line"><span>${T('当前余额', 'Balance')}</span><span class="num">${b ? pts(b.balance) : '—'} ${T('积分', 'credits')}</span></div>
+  <div class="line"><span>${T('到账积分', 'Credits added')}</span><span class="num" id="aiPts">${pts(AI.amt * c.pointsPerYuan)}</span></div><div class="line tot"><span>${T('应付', 'Total')}</span><b id="aiTot">${RMB(AI.amt)}</b></div>
+  <button type="button" class="btn pri" style="width:100%;margin-top:10px" id="aiGo"${c.ready ? '' : ' disabled'}>${T('去付款', 'Pay now')}</button>
+  <p class="aiMsg ${AI.msgCls}" id="aiMsg">${AI.msg || (c.ready ? '' : T('在线充值暂未开通，请联系 327751535@qq.com。', 'Online top-up is not available yet. Contact 327751535@qq.com.'))}</p>
+  <p class="note" style="margin:10px 0 0">${T('1 元 = 100 积分，用于 AI 对话里「澄构提供」的各个模型，按实际用量扣除，不过期。', '¥1 = 100 credits for the models provided by CENGKO in AI chat, charged by usage; credits do not expire.')}</p></div></div>`; };
+
+const aiSetAmt = a => { AI.amt = a; const c = AI.cfg; if ($('aiPts') && c) { $('aiPts').textContent = pts(a * c.pointsPerYuan); $('aiTot').textContent = RMB(a || 0); } };
+const aiSay = (m, cls) => { AI.msg = m; AI.msgCls = cls || ''; const e = $('aiMsg'); if (e) { e.textContent = m; e.className = 'aiMsg ' + (cls || ''); } };
+const aiPay = async btn => { const c = AI.cfg; if (!(AI.amt >= c.min && AI.amt <= c.max)) { aiSay(L(`充值金额需在 ${c.min}–${c.max} 元之间`, `Amount must be between ¥${c.min} and ¥${c.max}`), 'bad'); return; }
+  btn.disabled = true; aiSay(L('正在创建订单…', 'Creating order…'));
+  try { const j = await aiApi('/pay/api/create', { method: 'POST', body: JSON.stringify({ yuan: AI.amt, type: AI.type }) }); aiSay(L('正在跳转到付款页…', 'Redirecting to payment…')); location.href = j.url; }
+  catch (e) { aiSay(e.message, 'bad'); btn.disabled = false; } };
+const aiReturn = async (no, n = 0) => { try { const o = await aiApi('/pay/api/order?no=' + encodeURIComponent(no));
+    if (o.status === 'paid') { aiReset(); aiSay(L(`付款成功，已到账 ${pts(o.points)} 积分。`, `Payment received: ${pts(o.points)} credits added.`), 'ok'); toast(T('充值成功，积分已到账', 'Top-up complete')); render(); return; }
+    aiSay(L(`正在确认付款结果…（订单 ${no}）`, `Confirming payment… (order ${no})`)); if (n < 40) setTimeout(() => aiReturn(no, n + 1), 3000); else aiSay(L(`还没收到付款结果。如果已付款，请稍后刷新，或把订单号 ${no} 发给 327751535@qq.com。`, `Payment not confirmed yet. If you paid, refresh later or email order ${no} to 327751535@qq.com.`), 'bad'); }
+  catch (e) { if (n < 5) setTimeout(() => aiReturn(no, n + 1), 2000); else aiSay(e.message, 'bad'); } };
+document.addEventListener('input', e => { if (e.target.id !== 'aiCustom') return; const v = parseFloat(e.target.value); if (v > 0) { document.querySelectorAll('[data-aiamt]').forEach(x => x.setAttribute('aria-pressed', 'false')); aiSetAmt(Math.round(v * 100) / 100); } });
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.aiamt) { document.querySelectorAll('[data-aiamt]').forEach(x => x.setAttribute('aria-pressed', x === b)); if ($('aiCustom')) $('aiCustom').value = ''; aiSetAmt(+b.dataset.aiamt); }
+  else if (b.dataset.aitype) { AI.type = b.dataset.aitype; document.querySelectorAll('[data-aitype]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+  else if (b.id === 'aiGo') aiPay(b); });
+{ const q = new URLSearchParams(location.search), no = q.get('ai_order');
+  if (no) { history.replaceState(null, '', location.pathname + '#renew'); const wait = () => S.user && SB ? aiReturn(no) : setTimeout(wait, 500); setTimeout(wait, 300); } }
+
 /* router */
 const go = id => { if (location.hash !== '#' + id) location.hash = id; else render(); };
 const render = () => { const id = PAGES.some(p => p[0] === location.hash.slice(1)) ? location.hash.slice(1) : (S.user ? 'overview' : 'order'); const pg = PAGES.find(p => p[0] === id);
-  drawNav(id); $('main').innerHTML = (!S.user && NEED.includes(id) ? gate(pg[1], pg[2]) : V[id]()) + (id === 'services' ? `<p class="note" style="margin-top:20px">${T('以上为人民币参考价格，正式范围以书面方案与合同为准。当前网站不在线收款，请通过邮件联系确认项目。', 'Prices are indicative in CNY; final scope is confirmed in a written proposal and contract. This site does not collect payments online. Contact us by email to discuss a project.')}</p>` : `<p class="note" style="margin-top:28px">${T('网上付款还没开通：提交订购后，我们会通过电邮回复付款方式。', 'Online payment is not live yet: after you submit an order, we reply by email with how to pay.')}</p>`);
+  drawNav(id); $('main').innerHTML = (!S.user && NEED.includes(id) ? gate(pg[1], pg[2]) : V[id]()) + (id === 'services' ? `<p class="note" style="margin-top:20px">${T('以上为人民币参考价格，正式范围以书面方案与合同为准。当前网站不在线收款，请通过邮件联系确认项目。', 'Prices are indicative in CNY; final scope is confirmed in a written proposal and contract. This site does not collect payments online. Contact us by email to discuss a project.')}</p>` : `<p class="note" style="margin-top:28px">${T('远程工作台暂不支持网上付款：提交订购后，我们会通过电邮回复付款方式。AI 对话积分可在「续费 / 充值」在线付款。', 'Workstations cannot be paid online yet: after you submit an order, we reply by email with how to pay. AI chat credits can be paid online under Renew / Top up.')}</p>`);
   if (id === 'order') drawSum();
   if (id === 'usage') requestAnimationFrame(() => document.querySelectorAll('#chart .b').forEach(b => b.style.height = b.dataset.h + '%'));
   window.scrollTo(0, 0); };
