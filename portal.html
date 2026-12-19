@@ -203,7 +203,6 @@ aside{background:#ffffffd9}
   <div class="foot">
    <div class="lang" role="group" aria-label="Language"><button type="button" id="lzh" aria-pressed="true">中</button><button type="button" id="len" aria-pressed="false">EN</button></div>
    <a class="nv" href="mailto:327751535@qq.com"><span class="zh">联系我们</span><span class="en">Contact us</span></a>
-   <a class="nv" href="https://app.cengkoai.com"><span class="zh">外贸看板登录</span><span class="en">Dashboard sign-in</span></a>
    <a class="nv" href="/"><span class="zh">← 返回官网</span><span class="en">← Back to site</span></a>
   </div>
  </aside>
@@ -257,8 +256,8 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const toast = html => { const t = $('toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); };
 
 /* nav */
-const ICON = { connect: '<path d="M3 5h18v11H3zM8 20h8M12 16v4"/>', guide: '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>', services: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>', overview: '<path d="M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z"/>', order: '<path d="M6 6h15l-2 9H8zM6 6 5 3H2M9 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1"/>', hosts: '<rect x="3" y="6" width="18" height="10" rx="3"/><path d="M8 20h8"/>', usage: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', orders: '<path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/>', renew: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>' };
-const PAGES = [['overview', '总览', 'Overview'], ['order', '订购套餐', 'Order a plan'], ['guide', '使用指南', 'How to use'], ['services', '企业服务', 'Business services'], ['hosts', '我的工作台', 'My workstations'], ['connect', '连接工作台', 'Connect'], ['usage', '使用情况', 'Usage'], ['orders', '订单与发票', 'Orders & invoices'], ['renew', '续费 / 充值', 'Renew / Top up']];
+const ICON = { ads: '<path d="M3 17l6-6 4 4 8-8M14 7h7v7"/>', connect: '<path d="M3 5h18v11H3zM8 20h8M12 16v4"/>', guide: '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>', services: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>', overview: '<path d="M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z"/>', order: '<path d="M6 6h15l-2 9H8zM6 6 5 3H2M9 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1"/>', hosts: '<rect x="3" y="6" width="18" height="10" rx="3"/><path d="M8 20h8"/>', usage: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', orders: '<path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/>', renew: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>' };
+const PAGES = [['overview', '总览', 'Overview'], ['order', '订购套餐', 'Order a plan'], ['guide', '使用指南', 'How to use'], ['services', '企业服务', 'Business services'], ['hosts', '我的工作台', 'My workstations'], ['connect', '连接工作台', 'Connect'], ['ads', '外贸看板', 'Trade dashboard'], ['usage', '使用情况', 'Usage'], ['orders', '订单与发票', 'Orders & invoices'], ['renew', '续费 / 充值', 'Renew / Top up']];
 const soon = () => S.hosts.filter(h => daysLeft(h.expiry) <= 7);
 const drawNav = cur => { const pend = S.orders.filter(o => o.status === 'pending').length;
   $('nav').innerHTML = PAGES.map(([id, z, e]) => `<a class="nv${id === cur ? ' on' : ''}" href="#${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${T(z, e)}${id === 'renew' && soon().length ? `<span class="bd">${soon().length}</span>` : ''}${id === 'orders' && pend ? `<span class="bd">${pend}</span>` : ''}</a>`).join(''); };
@@ -270,7 +269,7 @@ const getType = f => document.querySelector(`[data-f="${f}"][aria-pressed="true"
 const setType = (f, type) => { document.querySelectorAll(`[data-f="${f}"]`).forEach(x => x.setAttribute('aria-pressed', x.dataset.atype === type)); const w = $(f + 'CoWrap'), i = $(f + 'Co'); if (w) w.hidden = type !== 'company'; if (i) { i.required = type === 'company'; if (type === 'company') i.focus(); } };
 const coVal = f => getType(f) === 'company' ? ($(f + 'Co')?.value.trim() || '') : '';
 const dname = () => S.company || S.contact || S.user?.mail || '';
-const NEED = ['overview', 'hosts', 'connect', 'usage', 'orders', 'renew'];
+const NEED = ['overview', 'hosts', 'connect', 'ads', 'usage', 'orders', 'renew'];
 const gate = (z, e) => top(z, e) + `<div class="card gate"><h2>${T('请先登录', 'Please sign in')}</h2><p class="note">${T('登录后可查看工作台、使用期限、使用情况、订单与发票，以及续费。还没有账号？注册只需一分钟。', 'Sign in to see your workstations, service period, usage, orders and renewals. No account yet? Registering takes a minute.')}</p><div class="acts" style="justify-content:center"><button type="button" class="btn" data-auth="login">${T('登录', 'Sign in')}</button><button type="button" class="btn pri" data-auth="register">${T('注册新账号', 'Create an account')}</button></div><p class="note"><a href="#order">${T('先看看套餐和价格 →', 'Browse plans and prices →')}</a></p></div>`;
 const noHost = () => `<div class="card empty">${T('还没有工作台。', 'No workstations yet.')} <a href="#order">${T('去订购', 'Order one')}</a></div>`;
 const banner = () => soon().map(h => { const d = daysLeft(h.expiry); return `<div class="banner"><span>${T(`工作台 <b class="num">${h.id}</b> ${d < 0 ? '已过期' : `还有 <b class="num">${d}</b> 天到期`}，到期后会暂停远程连接，资料保留 30 天。`, `Workstation <b class="num">${h.id}</b> ${d < 0 ? 'has expired' : `expires in <b class="num">${d}</b> days`}. Remote access pauses after expiry; data is kept for 30 days.`)}</span><a class="btn sm warm" href="#renew" data-host="${h.id}">${T('立即续费', 'Renew now')}</a></div>`; }).join('');
@@ -393,6 +392,41 @@ V.connect = () => { if (ACC.for !== S.user?.id) loadAccess();
     <details><summary>${T('连不上怎么办？', 'Cannot connect?')}</summary><p>${T('先确认 UU 远程已开通 SVIP、设备码和验证码没有多余空格。还连不上请打电话 +86 150 0655 5991 或写信到 327751535@qq.com。', 'Check your UU SVIP membership and that the codes have no extra spaces. Still stuck? Call +86 150 0655 5991 or email 327751535@qq.com.')}</p></details>
     <details><summary>${T('到期后会怎样？', 'What happens at expiry?')}</summary><p>${T('到期后远程连接会断开，这一页的设备码也会隐藏；资料保留 30 天，续费后恢复。', 'Remote access stops and the codes are hidden here; your data is kept for 30 days and returns when you renew.')}</p></details>
   </section>`; };
+/* 外贸利润看板（app.cengkoai.com）订阅：状态和价格以付款服务 /pay/api/ads 为准；打开看板时把官网登录令牌放在 # 后面交给看板核对 */
+const ADS_APP = 'https://app.cengkoai.com';
+const ADS_DISC = { 1: [1, '', ''], 6: [.95, '95 折', '5% off'], 12: [.9, '9 折', '10% off'] };
+let ADS = { for: null, info: null, err: '', months: 1, type: 'alipay', msg: '' };
+const adsPrice = (m, base) => Math.round(base * m * ADS_DISC[m][0]);
+const loadAds = () => { const me = S.user?.id; ADS = { ...ADS, for: me, info: null, err: '' };
+  aiApi('/pay/api/ads').then(j => { if (ADS.for !== me) return; ADS.info = j; if (location.hash === '#ads') render(); },
+    e => { if (ADS.for !== me) return; ADS.info = { active: false, expiry: '', price: 299 }; ADS.err = e.message; if (location.hash === '#ads') render(); }); };
+V.ads = () => { if (ADS.for !== S.user?.id) loadAds();
+  const head = top('外贸看板', 'Trade dashboard');
+  if (!ADS.info) return head + `<div class="card empty">${T('正在读取订阅状态…', 'Loading subscription…')}</div>`;
+  const a = ADS.info, base = a.price || 299, m = ADS.months, amt = adsPrice(m, base);
+  const status = a.active
+    ? `<div class="card"><h2>${T('外贸利润看板 · 已开通', 'Trade profit dashboard · Active')}</h2><dl class="kv" style="margin:10px 0 14px"><dt>${T('到期日', 'Expires')}</dt><dd>${fdate(a.expiry)}</dd><dt>${T('账号', 'Account')}</dt><dd>${esc(a.email)}</dd></dl><button type="button" class="btn pri" id="adsOpen">${T('打开外贸看板', 'Open the dashboard')}</button><p class="note" style="margin-top:10px">${T('会在新窗口打开 app.cengkoai.com，自动用这个官网账号登录，不用另外输入密码。数据只有你自己看得到。', 'Opens app.cengkoai.com in a new window, signed in with this account; no extra password. Only you can see your data.')}</p></div>`
+    : `<div class="card"><h2>${T('外贸利润看板 · ', 'Trade profit dashboard · ')}${a.expiry ? T(`已于 ${fdate(a.expiry)} 到期`, `Expired on ${fdate(a.expiry)}`) : T('未开通', 'Not subscribed')}</h2><p class="note" style="margin:8px 0 0">${T('把各平台广告花费和店铺订单合在一起，算出每个产品的真实利润、每天出日报、亏损预警。订阅后在这里点「打开外贸看板」即可使用。', 'Combines ad spend and store orders to show real profit per product, daily reports and loss alerts. After subscribing, open it from here.')} <a href="/trade">${T('了解功能', 'Learn more')}</a></p>${ADS.err ? `<p class="aiMsg bad">${esc(ADS.err)}</p>` : ''}</div>`;
+  const buy = `<div class="card" style="margin-top:14px"><h2>${a.active ? T('续费', 'Renew') : T('订阅', 'Subscribe')}</h2>
+    <div class="seg" role="group" style="margin:10px 0">${[1, 6, 12].map(k => `<button type="button" data-adsm="${k}" aria-pressed="${m === k}">${k}${T(' 个月', ' mo')}${ADS_DISC[k][1] ? ` · ${T(ADS_DISC[k][1], ADS_DISC[k][2])}` : ''}</button>`).join('')}</div>
+    <div class="line tot" style="display:flex;justify-content:space-between;margin:6px 0 12px"><span>${T(`基础月费 ${RMB(base)}/月 × ${m}`, `Base ${RMB(base)}/mo × ${m}`)}</span><b>${RMB(amt)}</b></div>
+    <div class="seg" role="group" style="margin:0 0 12px">${[['alipay', '支付宝', 'Alipay'], ['wxpay', '微信支付', 'WeChat Pay']].map(([k, z, e]) => `<button type="button" data-adstype="${k}" aria-pressed="${ADS.type === k}">${T(z, e)}</button>`).join('')}</div>
+    <button type="button" class="btn pri" id="adsPay">${T('去付款', 'Pay now')} ${RMB(amt)}</button><p class="aiMsg" id="adsMsg">${esc(ADS.msg)}</p>
+    <p class="note">${T(`付款成功后立即生效${a.active ? '，到期日从原到期日往后顺延' : ''}。半年 95 折，一年 9 折。更多功能以后按功能另外收费。`, `Takes effect right after payment${a.active ? '; the expiry date is extended from the current one' : ''}. 5% off for 6 months, 10% off for 12. More features will be priced separately later.`)}</p></div>`;
+  return head + status + buy; };
+const adsOpen = async () => { const w = window.open('about:blank', '_blank');
+  const t = SB && (await SB.auth.getSession()).data.session?.access_token;
+  if (!t) { w && w.close(); toast(T('请先登录', 'Please sign in')); return; }
+  const url = ADS_APP + '/sso#t=' + encodeURIComponent(t); if (w) { w.opener = null; w.location.href = url; } else location.href = url; };
+const adsPay = async btn => { btn.disabled = true; const m = $('adsMsg'); m.className = 'aiMsg'; m.textContent = L('正在创建订单…', 'Creating order…');
+  try { const j = await aiApi('/pay/api/plan-order', { method: 'POST', body: JSON.stringify({ plan: 'ads', months: ADS.months, type: ADS.type, contact: S.contact, company: S.company }) });
+    m.textContent = L('正在跳转到付款页…', 'Redirecting to payment…'); location.href = j.url; }
+  catch (e) { m.className = 'aiMsg bad'; m.textContent = e.message; btn.disabled = false; } };
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.adsm) { ADS.months = +b.dataset.adsm; render(); return; }
+  if (b.dataset.adstype) { ADS.type = b.dataset.adstype; document.querySelectorAll('[data-adstype]').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
+  if (b.id === 'adsOpen') { adsOpen(); return; }
+  if (b.id === 'adsPay') { adsPay(b); return; } });
 V.guide = () => top('使用指南', 'How to use', false) + `
   <div class="gd-trial"><div><h2>${T('免费试用 3 小时', 'Free 3-hour trial')}</h2><p>${T('联系我们拿到试用的设备码和验证码。连上后自动开始计时 3 小时，右上角显示剩余时间，剩 5 分钟和 1 分钟各提醒一次；时间到自动断开，试用结束。', 'Contact us for a trial device code and verification code. The 3-hour timer starts when you connect, with the time left shown in the top-right corner and reminders at 5 minutes and 1 minute. The session ends automatically when time is up.')}</p></div>
    <div class="acts"><a class="btn pri" href="mailto:327751535@qq.com?subject=%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8%203%20%E5%B0%8F%E6%97%B6">${T('邮件申请试用', 'Request a trial by email')}</a><a class="btn" href="tel:+8615006555991">${T('电话 +86 150 0655 5991', 'Call +86 150 0655 5991')}</a></div></div>
@@ -572,6 +606,7 @@ const aiPay = async btn => { const c = AI.cfg; if (!(AI.amt >= c.min && AI.amt <
   try { const j = await aiApi('/pay/api/create', { method: 'POST', body: JSON.stringify({ yuan: AI.amt, type: AI.type }) }); aiSay(L('正在跳转到付款页…', 'Redirecting to payment…')); location.href = j.url; }
   catch (e) { aiSay(e.message, 'bad'); btn.disabled = false; } };
 const aiReturn = async (no, n = 0) => { try { const o = await aiApi('/pay/api/order?no=' + encodeURIComponent(no));
+    if (o.status === 'paid' && o.kind === 'plan' && /外贸利润看板/.test(o.item)) { aiReset(); ADS.for = null; toast(T('付款成功，外贸看板已开通', 'Payment received. Dashboard active')); go('ads'); return; }
     if (o.status === 'paid' && o.kind === 'plan') { aiReset(); syncHosts(); AI.planMsg = L(`付款成功：${o.item}。${/续费/.test(o.item) ? '使用期已自动顺延，可在「我的工作台」查看新的到期日。' : '我们会在 1–7 天内配置好设备，并用电邮发送连接方式；使用期从开通那天开始计算。'}`, `Payment received: ${o.item}. ${/续费/.test(o.item) ? 'Your service period has been extended; see My workstations for the new expiry date.' : 'Your machine will be ready within 1–7 days and access details will be emailed to you; the service period starts on the day it goes live.'}`); toast(T('付款成功', 'Payment received')); render(); return; }
     if (o.status === 'paid') { aiReset(); aiSay(L(`付款成功，已到账 ${pts(o.points)} 积分。`, `Payment received: ${pts(o.points)} credits added.`), 'ok'); toast(T('充值成功，积分已到账', 'Top-up complete')); render(); return; }
     if (o.kind === 'plan') { AI.planMsg = L(`正在确认付款结果…（订单 ${no}）`, `Confirming payment… (order ${no})`); if (n === 0) render(); if (n < 40) setTimeout(() => aiReturn(no, n + 1), 3000); else { AI.planMsg = L(`还没收到付款结果。如果已付款，请稍后刷新，或把订单号 ${no} 发给 327751535@qq.com。`, `Payment not confirmed yet. If you paid, refresh later or email order ${no} to 327751535@qq.com.`); render(); } return; }
