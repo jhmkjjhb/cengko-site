@@ -80,14 +80,15 @@ ul.safe b{color:var(--ink)}
 .end h2{font-size:clamp(30px,4vw,40px);text-wrap:balance}
 .end .contact{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:14px;color:var(--mute)}
-@media (max-width:600px){.out .big{font-size:42px}}
+nav .acts{flex-wrap:nowrap}
+@media (max-width:600px){.out .big{font-size:42px}nav .brand span{display:none}}
 </style>
 </head>
 <body>
 
 <nav>
  <a class="brand" href="/" aria-label="澄构 CENGKO 首页"><img src="public/assets/cengko-logo.png" alt="CENGKO" width="2172" height="724"><span>外贸 AI 助手</span></a>
- <a class="btn pri sm" href="#contact">预约试用</a>
+ <div class="acts" style="gap:10px"><a class="btn sm" href="https://app.cengkoai.com">客户登录</a><a class="btn pri sm" href="#contact">预约试用</a></div>
 </nav>
 
 <header class="band"><div class="wrap hero">
@@ -174,6 +175,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:14p
  <h2>用你们自己的数据试一次</h2>
  <p class="mute" style="max-width:36em">带上最近一个月的订单和广告花费，我们帮你导入，当场看到每个产品的真实利润。</p>
  <a class="btn pri" href="mailto:327751535@qq.com?subject=%E9%A2%84%E7%BA%A6%E5%A4%96%E8%B4%B8%20AI%20%E5%8A%A9%E6%89%8B%E8%AF%95%E7%94%A8">预约试用</a>
+ <p class="mute" style="font-size:15px">已经开通账号？<a href="https://app.cengkoai.com" style="color:var(--or);font-weight:700">登录看板 →</a></p>
  <div class="contact"><span>电话 <a href="tel:+8615006555991">+86 150 0655 5991</a></span><span>邮箱 <a href="mailto:327751535@qq.com">327751535@qq.com</a></span></div>
 </div></section>
 
