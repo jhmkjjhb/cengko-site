@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>外贸 AI 助手 · 澄构 CENGKO</title>
+<meta name="description" content="把各平台的广告花费和店铺订单合在一起，每天告诉你哪个产品真的在赚，哪个在亏。">
+<script>(function(){var p=location.pathname,q=p.replace(/index\.html$/,"").replace(/\.html$/,"");if(q!==p)history.replaceState(null,"",q+location.search+location.hash)})()</script>
+<link rel="icon" type="image/png" href="public/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f8fa;--ink:#05182e;--mute:#5a6678;--line:#e3e7ec;--panel:#ffffff;--panel2:#f2f4f7;--or:#eb6418;--or2:#f28c3b;--bad:#c0262d;--ok:#16a35a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,"Noto Sans SC","PingFang SC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:clamp(48px,7vw,88px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(5vw,16px);background:#ffffffe6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900}
+nav .brand img{height:28px;width:auto}
+nav .brand span{font-size:15px;color:var(--mute);font-weight:700}
+.btn{display:inline-block;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid var(--line);background:var(--panel)}
+.btn.pri{background:var(--or);border-color:var(--or);color:#fff}
+.btn.pri:hover{background:#d9530c}
+.btn.sm{padding:9px 18px;font-size:15px}
+h1,h2,h3{margin:0;line-height:1.25}
+h1{font-size:clamp(36px,5vw,54px);font-weight:900;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:900}
+h3{font-size:21px}
+p{margin:0}
+.mute{color:var(--mute)}
+.kicker{font-size:14px;font-weight:700;color:var(--or);letter-spacing:.08em}
+.row{display:flex;flex-wrap:wrap;gap:28px}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero .txt{flex:1 1 440px;display:flex;flex-direction:column;gap:22px}
+.hero .lead{font-size:19px;color:var(--mute);max-width:34em}
+.acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.acts a.link{font-weight:700;color:var(--or)}
+.chat{flex:1 1 380px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 40px -24px #05182e40}
+.chat .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;align-self:flex-start;white-space:nowrap}
+.tag.demo,.tag.soon{color:#8a3b06;background:#fdebdc}
+.tag.live{color:#0d6b3a;background:#dcf3e5}
+.q{align-self:flex-end;max-width:85%;background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px 14px 2px 14px;font-size:16px}
+.a{max-width:95%;background:var(--panel2);padding:14px 16px;border-radius:14px 14px 14px 2px;font-size:16px;display:flex;flex-direction:column;gap:8px}
+.a small{color:var(--mute);font-size:15px}
+.loss{color:var(--bad);font-weight:700}.gain{color:var(--ok);font-weight:700}
+.dark{background:var(--ink);color:#fff}
+.dark .pain{flex:1 1 280px;border-top:2px solid var(--or2);padding-top:16px}
+.dark .pain p{color:#c9d3df;margin-top:8px}
+.cards{display:flex;flex-wrap:wrap;gap:20px}
+.card{flex:1 1 460px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.card.later{border-style:dashed;border-color:#a7b0bc}
+.card p{color:var(--mute)}
+.soft{background:#eef1f5}
+.step{flex:1 1 280px}
+.step b{display:block;font-size:44px;font-weight:900;color:var(--or);line-height:1}
+.step h3{margin:10px 0 6px}
+.step p{color:var(--mute)}
+.calc .form{flex:1 1 400px;display:flex;flex-direction:column;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:700;font-size:15px}
+.field input{font:inherit;padding:10px 12px;min-height:44px;border:1px solid #a7b0bc;border-radius:10px;background:#fff;color:var(--ink);max-width:240px}
+.out{flex:1 1 400px;align-self:flex-start;background:var(--ink);color:#fff;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:20px}
+.out .l{font-size:15px;color:#c9d3df}
+.out .big{font-size:52px;font-weight:900;line-height:1.2;color:var(--or2)}
+.out .mid{font-size:36px;font-weight:900;line-height:1.2}
+.out p{font-size:14px;color:#c9d3df}
+.white{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.col{flex:1 1 400px;display:flex;flex-direction:column;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;font-size:15px}
+.chips span{border:1px solid #a7b0bc;border-radius:8px;padding:4px 12px}
+ul.safe{margin:0;padding-left:1.2em;color:var(--mute);display:flex;flex-direction:column;gap:8px}
+ul.safe b{color:var(--ink)}
+.end{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.end h2{font-size:clamp(30px,4vw,40px);text-wrap:balance}
+.end .contact{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:14px;color:var(--mute)}
+@media (max-width:600px){.out .big{font-size:42px}}
+</style>
+</head>
+<body>
+
+<nav>
+ <a class="brand" href="/" aria-label="澄构 CENGKO 首页"><img src="public/assets/cengko-logo.png" alt="CENGKO" width="2172" height="724"><span>外贸 AI 助手</span></a>
+ <a class="btn pri sm" href="#contact">预约试用</a>
+</nav>
+
+<header class="band"><div class="wrap hero">
+ <div class="txt">
+  <div class="kicker">给外贸与跨境电商公司</div>
+  <h1>广告后台说赚了，<br>账上却没钱？</h1>
+  <p class="lead">把各平台的广告花费和店铺订单合在一起，扣掉货款、运费、平台费和退款，每天告诉你哪个产品真的在赚，哪个在亏。</p>
+  <div class="acts"><a class="btn pri" href="#contact">预约试用</a><a class="link" href="#calc">先算算你们现在花多少工时</a></div>
+ </div>
+ <div class="chat" aria-label="AI 助手对话示范">
+  <div class="hd"><span>和 AI 助手的对话</span><span class="tag demo">示范数据</span></div>
+  <div class="q">这个月哪个产品在亏？</div>
+  <div class="a">
+   <div>有两个产品投了广告却在亏：</div>
+   <div><b>蓝牙耳机 X2</b>　亏损 <span class="loss num">¥3,264</span><br><small>后台 ROAS 2.35，保本需要 4.1</small></div>
+   <div><b>车载迷你吸尘器</b>　亏损 <span class="loss num">¥2,810</span><br><small>后台 ROAS 2.0，保本需要 2.91</small></div>
+   <div>最赚的是 LED 灯带，利润 <span class="gain num">¥12,157</span>。</div>
+  </div>
+ </div>
+</div></header>
+
+<section class="band dark"><div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+ <h2>外贸公司每天都在重复的三件事</h2>
+ <div class="row">
+  <div class="pain"><h3>逐个后台拉报表</h3><p>Meta、Google、TikTok、Amazon 各开一次，下载、贴进表格、再整理。每天早上先花掉一段时间。</p></div>
+  <div class="pain"><h3>广告数字对不上利润</h3><p>后台只显示广告回报，不扣货款、运费、退货。ROAS 看起来不错的产品，算完可能在亏。</p></div>
+  <div class="pain"><h3>经验跟着人走</h3><p>判断哪个广告该停、哪个该加，全靠投手个人。人一离职，打法也带走。</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+ <div><h2>AI 助手替你做什么</h2><p class="mute" style="margin-top:8px">每一项都标明目前是否已经可以使用。</p></div>
+ <div class="cards">
+  <div class="card"><span class="tag live">已可使用</span><h3>算出每个产品的真实利润</h3><p>销售额扣掉退款、产品成本、平台费、运费和广告花费。同时算出保本 ROAS，一眼看出哪个产品的广告在亏钱。</p></div>
+  <div class="card"><span class="tag live">已可使用</span><h3>每天自动出一份日报</h3><p>当天的销售、花费、利润，和前七天比是高是低，哪些产品需要处理。写成一段文字，可以直接转给老板。</p></div>
+  <div class="card"><span class="tag live">已可使用</span><h3>亏损预警</h3><p>投了广告却在亏的产品、没填成本的产品、没有对应到产品的广告花费，系统主动列出来，最严重的排最前。</p></div>
+  <div class="card"><span class="tag live">已可使用</span><h3>用说的就能查</h3><p>直接问「这周 TikTok 花了多少」「哪个产品利润率最高」。不用学各家后台，也不用会做表格。另有网页看板可以看。</p></div>
+  <div class="card later"><span class="tag soon">即将支持</span><h3>直接连接广告账号和店铺</h3><p>授权一次，数据每天自动同步，不用再导出文件。目前请先用表格导入订单和广告花费。</p></div>
+  <div class="card later"><span class="tag soon">规划中</span><h3>AI 提出调整，你确认后执行</h3><p>例如建议暂停亏损的广告、调整预算。每一步都要你点确认才会动到广告账号。</p></div>
+ </div>
+</div></section>
+
+<section class="band soft"><div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+ <h2>三步开始</h2>
+ <div class="row">
+  <div class="step"><b>1</b><h3>导入三张表</h3><p>订单、广告花费、产品成本。表头用中文或英文都可以。</p></div>
+  <div class="step"><b>2</b><h3>系统自动对账</h3><p>把广告花费对上订单，算出整体和每个产品的真实利润。</p></div>
+  <div class="step"><b>3</b><h3>问 AI 或看看板</h3><p>每天收日报，有问题直接问，或打开网页看板看趋势。</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="calc"><div class="wrap row calc" style="gap:40px">
+ <div class="form">
+  <h2>算算你们现在花多少工时</h2>
+  <p class="mute">填入你们自己的数字。拉报表、对账、盯盘这些重复工作，是 AI 助手最先能接手的部分。</p>
+  <div class="field"><label for="people">负责投放和报表的人数</label><input id="people" type="number" min="0" step="1" value="3"></div>
+  <div class="field"><label for="hours">每人每天花在报表、对账、盯盘的小时数</label><input id="hours" type="number" min="0" max="24" step="0.5" value="2"></div>
+  <div class="field"><label for="salary">每人每月人力成本（用你们的币种）</label><input id="salary" type="number" min="0" step="100" value="6000"></div>
+ </div>
+ <div class="out" aria-live="polite">
+  <div><div class="l">你们每月花在这些重复工作上的工时</div><div class="big num"><span id="monthHours">132</span> 小时</div></div>
+  <div><div class="l">对应的每月人力成本</div><div class="mid num" id="monthCost">4,500</div></div>
+  <p>按每月 22 个工作日、每天 8 小时计算。这是你们目前投入的成本，不是保证节省的金额；实际能省多少，取决于你们的流程，试用后才看得出来。</p>
+ </div>
+</div></section>
+
+<section class="band white"><div class="wrap row" style="gap:40px">
+ <div class="col">
+  <h2 style="font-size:28px">支持的平台</h2>
+  <p class="mute">现在可以用表格导入以下平台的数据；账号直连正在开发。</p>
+  <div class="chips"><span>Meta（Facebook、Instagram）</span><span>Google Ads</span><span>TikTok Ads</span><span>Amazon 广告</span><span>Shopify</span><span>Amazon 卖家后台</span><span>TikTok Shop</span></div>
+ </div>
+ <div class="col">
+  <h2 style="font-size:28px">你的数据和账号</h2>
+  <ul class="safe">
+   <li><b>只读。</b>目前版本只查看数据，不会修改你的任何广告。</li>
+   <li><b>各公司隔离。</b>每家公司的数据分开存放，互相看不到。</li>
+   <li><b>算法公开。</b>利润怎么算写得清清楚楚，可以按你们财务的口径调整。</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap end">
+ <h2>用你们自己的数据试一次</h2>
+ <p class="mute" style="max-width:36em">带上最近一个月的订单和广告花费，我们帮你导入，当场看到每个产品的真实利润。</p>
+ <a class="btn pri" href="mailto:327751535@qq.com?subject=%E9%A2%84%E7%BA%A6%E5%A4%96%E8%B4%B8%20AI%20%E5%8A%A9%E6%89%8B%E8%AF%95%E7%94%A8">预约试用</a>
+ <div class="contact"><span>电话 <a href="tel:+8615006555991">+86 150 0655 5991</a></span><span>邮箱 <a href="mailto:327751535@qq.com">327751535@qq.com</a></span></div>
+</div></section>
+
+<footer><div class="wrap">澄构 CENGKO　页面中的对话为示范数据，非真实客户数字。　<a href="/">返回官网首页</a></div></footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; };
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+  function update() {
+    var p = num($('people').value), h = Math.min(num($('hours').value), 24), s = num($('salary').value);
+    $('monthHours').textContent = fmt(p * h * 22);
+    $('monthCost').textContent = fmt(p * s * Math.min(h / 8, 1));
+  }
+  ['people', 'hours', 'salary'].forEach(function (id) { $(id).addEventListener('input', update); });
+  update();
+})();
+</script>
+</body>
+</html>
