@@ -178,6 +178,7 @@ aside{background:#ffffffd9}
 .gd-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gd-step{padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px}.gd-step b.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;margin-bottom:8px}.gd-step h3{font-size:16px;margin:0 0 6px}.gd-step p{font-size:14px;color:var(--mute);margin:0}
 .gd-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gd-way{padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px}.gd-way small{display:block;color:var(--teal);font-weight:800;letter-spacing:.06em;margin-bottom:6px}.gd-way h3{font-size:17px;margin:0 0 6px}.gd-way p,.gd-way li{font-size:14px;color:#3c4a5e}.gd-way ul,.gd-way ol{padding-left:18px;margin:8px 0 0;display:grid;gap:4px}.gd-way .eg{margin-top:10px;padding:10px 12px;background:#f6f8fa;border-radius:10px;font-size:13px;color:#3c4a5e}
 .gd-trial{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:20px;background:#fff3e8;border:1px solid #f6c9a5;border-radius:16px;margin-bottom:16px}.gd-trial h2{margin:0 0 6px;font-size:20px}.gd-trial p{margin:0;font-size:14px;color:#3c4a5e;max-width:640px}
+.cx-code{display:grid;gap:12px;margin:14px 0}.cx-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;background:#f6f8fa;border:1px solid var(--line);border-radius:12px}.cx-row small{flex:0 0 100%;color:var(--mute);font-weight:700}.cx-row b{font-size:26px;letter-spacing:.06em;font-variant-numeric:tabular-nums;word-break:break-all}.cx-row .acts{margin-left:auto}
 .gd-faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.gd-faq summary{cursor:pointer;font-weight:700;font-size:15px}.gd-faq p{font-size:14px;color:#3c4a5e;margin:8px 0 0}
 @media(max-width:760px){.gd-steps,.gd-ways{grid-template-columns:minmax(0,1fr)}}
 .sec{font-size:15px;font-weight:700;color:var(--mute);margin:26px 0 10px}
@@ -255,8 +256,8 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const toast = html => { const t = $('toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); };
 
 /* nav */
-const ICON = { guide: '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>', services: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>', overview: '<path d="M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z"/>', order: '<path d="M6 6h15l-2 9H8zM6 6 5 3H2M9 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1"/>', hosts: '<rect x="3" y="6" width="18" height="10" rx="3"/><path d="M8 20h8"/>', usage: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', orders: '<path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/>', renew: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>' };
-const PAGES = [['overview', '总览', 'Overview'], ['order', '订购套餐', 'Order a plan'], ['guide', '使用指南', 'How to use'], ['services', '企业服务', 'Business services'], ['hosts', '我的工作台', 'My workstations'], ['usage', '使用情况', 'Usage'], ['orders', '订单与发票', 'Orders & invoices'], ['renew', '续费 / 充值', 'Renew / Top up']];
+const ICON = { connect: '<path d="M3 5h18v11H3zM8 20h8M12 16v4"/>', guide: '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>', services: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>', overview: '<path d="M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z"/>', order: '<path d="M6 6h15l-2 9H8zM6 6 5 3H2M9 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1"/>', hosts: '<rect x="3" y="6" width="18" height="10" rx="3"/><path d="M8 20h8"/>', usage: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', orders: '<path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/>', renew: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>' };
+const PAGES = [['overview', '总览', 'Overview'], ['order', '订购套餐', 'Order a plan'], ['guide', '使用指南', 'How to use'], ['services', '企业服务', 'Business services'], ['hosts', '我的工作台', 'My workstations'], ['connect', '连接工作台', 'Connect'], ['usage', '使用情况', 'Usage'], ['orders', '订单与发票', 'Orders & invoices'], ['renew', '续费 / 充值', 'Renew / Top up']];
 const soon = () => S.hosts.filter(h => daysLeft(h.expiry) <= 7);
 const drawNav = cur => { const pend = S.orders.filter(o => o.status === 'pending').length;
   $('nav').innerHTML = PAGES.map(([id, z, e]) => `<a class="nv${id === cur ? ' on' : ''}" href="#${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${T(z, e)}${id === 'renew' && soon().length ? `<span class="bd">${soon().length}</span>` : ''}${id === 'orders' && pend ? `<span class="bd">${pend}</span>` : ''}</a>`).join(''); };
@@ -268,7 +269,7 @@ const getType = f => document.querySelector(`[data-f="${f}"][aria-pressed="true"
 const setType = (f, type) => { document.querySelectorAll(`[data-f="${f}"]`).forEach(x => x.setAttribute('aria-pressed', x.dataset.atype === type)); const w = $(f + 'CoWrap'), i = $(f + 'Co'); if (w) w.hidden = type !== 'company'; if (i) { i.required = type === 'company'; if (type === 'company') i.focus(); } };
 const coVal = f => getType(f) === 'company' ? ($(f + 'Co')?.value.trim() || '') : '';
 const dname = () => S.company || S.contact || S.user?.mail || '';
-const NEED = ['overview', 'hosts', 'usage', 'orders', 'renew'];
+const NEED = ['overview', 'hosts', 'connect', 'usage', 'orders', 'renew'];
 const gate = (z, e) => top(z, e) + `<div class="card gate"><h2>${T('请先登录', 'Please sign in')}</h2><p class="note">${T('登录后可查看工作台、使用期限、使用情况、订单与发票，以及续费。还没有账号？注册只需一分钟。', 'Sign in to see your workstations, service period, usage, orders and renewals. No account yet? Registering takes a minute.')}</p><div class="acts" style="justify-content:center"><button type="button" class="btn" data-auth="login">${T('登录', 'Sign in')}</button><button type="button" class="btn pri" data-auth="register">${T('注册新账号', 'Create an account')}</button></div><p class="note"><a href="#order">${T('先看看套餐和价格 →', 'Browse plans and prices →')}</a></p></div>`;
 const noHost = () => `<div class="card empty">${T('还没有工作台。', 'No workstations yet.')} <a href="#order">${T('去订购', 'Order one')}</a></div>`;
 const banner = () => soon().map(h => { const d = daysLeft(h.expiry); return `<div class="banner"><span>${T(`工作台 <b class="num">${h.id}</b> ${d < 0 ? '已过期' : `还有 <b class="num">${d}</b> 天到期`}，到期后会暂停远程连接，资料保留 30 天。`, `Workstation <b class="num">${h.id}</b> ${d < 0 ? 'has expired' : `expires in <b class="num">${d}</b> days`}. Remote access pauses after expiry; data is kept for 30 days.`)}</span><a class="btn sm warm" href="#renew" data-host="${h.id}">${T('立即续费', 'Renew now')}</a></div>`; }).join('');
@@ -356,6 +357,41 @@ V.orders = () => top('订单与发票', 'Orders & invoices') + aiOrders() + `<h2
 const L = (z, e) => document.documentElement.classList.contains('en') ? e : z;
 
 let rHost = null, rMonths = 1;
+/* connect: UU device code and verification code for the customer's own workstation (Supabase host_access, readable only by that customer) */
+let ACC = { for: null, rows: null, err: '' };
+const loadAccess = () => { const me = S.user?.id; ACC = { for: me, rows: null, err: '' };
+  if (!SB) { ACC.rows = []; return; }
+  SB.from('host_access').select('host_id, uu_device, uu_code, expires_on').order('host_id').then(({ data, error }) => { if (ACC.for !== me) return;
+    ACC.rows = error ? [] : data || []; ACC.err = error ? error.message : ''; if (location.hash === '#connect') render(); }); };
+const cxRow = (zh, en, val, key, hide) => `<div class="cx-row"><small>${T(zh, en)}</small><b id="cx-${key}" data-v="${esc(val)}">${hide ? '••••••' : esc(val)}</b><div class="acts">${hide ? `<button type="button" class="btn sm" data-cxshow="${key}">${T('显示', 'Show')}</button>` : ''}<button type="button" class="btn sm pri" data-cxcopy="${key}">${T('复制', 'Copy')}</button></div></div>`;
+V.connect = () => { if (ACC.for !== S.user?.id) loadAccess();
+  const head = top('连接工作台', 'Connect');
+  if (ACC.rows === null) return head + `<div class="card empty">${T('正在读取连接信息…', 'Loading connection details…')}</div>`;
+  const prep = `<section class="biz-section"><h2>${T('先准备好', 'Get ready')}</h2><div class="gd-steps">
+    <div class="gd-step"><b class="n">1</b><h3>${T('下载 UU 远程', 'Install UU Remote')}</h3><p>${T('在官方网站或手机应用商店搜索「UU 远程」下载安装，支持 Windows、Mac、iPhone、安卓。', 'Search for “UU Remote” on its official site or your app store. It runs on Windows, Mac, iPhone and Android.')}</p></div>
+    <div class="gd-step"><b class="n">2</b><h3>${T('开通 SVIP 会员', 'Get UU SVIP')}</h3><p>${T('需要开通 UU 远程 SVIP 会员才能连接。会员费付给 UU 远程，不在澄构套餐里。', 'A UU Remote SVIP membership is required to connect. It is paid to UU Remote and is not part of CENGKO plans.')}</p></div>
+    <div class="gd-step"><b class="n">3</b><h3>${T('登录 UU 账号', 'Sign in to UU')}</h3><p>${T('用自己的手机号登录 UU 远程，等这里出现设备码就可以连接。', 'Sign in to UU Remote with your own phone number, then connect once the device code appears here.')}</p></div></div></section>`;
+  if (!ACC.rows.length) {
+    if (!S.hosts.length && !S.settingUp) return head + `<div class="card empty">${T('你还没有订购工作台。订购并付款后，开通时设备码和验证码会显示在这一页。', 'You have no workstation yet. After you order and pay, the device code and verification code appear on this page when it goes live.')} <a href="#order">${T('去订购', 'Order a plan')}</a></div>`;
+    return head + `<div class="card"><p class="aiMsg ok" style="margin:0">${T('设备配置中，一般付款后 1–7 天完成。开通后，设备码和验证码会显示在这一页，不用等邮件。', 'Your workstation is being set up, usually within 1–7 days of payment. When it goes live, the device code and verification code appear on this page; no need to wait for an email.')}</p></div>` + prep;
+  }
+  return head + ACC.rows.map(a => { const h = S.hosts.find(x => x.id === a.host_id), exp = h?.expiry || a.expires_on, k = a.host_id.replace(/[^\w-]/g, '');
+    return `<div class="card" style="margin-bottom:14px"><header style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b class="num" style="font-size:18px">${esc(a.host_id)}</b>${h ? `<div class="note">${T(PLANS[h.plan]?.z || '', PLANS[h.plan]?.e || '')}</div>` : ''}</div>${exp ? `<span class="note">${T('到期日', 'Expires')} ${fdate(exp)}</span>` : ''}</header>
+      <div class="cx-code">${cxRow('UU 设备码', 'UU device code', a.uu_device, k + '-d', false)}${cxRow('UU 验证码', 'UU verification code', a.uu_code, k + '-c', true)}</div>
+      <p class="smallprint" style="margin:0">${T('设备码和验证码只给你本人用，请不要转给别人。怀疑泄露请马上联系我们更换。', 'These codes are for you only. Do not share them. If you think they have leaked, contact us to change them.')}</p></div>`; }).join('') + `
+  <section class="biz-section"><h2>${T('怎么连', 'How to connect')}</h2><div class="gd-steps">
+    <div class="gd-step"><b class="n">1</b><h3>${T('打开 UU 远程', 'Open UU Remote')}</h3><p>${T('在自己的电脑或手机上打开 UU 远程（需要 SVIP 会员）。', 'Open UU Remote on your own computer or phone (SVIP membership required).')}</p></div>
+    <div class="gd-step"><b class="n">2</b><h3>${T('输入设备码和验证码', 'Enter both codes')}</h3><p>${T('在「远程协助」里粘贴上面的设备码，点连接，再粘贴验证码。', 'Paste the device code above under remote control, connect, then paste the verification code.')}</p></div>
+    <div class="gd-step"><b class="n">3</b><h3>${T('开始使用', 'Start working')}</h3><p>${T('看到工作台桌面就连上了。用完直接关掉 UU 远程，主机会一直开着，任务不会停。', 'When you see the workstation desktop you are connected. Close UU Remote when done; the machine stays on and tasks keep running.')}</p></div></div></section>
+  <section class="biz-section"><h2>${T('怎么用', 'How to use it')}</h2><div class="gd-ways">
+    <div class="gd-way"><small>${T('最简单', 'EASIEST')}</small><h3>${T('Claude 桌面版', 'Claude desktop app')}</h3><p>${T('点开桌面上的 Claude，像聊天一样打字提问：写文案、改方案、整理资料、翻译。', 'Open Claude on the desktop and type: write copy, revise proposals, organise material, translate.')}</p></div>
+    <div class="gd-way"><small>${T('跑任务', 'RUN TASKS')}</small><h3>${T('Claude Code', 'Claude Code')}</h3><p>${T('交给它一整件事，比如批量处理文件、做网页、整理表格；它会自己一步步做完，你中途看进度就行。', 'Hand it a whole job, such as batch-processing files, building a page or tidying a spreadsheet; it works step by step while you check progress.')}</p></div>
+    <div class="gd-way"><small>${T('随时看', 'ANYWHERE')}</small><h3>${T('手机看进度', 'Check from your phone')}</h3><p>${T('手机上的 UU 远程用同样的设备码和验证码，出门也能看任务跑到哪了。', 'UU Remote on your phone uses the same codes, so you can check tasks while out.')}</p></div>
+    <div class="gd-way"><small>${T('更多', 'MORE')}</small><h3>${T('完整使用指南', 'Full guide')}</h3><p>${T('长任务怎么跑、常见问题，都在使用指南里。', 'Long tasks and FAQs are in the full guide.')} <a href="#guide">${T('打开使用指南', 'Open the guide')}</a></p></div></div></section>
+  <section class="biz-section gd-faq"><h2>${T('注意事项', 'Notes')}</h2>
+    <details><summary>${T('连不上怎么办？', 'Cannot connect?')}</summary><p>${T('先确认 UU 远程已开通 SVIP、设备码和验证码没有多余空格。还连不上请打电话 +86 150 0655 5991 或写信到 327751535@qq.com。', 'Check your UU SVIP membership and that the codes have no extra spaces. Still stuck? Call +86 150 0655 5991 or email 327751535@qq.com.')}</p></details>
+    <details><summary>${T('到期后会怎样？', 'What happens at expiry?')}</summary><p>${T('到期后远程连接会断开，这一页的设备码也会隐藏；资料保留 30 天，续费后恢复。', 'Remote access stops and the codes are hidden here; your data is kept for 30 days and returns when you renew.')}</p></details>
+  </section>`; };
 V.guide = () => top('使用指南', 'How to use', false) + `
   <div class="gd-trial"><div><h2>${T('免费试用 3 小时', 'Free 3-hour trial')}</h2><p>${T('联系我们拿到试用的设备码和验证码。连上后自动开始计时 3 小时，右上角显示剩余时间，剩 5 分钟和 1 分钟各提醒一次；时间到自动断开，试用结束。', 'Contact us for a trial device code and verification code. The 3-hour timer starts when you connect, with the time left shown in the top-right corner and reminders at 5 minutes and 1 minute. The session ends automatically when time is up.')}</p></div>
    <div class="acts"><a class="btn pri" href="mailto:327751535@qq.com?subject=%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8%203%20%E5%B0%8F%E6%97%B6">${T('邮件申请试用', 'Request a trial by email')}</a><a class="btn" href="tel:+8615006555991">${T('电话 +86 150 0655 5991', 'Call +86 150 0655 5991')}</a></div></div>
@@ -548,6 +584,8 @@ const planPay = async btn => { const m = $('reqMsg'); btn.disabled = true; m.cla
 document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.reqtype) { REQ.type = b.dataset.reqtype; document.querySelectorAll('[data-reqtype]').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
   if (b.id === 'reqPay') { planPay(b); return; }
+  if (b.dataset.cxshow) { const el = $('cx-' + b.dataset.cxshow); const on = el.textContent === el.dataset.v; el.textContent = on ? '••••••' : el.dataset.v; b.innerHTML = on ? T('显示', 'Show') : T('隐藏', 'Hide'); return; }
+  if (b.dataset.cxcopy) { const v = $('cx-' + b.dataset.cxcopy).dataset.v; navigator.clipboard?.writeText(v).then(() => toast(T('已复制', 'Copied')), () => toast(T('复制失败，请手动选择', 'Copy failed; select it manually'))); return; }
   if (b.dataset.aiamt) { document.querySelectorAll('[data-aiamt]').forEach(x => x.setAttribute('aria-pressed', x === b)); if ($('aiCustom')) $('aiCustom').value = ''; aiSetAmt(+b.dataset.aiamt); }
   else if (b.dataset.aitype) { AI.type = b.dataset.aitype; document.querySelectorAll('[data-aitype]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
   else if (b.id === 'aiGo') aiPay(b); });
@@ -557,7 +595,7 @@ document.addEventListener('click', e => { const b = e.target.closest('button'); 
 /* router */
 const go = id => { if (location.hash !== '#' + id) location.hash = id; else render(); };
 const render = () => { const id = PAGES.some(p => p[0] === location.hash.slice(1)) ? location.hash.slice(1) : (S.user ? 'overview' : 'order'); const pg = PAGES.find(p => p[0] === id);
-  drawNav(id); $('main').innerHTML = (!S.user && NEED.includes(id) ? gate(pg[1], pg[2]) : V[id]()) + (id === 'services' ? `<p class="note" style="margin-top:20px">${T('以上为人民币参考价格，正式范围以书面方案与合同为准。当前网站不在线收款，请通过邮件联系确认项目。', 'Prices are indicative in CNY; final scope is confirmed in a written proposal and contract. This site does not collect payments online. Contact us by email to discuss a project.')}</p>` : `<p class="note" style="margin-top:28px">${T('工作台套餐和 AI 积分都可以用支付宝或微信在线付款；团队工作台、对公转账请用电邮联系。', 'Workstation plans and AI credits can be paid online by Alipay or WeChat; for Team plans or bank transfer, contact us by email.')}</p>`);
+  drawNav(id); $('main').innerHTML = (!S.user && NEED.includes(id) ? gate(pg[1], pg[2]) : V[id]()) + (id === 'services' ? `<p class="note" style="margin-top:20px">${T('以上为人民币参考价格，正式范围以书面方案与合同为准。当前网站不在线收款，请通过邮件联系确认项目。', 'Prices are indicative in CNY; final scope is confirmed in a written proposal and contract. This site does not collect payments online. Contact us by email to discuss a project.')}</p>` : `<p class="note" style="margin-top:28px">${T('工作台套餐和 AI 积分都可以用支付宝或微信在线付款（团队工作台也一样）；对公转账请用电邮联系。', 'Workstation plans (Team included) and AI credits can be paid online by Alipay or WeChat; for bank transfer, contact us by email.')}</p>`);
   if (id === 'order') drawSum();
   if (id === 'usage') requestAnimationFrame(() => document.querySelectorAll('#chart .b').forEach(b => b.style.height = b.dataset.h + '%'));
   window.scrollTo(0, 0); };

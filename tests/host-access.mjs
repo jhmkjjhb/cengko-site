@@ -1,0 +1,30 @@
+// The UU codes are a key to someone's machine: only the assigned customer, signed in and before
+// expiry, may read them, and no customer may write them.
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const {PGlite}=await import(process.env.PGLITE);
+const db=new PGlite();let n=0;const ok=(v,m)=>{assert(v,m);n++;};
+const A='a0000000-0000-4000-8000-000000000001',B='b0000000-0000-4000-8000-000000000002';
+await db.exec(`CREATE ROLE anon;CREATE ROLE authenticated;CREATE SCHEMA auth;
+CREATE TABLE auth.users(id uuid PRIMARY KEY,email text);
+CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql AS $$SELECT nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+GRANT USAGE ON SCHEMA public TO anon,authenticated;GRANT USAGE ON SCHEMA auth TO anon,authenticated;GRANT EXECUTE ON FUNCTION auth.uid() TO anon,authenticated;
+INSERT INTO auth.users VALUES('${A}','alice@example.test'),('${B}','bob@example.test');`);
+const sql=fs.readFileSync(new URL('../supabase/host_access_migration.sql',import.meta.url),'utf8');
+await db.exec(sql);await db.exec(sql);n++;
+await db.exec(`INSERT INTO host_access(host_id,customer_email,uu_device,uu_code) VALUES(' CK-01 ',' Alice@Example.test','111 222 333','abc123');
+INSERT INTO host_access(host_id,customer_email,uu_device,uu_code,expires_on) VALUES('CK-02','bob@example.test','444','old',current_date-1);`);
+ok((await db.query(`SELECT customer_id FROM host_access WHERE host_id='CK-01'`)).rows[0].customer_id===A,'store types the email, any case, and it maps to the account');
+await assert.rejects(db.exec(`INSERT INTO host_access(host_id,customer_email,uu_device,uu_code) VALUES('CK-09','nobody@example.test','1','2')`),/找不到注册邮箱/);n++;
+const as=async(who,role='authenticated')=>{await db.exec(`RESET ROLE;SET request.jwt.claim.sub='${who}';SET ROLE ${role}`);return (await db.query('SELECT host_id,uu_code FROM host_access ORDER BY 1')).rows;};
+let r=await as(A);ok(r.length===1&&r[0].host_id==='CK-01'&&r[0].uu_code==='abc123','Alice sees only her own machine');
+r=await as(B);ok(r.length===0,'Bob cannot see Alice\'s codes, and his expired row is hidden');
+r=await as('','anon').catch(e=>e);ok(r instanceof Error,'signed-out visitors cannot read the table');
+await db.exec(`RESET ROLE;SET request.jwt.claim.sub='${A}';SET ROLE authenticated`);
+await assert.rejects(db.exec(`UPDATE host_access SET uu_code='x'`),/permission denied/);n++;
+await assert.rejects(db.exec(`INSERT INTO host_access(host_id,customer_id,uu_device,uu_code) VALUES('CK-03','${A}','1','2')`),/permission denied/);n++;
+await db.exec('RESET ROLE');
+await db.exec(`UPDATE host_access SET expires_on=current_date+30 WHERE host_id='CK-02'`);
+r=await as(B);ok(r.length===1&&r[0].host_id==='CK-02','renewing (moving the expiry) shows the codes again');
+await db.exec('RESET ROLE');await db.exec(`UPDATE host_access SET customer_email='bob@example.test' WHERE host_id='CK-01'`);
+r=await as(A);ok(r.length===0,'reassigning the machine to Bob hides it from Alice at once');
+console.log(`PASS ${n} host access checks`);
