@@ -705,11 +705,11 @@ races.forEach(r => raceIO.observe(r));
   const KEY = 'cengko-promo', st = JSON.parse(sessionStorage.getItem(KEY) || '{"n":0,"off":false}');
   if (st.off) return;
   const MSG = [
-    ['12 个月 88 折', '标准工作台月均 ¥703 · 一次付清', '12 months at 12% off', 'Standard from ¥703/month · paid up front'],
-    ['含 Claude Pro 订阅', '专属 Claude 主机每月 ¥799 起', 'Claude Pro included', 'Dedicated Claude host from ¥799/month'],
-    ['6 个月 95 折', '高频工作台月均 ¥1,709 · 含 Claude Max', '6 months at 5% off', 'High-use from ¥1,709/month · Claude Max included'],
+    ['12 个月 88 折', '标准工作台月均 ¥879 · 一次付清', '12 months at 12% off', 'Standard from ¥879/month · paid up front'],
+    ['含 Claude Pro 订阅', '专属 Claude 主机每月 ¥999 起', 'Claude Pro included', 'Dedicated Claude host from ¥999/month'],
+    ['6 个月 95 折', '高频工作台月均 ¥1,899 · 含 Claude Max', '6 months at 5% off', 'High-use from ¥1,899/month · Claude Max included'],
     ['配置排队中', '付款后约 1–7 天完成配置，电邮发送连接方式', 'Setup is queued', 'Ready about 1–7 days after payment; access sent by email'],
-    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · ¥2,999/月', 'Power plan includes Claude Ultra', '20x Pro usage · ¥2,999/month'],
+    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · ¥3,199/月', 'Power plan includes Claude Ultra', '20x Pro usage · ¥3,199/month'],
     ['只需电邮即可下单', '不用填电话，验证码发到你的电邮', 'Order with just an email', 'No phone needed; the code goes to your inbox'],
   ];
   const el = document.getElementById('ptoast'), rnd = (a, b) => a + Math.random() * (b - a);
