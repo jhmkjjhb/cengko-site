@@ -230,17 +230,18 @@ const fdate = s => { const d = parse(s); return T(`${d.getFullYear()}年${d.getM
 const daysLeft = s => Math.round((parse(s) - today()) / 864e5);
 
 const PLANS = {
-  std: { z: '标准工作台', e: 'Standard', m: 999, dz: '个人日常使用', de: 'Everyday individual use', fz: ['含 Claude Pro 订阅', '1 台专用 Mac mini', 'Claude 安装与配置', '远程连接与工作日支持'], fe: ['Claude Pro subscription included', '1 dedicated Mac mini', 'Claude installed and set up', 'Remote access and weekday support'] },
-  pro: { z: '高频工作台', e: 'High-use', m: 1999, dz: '个人高频使用', de: 'Heavy individual use', fz: ['含 Claude Max 订阅（Pro 的 5 倍用量）', 'Opus / Sonnet / Haiku 按任务选用', '优先支持'], fe: ['Claude Max included (5x Pro usage)', 'Opus / Sonnet / Haiku by task', 'Priority support'] },
-  max: { z: '重度工作台', e: 'Power', m: 3199, dz: '重度任务与长时间协作', de: 'Long, demanding sessions', fz: ['含 Claude Ultra 订阅（Pro 的 20 倍用量）', '长时间任务运行', '专属顾问'], fe: ['Claude Ultra included (20x Pro usage)', 'Long-running tasks', 'Dedicated adviser'] },
+  std: { z: '标准工作台', e: 'Standard', m: 999, dz: '个人日常使用', de: 'Everyday individual use', fz: ['含 Claude Pro 订阅', '1 台专用 Mac mini（M4）', 'Claude 安装与配置', '远程连接与工作日支持'], fe: ['Claude Pro subscription included', '1 dedicated Mac mini (M4)', 'Claude installed and set up', 'Remote access and weekday support'] },
+  pro: { z: '高频工作台', e: 'High-use', m: 2199, dz: '个人高频使用', de: 'Heavy individual use', fz: ['含 Claude Max 订阅（Pro 的 5 倍用量）', 'Opus / Sonnet / Haiku 按任务选用', '优先支持'], fe: ['Claude Max included (5x Pro usage)', 'Opus / Sonnet / Haiku by task', 'Priority support'] },
+  max: { z: '重度工作台', e: 'Power', m: 3299, dz: '重度任务与长时间协作', de: 'Long, demanding sessions', fz: ['含 Claude Ultra 订阅（Pro 的 20 倍用量）', '长时间任务运行', '专属顾问'], fe: ['Claude Ultra included (20x Pro usage)', 'Long-running tasks', 'Dedicated adviser'] },
   team: { z: '团队工作台', e: 'Team', m: 3500, dz: '团队环境与成员配置', de: 'Team setup and members', fz: ['含 Claude Team 席位', '多成员账号与权限', '团队共享知识库', '月度使用复盘'], fe: ['Claude Team seats included', 'Member accounts and permissions', 'Shared knowledge base', 'Monthly usage review'] },
 };
-const DISC = { 1: [1, '', ''], 6: [.95, '95 折', '5% off'], 12: [.88, '88 折', '12% off'] };
-const CYCLES = [1, 6, 12];
+/* workstation plans (Mac mini M4): new and renewal are 3 months only, no discount; must match pay/server.js */
+const DISC = { 3: [1, '', ''] };
+const CYCLES = [3];
 const price = (plan, months) => { const base = PLANS[plan].m * months, d = DISC[months]; return d ? Math.round(base * d[0]) : base; };
 const discLine = (months, saved) => DISC[months] && DISC[months][1] ? `<div class="line"><span>${T(`${months} 个月优惠（${DISC[months][1]}）`, `${months}-month discount (${DISC[months][2]})`)}</span><span class="num">−${RMB(saved)}</span></div>` : '';
 const RULES = () => `<div class="card rules"><h2>${T('购买规则', 'Purchase terms')}</h2><ul>
- <li>${T('6 个月享 95 折，12 个月享 88 折，需一次性付清全款，不可拆分。', '6 months at 5% off and 12 months at 12% off, paid in full up front; not split into instalments.')}</li>
+ <li>${T('新租和续费每次都是 3 个月，按月价 × 3 一次付清，不打折，不可拆分。', 'New plans and renewals are 3 months each, paid up front at 3 × the monthly price; no discount, not split into instalments.')}</li>
  <li>${T('中途退订时，已用月份按月付原价折算，差额从退款中扣除。', 'If cancelled early, months used are charged at the monthly price and deducted from the refund.')}</li>
  <li>${T('专属顾问等权益随整包生效，拆月不享受。', 'Package benefits such as the dedicated adviser apply to the full term only.')}</li>
  <li>${T('价格按公开行情与成本核算制定，可能调整，以下单时页面标价为准。', 'Prices follow market rates and costs and may change; the price shown when you order applies.')}</li></ul></div>`;
@@ -292,7 +293,7 @@ V.overview = () => {
 };
 const stTag = s => s === 'paid' ? `<span class="st paid">${T('已付款', 'Paid')}</span>` : s === 'pending' ? `<span class="st pending">${T('待付款', 'Awaiting payment')}</span>` : `<span class="st void">${T('已取消', 'Cancelled')}</span>`;
 
-let sel = { plan: 'pro', months: 1 };
+let sel = { plan: 'pro', months: 3 };
 V.services = () => top('企业智能体', 'AI for business') + `
   <section class="biz-hero">
    <span class="biz-kicker">${T('澄构 · 企业 AI 落地', 'CENGKO · AI implementation')}</span>
@@ -331,7 +332,7 @@ V.services = () => top('企业智能体', 'AI for business') + `
   <div class="biz-contact"><div><b>${T('带一个真实任务来聊。', 'Bring one real task to discuss.')}</b><div class="smallprint">${T('告诉我们谁在做、每周做几次、资料放在哪里。我们会先判断是否适合自动化。', 'Tell us who does it, how often, and where the information lives. We will first assess whether it suits automation.')}</div></div><a class="btn pri" href="mailto:327751535@qq.com?subject=%E4%BC%81%E4%B8%9AAI%E6%9C%8D%E5%8A%A1%E5%92%A8%E8%AF%A2">${T('发送业务需求', 'Send your use case')}</a></div>`;
 V.order = () => top('订购套餐', 'Order a plan') + `
   <div class="seg" role="group" aria-label="cycle">${CYCLES.map(m => `<button type="button" data-months="${m}" aria-pressed="${sel.months === m}">${T(m + ' 个月', m + (m > 1 ? ' months' : ' month'))}${DISC[m][1] ? `<em>${T(DISC[m][1], DISC[m][2])}</em>` : ''}</button>`).join('')}</div>
-  <div class="plans">${Object.entries(PLANS).map(([k, p]) => `<button type="button" class="plan" data-plan="${k}" aria-pressed="${sel.plan === k}"><b>${T(p.z, p.e)}</b><span class="note">${T(p.dz, p.de)}</span>${sel.months === 1 ? `<span class="p num">${RMB(p.m)}${p.from ? T(' 起', '+') : ''}<small>${T(' /月', ' /mo')}</small></span>` : `<span class="p num">${RMB(price(k, sel.months))}${p.from ? T(' 起', '+') : ''}<small>${T(` / ${sel.months} 个月`, ` / ${sel.months} mo`)}</small></span><span class="avg">${T('月均', 'Avg.')} ${RMB(Math.round(price(k, sel.months) / sel.months))}${T(' · 原价 ', ' · was ')}<s>${RMB(p.m)}</s></span>`}<ul>${p.fz.map((f, i) => `<li>${T(f, p.fe[i])}</li>`).join('')}</ul></button>`).join('')}</div>
+  <div class="plans">${Object.entries(PLANS).map(([k, p]) => `<button type="button" class="plan" data-plan="${k}" aria-pressed="${sel.plan === k}"><b>${T(p.z, p.e)}</b><span class="note">${T(p.dz, p.de)}</span><span class="p num">${RMB(p.m)}<small>${T(' /月', ' /mo')}</small></span><span class="avg">${T(`${sel.months} 个月付 `, `${sel.months} months: `)}${RMB(price(k, sel.months))}</span><ul>${p.fz.map((f, i) => `<li>${T(f, p.fe[i])}</li>`).join('')}</ul></button>`).join('')}</div>
   <div class="checkout"><div class="card"><h2>${T('下单资料', 'Order details')}</h2><form id="of" class="form" autocomplete="on">
    ${acctSeg('o', S.company ? 'company' : 'person')}${coField('o', S.company ? 'company' : 'person', S.company)}
    <label>${T('联系人', 'Contact person')}<input id="oName" required value="${esc(S.contact)}"></label>
@@ -356,7 +357,7 @@ V.orders = () => top('订单与发票', 'Orders & invoices') + aiOrders() + `<h2
   <td class="r num" data-l="${L('金额', 'Amount')}">${RMB(o.amount)}</td><td data-l="${L('状态', 'Status')}">${stTag(o.status)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="card empty">${T('还没有订单。在线付款成功后，订单会显示在这里。', 'No orders yet. Orders appear here once paid online.')} <a href="#order">${T('去订购', 'Order a plan')}</a></div>`);
 const L = (z, e) => document.documentElement.classList.contains('en') ? e : z;
 
-let rHost = null, rMonths = 1;
+let rHost = null, rMonths = 3;
 /* connect: UU device code and verification code for the customer's own workstation (Supabase host_access, readable only by that customer) */
 let ACC = { for: null, rows: null, err: '' };
 const loadAccess = () => { const me = S.user?.id; ACC = { for: me, rows: null, err: '' };
@@ -431,7 +432,7 @@ V.guide = () => top('使用指南', 'How to use', false) + `
   <div class="gd-trial"><div><h2>${T('免费试用 3 小时', 'Free 3-hour trial')}</h2><p>${T('联系我们拿到试用的设备码和验证码。连上后自动开始计时 3 小时，右上角显示剩余时间，剩 5 分钟和 1 分钟各提醒一次；时间到自动断开，试用结束。', 'Contact us for a trial device code and verification code. The 3-hour timer starts when you connect, with the time left shown in the top-right corner and reminders at 5 minutes and 1 minute. The session ends automatically when time is up.')}</p></div>
    <div class="acts"><a class="btn pri" href="mailto:327751535@qq.com?subject=%E7%94%B3%E8%AF%B7%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8%203%20%E5%B0%8F%E6%97%B6">${T('邮件申请试用', 'Request a trial by email')}</a><a class="btn" href="tel:+8615006555991">${T('电话 +86 150 0655 5991', 'Call +86 150 0655 5991')}</a></div></div>
 
-  <section class="biz-section"><h2>${T('一、怎么连', '1. Connect')}</h2><p class="note">${T('你的 AI 工作台是一台专属 Mac mini，通过「UU 远程」连接，电脑和手机都能用。', 'Your AI workstation is a dedicated Mac mini. You connect with the UU Remote app on a computer or phone.')}</p>
+  <section class="biz-section"><h2>${T('一、怎么连', '1. Connect')}</h2><p class="note">${T('你的 AI 工作台是一台专属 Mac mini（M4），通过「UU 远程」连接，电脑和手机都能用。', 'Your AI workstation is a dedicated Mac mini (M4). You connect with the UU Remote app on a computer or phone.')}</p>
    <div class="gd-steps">
     <div class="gd-step"><b class="n">1</b><h3>${T('下载 UU 远程', 'Install UU Remote')}</h3><p>${T('在官方网站或手机应用商店搜索「UU 远程」下载安装，支持 Windows、Mac、iPhone、安卓。需要开通 UU 远程 SVIP 会员才能连接。', 'Search for “UU Remote” on its official site or your phone’s app store. It runs on Windows, Mac, iPhone and Android. A UU Remote SVIP membership is required to connect.')}</p></div>
     <div class="gd-step"><b class="n">2</b><h3>${T('输入设备码和验证码', 'Enter the codes')}</h3><p>${T('打开 UU 远程，输入我们发给你的设备码，再输入验证码，点连接。', 'Open UU Remote, enter the device code we send you, then the verification code, and connect.')}</p></div>
@@ -458,8 +459,8 @@ V.guide = () => top('使用指南', 'How to use', false) + `
 
   <section class="biz-section"><h2>${T('四、怎么订阅', '4. Subscribe')}</h2>
    <div class="gd-steps">
-    <div class="gd-step"><b class="n">1</b><h3>${T('选套餐', 'Pick a plan')}</h3><p>${T(`标准 ${RMB(PLANS.std.m)}/月（含 Claude Pro）、高频 ${RMB(PLANS.pro.m)}/月（含 Claude Max 5 倍用量）、重度 ${RMB(PLANS.max.m)}/月（含 20 倍用量）、团队 ${RMB(PLANS.team.m)}/月。`, `Standard ${RMB(PLANS.std.m)}/mo (Claude Pro), High-use ${RMB(PLANS.pro.m)}/mo (Claude Max, 5x usage), Power ${RMB(PLANS.max.m)}/mo (20x usage), Team ${RMB(PLANS.team.m)}/mo.`)}</p></div>
-    <div class="gd-step"><b class="n">2</b><h3>${T('选月数，在线付款', 'Choose months and pay online')}</h3><p>${T('6 个月 95 折，12 个月 88 折，需一次付清。在订购页点「去付款」，用支付宝或微信扫码付款；付款后约 1–7 天配好工作台，再用电邮发送连接方式。', '6 months at 5% off, 12 months at 12% off, paid in full. Click Pay now on the order page and pay by Alipay or WeChat. Your workstation is ready about 1–7 days after payment; access details arrive by email.')}</p></div>
+    <div class="gd-step"><b class="n">1</b><h3>${T('选套餐', 'Pick a plan')}</h3><p>${T(`都是 Mac mini M4。标准 ${RMB(PLANS.std.m)}/月（含 Claude Pro，3 个月 ${RMB(price('std', 3))}）、高频 ${RMB(PLANS.pro.m)}/月（含 Claude Max 5 倍用量，3 个月 ${RMB(price('pro', 3))}）、重度 ${RMB(PLANS.max.m)}/月（含 20 倍用量，3 个月 ${RMB(price('max', 3))}）、团队 ${RMB(PLANS.team.m)}/月（3 个月 ${RMB(price('team', 3))}）。`, `All on a Mac mini M4. Standard ${RMB(PLANS.std.m)}/mo (Claude Pro; 3 months ${RMB(price('std', 3))}), High-use ${RMB(PLANS.pro.m)}/mo (Claude Max, 5x usage; 3 months ${RMB(price('pro', 3))}), Power ${RMB(PLANS.max.m)}/mo (20x usage; 3 months ${RMB(price('max', 3))}), Team ${RMB(PLANS.team.m)}/mo (3 months ${RMB(price('team', 3))}).`)}</p></div>
+    <div class="gd-step"><b class="n">2</b><h3>${T('一次订 3 个月，在线付款', 'Order 3 months and pay online')}</h3><p>${T('新租和续费都是 3 个月一付，不打折。在订购页点「去付款」，用支付宝或微信扫码付款；付款后约 1–7 天配好工作台，再用电邮发送连接方式。', 'New plans and renewals are paid 3 months at a time, with no discount. Click Pay now on the order page and pay by Alipay or WeChat. Your workstation is ready about 1–7 days after payment; access details arrive by email.')}</p></div>
     <div class="gd-step"><b class="n">3</b><h3>${T('看到期与续费', 'Track and renew')}</h3><p>${T('登录后在「我的工作台」看到期日，到期前在「续费」页续费。过期会暂停远程连接，资料保留 30 天。', 'Sign in to see expiry dates under My workstations and renew on the Renew page. Expired workstations pause remote access; files are kept for 30 days.')}</p></div>
    </div>
    <div class="acts" style="justify-content:flex-start;margin-top:12px"><a class="btn pri" href="#order">${T('去订购套餐', 'Order a plan')}</a></div></section>
@@ -698,11 +699,11 @@ if (SB) SB.auth.getSession().then(async ({ data }) => { if (data.session) { awai
   const KEY = 'cengko-promo', st = JSON.parse(sessionStorage.getItem(KEY) || '{"n":0,"off":false}');
   if (st.off) return;
   const MSG = [
-    ['12 个月 88 折', '标准工作台月均 ¥879 · 一次付清', '12 months at 12% off', 'Standard from ¥879/month · paid up front'],
-    ['含 Claude Pro 订阅', '专属 Claude 主机每月 ¥999 起', 'Claude Pro included', 'Dedicated Claude host from ¥999/month'],
-    ['6 个月 95 折', '高频工作台月均 ¥1,899 · 含 Claude Max', '6 months at 5% off', 'High-use from ¥1,899/month · Claude Max included'],
+    ['3 个月一付', '标准工作台 ¥999/月 · 3 个月 ¥2,997', 'Paid 3 months at a time', 'Standard ¥999/month · ¥2,997 for 3 months'],
+    ['含 Claude Pro 订阅', '专属 Mac mini M4 主机每月 ¥999 起', 'Claude Pro included', 'Dedicated Mac mini M4 host from ¥999/month'],
+    ['高频工作台含 Claude Max', '¥2,199/月 · 3 个月 ¥6,597', 'High-use includes Claude Max', '¥2,199/month · ¥6,597 for 3 months'],
     ['配置排队中', '付款后约 1–7 天完成配置，电邮发送连接方式', 'Setup is queued', 'Ready about 1–7 days after payment; access sent by email'],
-    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · ¥3,199/月', 'Power plan includes Claude Ultra', '20x Pro usage · ¥3,199/month'],
+    ['重度工作台含 Claude Ultra', 'Pro 的 20 倍用量 · ¥3,299/月', 'Power plan includes Claude Ultra', '20x Pro usage · ¥3,299/month'],
     ['只需电邮即可下单', '不用填电话，验证码发到你的电邮', 'Order with just an email', 'No phone needed; the code goes to your inbox'],
   ];
   const el = document.getElementById('ptoast'), rnd = (a, b) => a + Math.random() * (b - a);
