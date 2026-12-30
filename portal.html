@@ -457,7 +457,16 @@ V.guide = () => top('使用指南', 'How to use', false) + `
     <div class="gd-way"><small>${T('可选', 'OPTIONAL')}</small><h3>${T('切换到 ChatGPT', 'Switch to ChatGPT')}</h3><p>${T('工作台上也装了 ChatGPT。用你自己的 ChatGPT 账号登录后，换一个 App 就是换一个模型，同一个问题可以两边对比。ChatGPT 订阅不包含在套餐价格里。', 'ChatGPT is also installed. Sign in with your own ChatGPT account and switch apps to switch models, or compare answers side by side. A ChatGPT subscription is not included in the plan price.')}</p></div>
    </div></section>
 
-  <section class="biz-section"><h2>${T('三、怎么跑长任务', '3. Run long tasks')}</h2><p class="note">${T('工作台不休眠、不关机，交代完任务就可以离开。', 'The workstation never sleeps, so you can leave once a task is under way.')}</p>
+  <section class="biz-section"><h2>${T('三、每天用自己电脑里的资料', '3. Use files from your own computer every day')}</h2><p class="note">${T('AI 只看得到工作台里的文件。设一个同步文件夹，自己电脑和工作台就会自动互传，不用每次手动拖。', 'AI only sees files on the workstation. Set up one synced folder and files move between your computer and the workstation automatically.')}</p>
+   <div class="gd-steps">
+    <div class="gd-step"><b class="n">1</b><h3>${T('两边装同一个网盘', 'Install one cloud drive on both')}</h3><p>${T('用你自己的网盘，例如 Google Drive 或 OneDrive。自己电脑和工作台都装上，登录同一个账号。', 'Use your own cloud drive, such as Google Drive or OneDrive. Install it on your computer and the workstation, and sign in to the same account.')}</p></div>
+    <div class="gd-step"><b class="n">2</b><h3>${T('建两个文件夹', 'Create two folders')}</h3><p>${T('在网盘里建「给 AI」和「AI 完成」。在工作台上把这两个文件夹设成离线可用，AI 才读得到完整文件。', 'In the drive, create “For AI” and “AI done”. On the workstation, make both available offline so AI can read the full files.')}</p></div>
+    <div class="gd-step"><b class="n">3</b><h3>${T('放进去，交代任务', 'Add files and hand over the task')}</h3><p>${T('把资料放进自己电脑的「给 AI」，等同步完，在工作台告诉 Claude Code 要做什么。结果存进「AI 完成」，会自动回到你的电脑。', 'Put files in “For AI” on your computer. Once synced, tell Claude Code on the workstation what to do. Results saved to “AI done” come back to your computer automatically.')}</p></div>
+   </div>
+   <p class="smallprint">${T('可以这样说：「读网盘『给 AI』文件夹里所有报价单，按客户汇总成一张 Excel，存到『AI 完成』文件夹，不要改动原文件。」', 'You can say: “Read all quotes in the For AI folder of my drive, combine them by customer into one Excel file, save it to AI done, and do not change the originals.”')}</p>
+   <p class="smallprint">${T('只同步需要的文件夹，不要把整个网盘放上来。Claude 处理时，内容会传到 Anthropic 的服务器，身份证、银行资料等敏感文件请先想清楚再放。同步文件夹里删掉的文件，两边都会消失，重要资料请另外留一份。到期前请在工作台上退出网盘账号。', 'Sync only the folders you need, not your whole drive. Content Claude works on is sent to Anthropic’s servers, so think before adding ID or bank documents. A file deleted in a synced folder disappears on both sides; keep a separate copy of anything important. Sign out of the drive on the workstation before your plan expires.')}</p></section>
+
+  <section class="biz-section"><h2>${T('四、怎么跑长任务', '4. Run long tasks')}</h2><p class="note">${T('工作台不休眠、不关机，交代完任务就可以离开。', 'The workstation never sleeps, so you can leave once a task is under way.')}</p>
    <div class="gd-steps">
     <div class="gd-step"><b class="n">1</b><h3>${T('交代任务', 'Start it')}</h3><p>${T('在 Claude Code 里说清楚任务和完成标准，比如「做完把结果存到 桌面/结果 文件夹」。', 'Describe the task and what “done” means in Claude Code, e.g. “save the results to Desktop/Results”.')}</p></div>
     <div class="gd-step"><b class="n">2</b><h3>${T('断开远程', 'Disconnect')}</h3><p>${T('直接关掉 UU 远程，任务会在工作台上继续跑。', 'Close UU Remote. The task keeps running on the workstation.')}</p></div>
@@ -465,9 +474,9 @@ V.guide = () => top('使用指南', 'How to use', false) + `
    </div>
    <p class="smallprint">${T('适合的长任务：整理一个月的单据、批量翻译产品资料、把一批文件汇总成报告、逐个检查表格里的数据。', 'Good long tasks: sorting a month of receipts, translating product documents in bulk, turning a batch of files into a report, checking spreadsheet data row by row.')}</p></section>
 
-  ${DL('四、怎么下载资料', '4. Download your files')}
+  ${DL('五、怎么下载资料', '5. Download your files')}
 
-  <section class="biz-section"><h2>${T('五、怎么订阅', '5. Subscribe')}</h2>
+  <section class="biz-section"><h2>${T('六、怎么订阅', '6. Subscribe')}</h2>
    <div class="gd-steps">
     <div class="gd-step"><b class="n">1</b><h3>${T('选套餐', 'Pick a plan')}</h3><p>${T(`都是 Mac mini M4。标准 ${RMB(PLANS.std.m)}/月（含 Claude Pro，3 个月 ${RMB(price('std', 3))}）、高频 ${RMB(PLANS.pro.m)}/月（含 Claude Max 5 倍用量，3 个月 ${RMB(price('pro', 3))}）、重度 ${RMB(PLANS.max.m)}/月（含 20 倍用量，3 个月 ${RMB(price('max', 3))}），团队工作台价格请咨询。`, `All on a Mac mini M4. Standard ${RMB(PLANS.std.m)}/mo (Claude Pro; 3 months ${RMB(price('std', 3))}), High-use ${RMB(PLANS.pro.m)}/mo (Claude Max, 5x usage; 3 months ${RMB(price('pro', 3))}), Power ${RMB(PLANS.max.m)}/mo (20x usage; 3 months ${RMB(price('max', 3))}); Team plans are priced on request.`)}</p></div>
     <div class="gd-step"><b class="n">2</b><h3>${T('一次订 3 个月，在线付款', 'Order 3 months and pay online')}</h3><p>${T('新租和续费都是 3 个月一付，不打折。在订购页点「去付款」，用支付宝或微信扫码付款；付款后约 1–7 天配好工作台，再用电邮发送连接方式。', 'New plans and renewals are paid 3 months at a time, with no discount. Click Pay now on the order page and pay by Alipay or WeChat. Your workstation is ready about 1–7 days after payment; access details arrive by email.')}</p></div>
