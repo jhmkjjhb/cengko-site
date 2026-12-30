@@ -63,7 +63,8 @@ draw();timer=setTimeout(()=>document.hidden?0:load(),H.some(wait)?5000:30000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('app').hidden)load()});
 const show=a=>{$('login').hidden=a;$('app').hidden=!a;if(!a)clearTimeout(timer)};
 const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'err':'m'};
-const rnd=()=>{const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';while(s.length<10){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<a.length*4)s+=a[x%a.length]}return s};
+const okc=c=>/^(?=.*\d)(?=.*[A-Za-z])[A-Za-z0-9]{8,16}$/.test(c);/* UU 要求字母和数字都要有 */
+const rnd=()=>{const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';while(s.length<10){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<a.length*4)s+=a[x%a.length]}return okc(s)?s:rnd()};
 function dlg(h,a){const n=left(h),X='<button class="b" data-x>取消</button>',er='<p class="err" id="de" role="alert"></p>',I=E(h.id);
 $('d').innerHTML=(a==='code'?`<h3>给 ${I} 换验证码</h3>${h.locked?`<p>这台已锁机，要先解锁才能换验证码。</p><div class="f">${X}</div>`:`<p class="m">换好后旧验证码马上不能用。${h.email?'客户在官网「连接工作台」会看到新的。':'这台还没填客户邮箱，新验证码要你自己发给客户。'}</p><label for="nc">新验证码（8–16 位字母和数字）</label><input id="nc" value="${rnd()}" maxlength="16" autocomplete="off" spellcheck="false"><div class="f">${X}<button class="b" data-rnd>再随机</button><button class="b pri" data-ok="code">换验证码</button></div>`}`
 :a==='deliver'?`<h3>交付 ${I}</h3><p class="m">主机会先自己检查一遍，全部通过才交付，并换成新验证码。之后有人用 UU 连上满 30 秒，就开始算 30 天，你们自己连也算。</p><label for="lb">客户名称</label><input id="lb" maxlength="60" value="${E(h.label)}"><label for="ce">客户的官网注册邮箱（可以先不填）</label><input id="ce" type="email" value="${E(h.email||'')}"><p class="m">填了以后，客户登录官网就能看到设备码和验证码。不填就要你自己发给客户。</p><label for="nc">新验证码（8–16 位字母和数字）</label><input id="nc" value="${rnd()}" maxlength="16" autocomplete="off" spellcheck="false"><div class="f">${X}<button class="b" data-rnd>再随机</button><button class="b pri" data-ok="deliver">检查并交付</button></div>`
@@ -76,7 +77,7 @@ $('d').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const h
 try{if('show'in b.dataset){const hid=$('cv').textContent[0]==='•';$('cv').textContent=hid?await rpc('admin_host_code',{p_host:h.id}):'••••••••';b.textContent=hid?'隐藏':'显示验证码';return}
 if(!o)return;b.disabled=true;$('de').textContent='';
 if(o==='set')await rpc('admin_host_set',{p_host:h.id,p_label:$('lb').value,p_email:$('ce').value});else if(o==='remove')await rpc('admin_host_remove',{p_host:h.id});
-else{const nc=o==='code'||o==='deliver',c=nc?$('nc').value.trim():null;if(nc&&!/^[A-Za-z0-9]{8,16}$/.test(c))throw Error('要 8–16 位字母和数字');if(o==='deliver'){if(!$('lb').value.trim())throw Error('请先填客户名称');await rpc('admin_host_set',{p_host:h.id,p_label:$('lb').value,p_email:$('ce').value})}await rpc('admin_host_command',{p_host:h.id,p_kind:o,p_code:c})}
+else{const nc=o==='code'||o==='deliver',c=nc?$('nc').value.trim():null;if(nc&&!okc(c))throw Error('要 8–16 位，字母和数字都要有');if(o==='deliver'){if(!$('lb').value.trim())throw Error('请先填客户名称');await rpc('admin_host_set',{p_host:h.id,p_label:$('lb').value,p_email:$('ce').value})}await rpc('admin_host_command',{p_host:h.id,p_kind:o,p_code:c})}
 $('d').close();toast(o==='set'?'已保存':o==='remove'?'已移除':on(h)?`${h.id} ${K[o]}已发出，最多约 1 分钟生效`:`${h.id} 离线，联网后会执行${K[o]}`);load()}catch(x){b.disabled=false;$('de').textContent=x.message||'没成功，请再试'}};
 $('sum').onclick=e=>{const b=e.target.closest('button');if(b){flt=b.dataset.f;draw()}};$('q').oninput=draw;
 $('app').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const h=H.find(x=>x.id===b.dataset.n);if(!h)return;const a=b.dataset.a;
